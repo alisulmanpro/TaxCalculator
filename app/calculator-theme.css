@@ -807,29 +807,30 @@ body:has(> main.fx-theme) {
   border-color: var(--green);
   color: var(--ink);
 }
-.resource-icon {
-  display: inline-flex;
+/* One fixed-height box per card, so the headings line up although the logos have very different shapes. */
+.resource-logo {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--tint);
-  color: var(--green);
-}
-.resource-icon.resource-logo {
-  width: auto;
-  max-width: 100%;
-  height: 48px;
-  background: transparent;
-  justify-content: flex-start;
+  width: 100%;
+  height: 60px;
 }
 .resource-logo img {
   display: block;
   width: auto;
-  height: 100%;
-  max-width: 160px;
-  object-fit: contain;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.resource-logo[data-source="fbr"] img {
+  max-width: min(100%, 290px);
+}
+.resource-logo[data-source="iris"] img {
+  max-height: 33px; /* the file is 33px tall: never scale it up */
+}
+.resources-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
 }
 .resource-card h3 {
   margin-top: 4px;

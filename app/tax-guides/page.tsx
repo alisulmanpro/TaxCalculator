@@ -141,7 +141,7 @@ export default function TaxGuidesPage() {
               <li key={source.id}>
                 <a href={source.href} target="_blank" rel="noreferrer noopener">
                   <SourceMark id={source.id} />
-                  <span>
+                  <span className="ft-source-text">
                     <strong>{source.name}</strong>
                     <small>{source.text}</small>
                   </span>

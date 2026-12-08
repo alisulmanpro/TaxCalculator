@@ -465,9 +465,14 @@
   list-style: none;
 }
 .ft-page .ft-source-list a {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo out"
+    "text text";
+  gap: 12px 16px;
+  align-content: start;
+  align-items: start;
   padding: 18px;
   border: 1px solid var(--ft-line);
   border-radius: 14px;
@@ -489,24 +494,32 @@
   font-size: 14.5px;
   line-height: 1.6;
 }
+/* The logo has its own row (the FBR one is very wide), with the name and text below it. */
 .ft-source-logo {
-  display: inline-flex;
-  flex: none;
+  display: flex;
+  grid-area: logo;
   align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 44px;
+  min-width: 0;
+  height: 56px;
 }
 .ft-source-logo img {
   display: block;
   width: auto;
+  height: auto;
   max-width: 100%;
-  height: 100%;
-  object-fit: contain;
+  max-height: 100%;
+}
+.ft-source-logo[data-source="fbr"] img {
+  max-width: min(100%, 280px);
+}
+.ft-source-logo[data-source="iris"] img {
+  max-height: 33px; /* the file is 33px tall: never scale it up */
+}
+.ft-source-text {
+  grid-area: text;
 }
 .ft-source-out {
-  flex: none;
-  margin-left: auto;
+  grid-area: out;
   color: var(--ft-green);
 }
 @media (min-width: 600px) {

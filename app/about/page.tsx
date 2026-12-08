@@ -356,7 +356,7 @@ export default function AboutPage() {
               <li key={source.href}>
                 <a href={source.href} target="_blank" rel="noreferrer noopener">
                   <SourceMark id={source.id} />
-                  <span>
+                  <span className="ft-source-text">
                     <strong>{source.name}</strong>
                     <small>{source.text}</small>
                   </span>

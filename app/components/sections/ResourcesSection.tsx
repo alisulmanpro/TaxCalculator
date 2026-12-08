@@ -2,21 +2,13 @@ import { site } from "@/lib/site";
 import { sourceLogo, type OfficialSourceId } from "@/lib/official-sources";
 import SectionHeader from "./SectionHeader";
 
-const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8 } as const;
-
-const resources: { id: OfficialSourceId; name: string; text: string; label: string; url: string; icon: React.ReactNode }[] = [
+const resources: { id: OfficialSourceId; name: string; text: string; label: string; url: string }[] = [
   {
     id: "fbr",
     name: "Federal Board of Revenue",
     text: "Pakistan's official source for income tax information, forms and updates.",
     label: "Visit FBR",
     url: "https://www.fbr.gov.pk",
-    icon: (
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" {...stroke} />
-        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" {...stroke} />
-      </svg>
-    ),
   },
   {
     id: "iris",
@@ -24,12 +16,6 @@ const resources: { id: OfficialSourceId; name: string; text: string; label: stri
     text: "Access your official registration, income tax returns and filing records.",
     label: "Open Iris",
     url: "https://iris.fbr.gov.pk",
-    icon: (
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
-        <rect x="4" y="3" width="16" height="18" rx="2.5" {...stroke} />
-        <path d="M8 8h8M8 12h8M8 16h5" {...stroke} strokeLinecap="round" />
-      </svg>
-    ),
   },
   {
     id: "pakistan-code",
@@ -37,11 +23,6 @@ const resources: { id: OfficialSourceId; name: string; text: string; label: stri
     text: "Find federal legislation and review the laws behind your tax obligations.",
     label: "Explore legislation",
     url: "https://pakistancode.gov.pk",
-    icon: (
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
-        <path d="M12 6c-2-1.6-5-2-8-1.5v13c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5v-13c-3-.5-6-.1-8 1.5zM12 6v13" {...stroke} strokeLinejoin="round" />
-      </svg>
-    ),
   },
 ];
 
@@ -49,6 +30,16 @@ export interface ResourcesSectionProps {
   tagline?: string;
   title?: string;
   lead?: string;
+}
+
+function ResourceLogo({ id }: { id: OfficialSourceId }) {
+  const logo = sourceLogo(id);
+  return (
+    <span className="resource-logo" data-source={id}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logo.src} alt="" width={logo.width} height={logo.height} loading="lazy" decoding="async" />
+    </span>
+  );
 }
 
 export default function ResourcesSection({
@@ -74,17 +65,7 @@ export default function ResourcesSection({
               target="_blank"
               rel="noreferrer noopener"
             >
-              {(() => {
-                const logo = sourceLogo(resource.id);
-                return logo ? (
-                  <span className="resource-icon resource-logo">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={logo} alt="" height={44} loading="lazy" decoding="async" />
-                  </span>
-                ) : (
-                  <span className="resource-icon">{resource.icon}</span>
-                );
-              })()}
+              <ResourceLogo id={resource.id} />
               <h3>{resource.name}</h3>
               <p>{resource.text}</p>
               <span className="resource-link">
@@ -97,6 +78,10 @@ export default function ResourcesSection({
             </a>
           ))}
         </div>
+        <p className="resources-note">
+          FindTaxCalculator is an independent website. It is not part of, or authorised by, the FBR or the Government
+          of Pakistan.
+        </p>
       </div>
     </section>
   );
