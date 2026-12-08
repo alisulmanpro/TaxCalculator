@@ -20,9 +20,9 @@ import { TAX_RULES, currency, fiscalLabel } from "@/lib/tax";
 export const metadata: Metadata = pageMetadata("guides");
 
 const guides: { key: PageKey; icon: IconName }[] = [
-  { key: "guideSlabs", icon: "book" },
-  { key: "guideDeductions", icon: "calculator" },
-  { key: "guideFiling", icon: "info" },
+  { key: "guideSlabs", icon: "chart" },
+  { key: "guideDeductions", icon: "receipt" },
+  { key: "guideFiling", icon: "fileCheck" },
 ];
 
 /** Questions of the FAQs page that are most useful before reading a guide. */
@@ -141,7 +141,7 @@ export default function TaxGuidesPage() {
               <li key={source.id}>
                 <a href={source.href} target="_blank" rel="noreferrer noopener">
                   <SourceMark id={source.id} />
-                  <span>
+                  <span className="ft-source-text">
                     <strong>{source.name}</strong>
                     <small>{source.text}</small>
                   </span>

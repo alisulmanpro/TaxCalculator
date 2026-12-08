@@ -30,7 +30,16 @@ const PAGES = [
   "/sitemap",
 ];
 // Small files the pages and the PDF need.
-const FILES = ["/logo.png", "/icon.png", "/apple-icon.png", "/manifest.webmanifest"];
+const FILES = [
+  "/logo.png",
+  "/logo-header.webp",
+  "/icon.png",
+  "/apple-icon.png",
+  "/manifest.webmanifest",
+  "/sources/fbr.png",
+  "/sources/iris.png",
+  "/sources/pakistan-code.png",
+];
 
 const NETWORK_TIMEOUT_MS = 3000;
 

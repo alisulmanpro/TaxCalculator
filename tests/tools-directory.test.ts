@@ -26,7 +26,7 @@ test("tools directory has exactly 1 category and 2 tools", () => {
     "Calculate your salary tax across multiple fiscal years, including salary changes and job transitions."
   );
   assert.equal(tool2.href, "/multi-year-calculator");
-  assert.equal(tool2.icon, "calculator");
+  assert.equal(tool2.icon, "calendar-range");
 });
 
 test("all tool categories and tools have valid structure and required fields", () => {
@@ -42,7 +42,7 @@ test("all tool categories and tools have valid structure and required fields", (
       assert.ok(tool.description.length > 0, "tool description must not be empty");
       assert.ok(tool.href.startsWith("/"), "tool href must be a valid path");
       assert.ok(
-        ["calculator", "wallet", "briefcase", "target", "globe", "trending-up"].includes(tool.icon),
+        ["calculator", "calendar-range", "wallet", "briefcase", "target", "globe", "trending-up"].includes(tool.icon),
         `tool icon ${tool.icon} is invalid`
       );
     }

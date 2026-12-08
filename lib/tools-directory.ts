@@ -3,7 +3,7 @@ export interface CalculatorTool {
   name: string;
   description: string;
   href: string;
-  icon: "calculator" | "wallet" | "briefcase" | "target" | "globe" | "trending-up";
+  icon: "calculator" | "calendar-range" | "wallet" | "briefcase" | "target" | "globe" | "trending-up";
   badge?: string;
 }
 
@@ -41,7 +41,7 @@ export const toolCategories: ToolCategory[] = [
         description:
           "Calculate your salary tax across multiple fiscal years, including salary changes and job transitions.",
         href: "/multi-year-calculator",
-        icon: "calculator",
+        icon: "calendar-range",
       },
     ],
   },

@@ -1,3 +1,4 @@
+import { Icon } from "@/app/components/info/icons";
 import SectionHeader from "./SectionHeader";
 
 export const calculationSteps = [
@@ -24,24 +25,7 @@ export default function CalculationMethodSection() {
       <div className="fx-wrap fx-stack scroll-reveal">
         <SectionHeader
           eyebrow="CALCULATION METHOD"
-          icon={
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="4" y="2" width="16" height="20" rx="2" />
-              <line x1="8" y1="6" x2="16" y2="6" />
-              <line x1="16" y1="14" x2="16" y2="18" />
-              <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
-            </svg>
-          }
+          icon={<Icon name="calculator" size={16} />}
           title="How salary tax is calculated across multiple fiscal years"
           titleId="calc-method-title"
           lead={

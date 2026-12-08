@@ -1,20 +1,12 @@
 import { sourceLogo, type OfficialSourceId } from "@/lib/official-sources";
-import { Icon } from "./icons";
 
-/** The logo of an official source when a file was added to public/sources/, otherwise a plain book icon. */
+/** The logo of an official source. Decorative: the source's name is written next to it. */
 export default function SourceMark({ id }: { id: OfficialSourceId }) {
   const logo = sourceLogo(id);
-  if (!logo) {
-    return (
-      <span className="ft-icon">
-        <Icon name="book" size={22} />
-      </span>
-    );
-  }
   return (
-    <span className="ft-source-logo">
+    <span className="ft-source-logo" data-source={id}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logo} alt="" height={40} loading="lazy" decoding="async" />
+      <img src={logo.src} alt="" width={logo.width} height={logo.height} loading="lazy" decoding="async" />
     </span>
   );
 }

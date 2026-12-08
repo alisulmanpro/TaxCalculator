@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Icon } from "@/app/components/info/icons";
 import { site } from "@/lib/site";
 
 /**
@@ -29,10 +30,7 @@ export default function Hero({
               <p className="fx-hero-update">Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs</p>
               <p>Last updated: {site.taxRatesLastUpdated}</p>
               <p className="fx-hero-private">
-                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <rect x="3" y="7" width="10" height="7" rx="2" />
-                  <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-                </svg>
+                <Icon name="lock" size={16} />
                 Free · Private · Runs in your browser
               </p>
             </div>

@@ -1,7 +1,6 @@
 // The official sources the site points to. Used by the calculator pages, About and the Tax Guides page.
-// Server-side only (reads the file system at build time to find optional logo files).
-import { existsSync } from "node:fs";
-import path from "node:path";
+// Logo files are the ones the owner supplied, in public/sources/. Their paths and pixel sizes are written here
+// because the Cloudflare Worker has no file system to look them up in.
 
 export type OfficialSourceId = "fbr" | "iris" | "pakistan-code";
 
@@ -10,35 +9,31 @@ export const officialSources: {
   name: string;
   text: string;
   href: string;
+  logo: { src: string; width: number; height: number };
 }[] = [
   {
     id: "fbr",
     name: "Federal Board of Revenue",
     text: "Pakistan's official source for income tax information, notifications and publications.",
     href: "https://www.fbr.gov.pk/",
+    logo: { src: "/sources/fbr.png", width: 532, height: 77 },
   },
   {
     id: "iris",
     name: "FBR IRIS portal",
     text: "The FBR's online system for registration and income tax returns.",
     href: "https://iris.fbr.gov.pk/",
+    logo: { src: "/sources/iris.png", width: 148, height: 33 },
   },
   {
     id: "pakistan-code",
     name: "Pakistan Code",
     text: "Federal laws published by the Ministry of Law and Justice, including the Income Tax Ordinance, 2001.",
     href: "https://pakistancode.gov.pk/",
+    logo: { src: "/sources/pakistan-code.png", width: 195, height: 224 },
   },
 ];
 
-/**
- * Path of a logo file for a source, if one was added to public/sources/ (fbr.svg, iris.svg, pakistan-code.svg;
- * .png and .webp also work). Without a file the pages show a plain icon. Logos are only shown when the owner
- * supplies the files, so nothing is drawn or copied here.
- */
-export function sourceLogo(id: OfficialSourceId): string | null {
-  for (const ext of ["svg", "png", "webp"]) {
-    if (existsSync(path.join(process.cwd(), "public", "sources", `${id}.${ext}`))) return `/sources/${id}.${ext}`;
-  }
-  return null;
+export function sourceLogo(id: OfficialSourceId) {
+  return officialSources.find((source) => source.id === id)!.logo;
 }

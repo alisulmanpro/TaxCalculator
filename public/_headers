@@ -7,6 +7,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Logos: browsers may reuse them for a day, then refresh in the background.
+/logo-header.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/sources/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 # Hashed build files never change.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable

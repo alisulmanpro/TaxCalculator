@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build",
+    "build": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
     "build:next": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.0",
+    "lucide": "^1.88.0",
     "next": "16.4.6",
     "qrcode": "^1.5.4",
     "react": "19.3.0",
