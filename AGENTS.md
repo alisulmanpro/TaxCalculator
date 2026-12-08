@@ -64,6 +64,10 @@ tests/
 - **Type:** Inter only. Sentence-level hierarchy via `.fx-title` / `.fx-lead`; inputs at least 52px high.
 - **Motion:** one hero entrance, one reveal per section (`.scroll-reveal` on the section's wrapper, not on each card), short hover/open transitions. All inside `prefers-reduced-motion: no-preference`. Exception: the two home table sections raise their pieces one at a time as you scroll (`.fx-rise` + `RiseOnScroll.tsx`).
 - **Headings:** black (`#111111`) on the light surfaces of both calculator pages; text on dark green stays white.
+- **Home hero (`HomeHeroIntro.tsx`, `HeroArt.tsx`):** dark green gradient with a CSS grid pattern, white text, year accent `#FFC47D`. The illustration is original inline SVG (no image request, no real logos or emblems) and never sits behind text: beside the year card below 860px and from 1060px, hidden between the two. The H1 words come from `lib/site.ts` unchanged.
+- **Icons:** one set, Lucide, through `Icon` in `app/components/info/icons.tsx`, which draws the shapes of the data-only `lucide` package as plain SVG. Use it in Server Components. Do not switch to `lucide-react`: its base icon is a client component and it was sent to the browser. Card icons sit in a light green tile.
+- **Hover and focus:** cards that are links fill green with white text (keyboard focus too); cards that only inform fill just the icon or step number; official resource cards stay white (the logos need it) with a green top line and filled link. Movement only inside `prefers-reduced-motion: no-preference`.
+- **No `content-visibility: auto` on whole home sections:** it made the jump links land hundreds of pixels off. (The Quran section keeps it.)
 
 ## Main Navigation (`NavLinks.tsx`, `lib/navigation.ts`, styles in `app/chrome.css`)
 - **Items, in order, and no others:** Home, Calculators (dropdown only), Tax Guides (link plus dropdown), FAQ, About Us, Contact Us.
@@ -174,6 +178,7 @@ Hero + calculator, "On this page" links, Common salaries (with salary examples),
 - Config: `wrangler.jsonc` (Worker name `taxcaclculator`), `open-next.config.ts`, `public/_headers` (headers for static files; keep in sync with `next.config.ts`).
 - `pnpm-workspace.yaml` `allowBuilds` must allow `esbuild` and `workerd`, or pnpm blocks their install scripts.
 - Local check: `pnpm preview` (runs the Worker in workerd).
+- **Page cache:** pages are prerendered and served from the Worker's static assets (`staticAssetsIncrementalCache` in `open-next.config.ts`); `pnpm run build` copies them there (`populateCache`). Nothing revalidates at runtime, so a content change needs a new deploy; add a real cache (R2/KV) before using ISR. Check: response header `x-nextjs-cache: HIT`. Do not add `enableCacheInterception` (it broke prefetch requests with Next.js 16).
 - Worker size: the free plan allows 3 MiB gzip. `@react-pdf` (~4 MB) is kept out of the server bundle with `turbopack.resolveAlias` (`pdf-reports` → real file in the browser, `lib/pdf-reports-server-stub.ts` on the server). Always import the PDF code as `import("pdf-reports")`. Check the size with `npx wrangler deploy --dry-run` ("Total Upload ... gzip").
 - Don't re-enable `cacheComponents` / `partialPrefetching` without checking Cloudflare support: pages returned HTTP 500 on Workers.
 - No `fs`/file reads at runtime (no file system on Workers). The OG logo is embedded in `lib/og-logo.ts`.
@@ -189,6 +194,7 @@ Hero + calculator, "On this page" links, Common salaries (with salary examples),
 - Strictly no continuous scroll-linked opacity binding or `animation-timeline: view()`: prevents bottom-of-screen content fading. Once an element enters the viewport, it transitions in once and remains fully visible permanently.
 - Above-the-fold content is immediately marked revealed on initial render to prevent blank flashes.
 - Time-based animations use `backwards` fill (not `both`), so hover `transform`s keep working afterwards.
+- The home hero illustration draws its line and drops the coins and badge once on load; the hero text is not animated (it is the LCP).
 - Results/insights animate when they mount, not on every keystroke (they update in place). Charts use `animationDuration={450}`.
 - Everything sits inside `@media (prefers-reduced-motion: no-preference)`. Users with reduced motion preferences get immediate, still layouts.
 
@@ -202,6 +208,7 @@ Hero + calculator, "On this page" links, Common salaries (with salary examples),
 - HTTP security headers in `next.config.ts`.
 - No external scripts; client-only calculation privacy.
 - External links use `target="_blank" rel="noreferrer noopener"`.
+- The header and footer use `public/logo-header.webp` (small copy of the logo). `public/logo.png` stays for the PDF and JSON-LD; change both together.
 - JSON-LD is serialised with `<` escaped (`app/components/seo/JsonLd.tsx`).
 
 ## SEO

@@ -286,6 +286,21 @@
   .nav-panel a[aria-current="page"] {
     background: var(--tint);
   }
+  .nav-panel a:hover {
+    background: var(--green);
+    color: #fff;
+  }
+  /* Room for the hover colour around each word, without moving the words apart. */
+  .nav-item > .nav-link,
+  .nav-row > .nav-link {
+    margin-inline: -8px;
+    padding-inline: 8px;
+    border-radius: 8px;
+  }
+  .nav-item > .nav-link:hover,
+  .nav-row > .nav-link:hover {
+    background: var(--tint);
+  }
 }
 
 /* Without JavaScript the toggles cannot work, so show every link. */

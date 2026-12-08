@@ -9,18 +9,18 @@ import type { IconName } from "./icons";
 
 const icons: Record<PageKey, IconName> = {
   home: "calculator",
-  multiYear: "calendar",
-  slabs: "chart",
+  multiYear: "calendarRange",
+  slabs: "table",
   guides: "book",
-  guideSlabs: "book",
-  guideDeductions: "book",
-  guideFiling: "book",
-  faqs: "info",
-  news: "calendar",
+  guideSlabs: "chart",
+  guideDeductions: "receipt",
+  guideFiling: "fileCheck",
+  faqs: "help",
+  news: "news",
   about: "info",
   contact: "mail",
-  privacy: "shield",
-  terms: "shield",
+  privacy: "lock",
+  terms: "scale",
   sitemap: "globe",
 };
 

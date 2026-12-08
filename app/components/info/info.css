@@ -69,11 +69,16 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--ft-tint);
+  width: 52px;
+  height: 52px;
+  border: 1px solid #c3dccf;
+  border-radius: 14px;
+  background: #e1f0e8;
   color: var(--ft-green);
+}
+.ft-icon svg {
+  width: 26px;
+  height: 26px;
 }
 /* Highlight cards (Privacy Policy). */
 .ft-highlights {
@@ -1099,6 +1104,71 @@
 /* ───────────────────────────────────────────── Motion ─────────────────────────────────────────────
    Entrances come from ScrollObserver (blocks are tagged .scroll-reveal there). Everything below is hover or focus
    feedback. Only when the visitor has not asked for reduced motion. */
+/* ─────────────────────────────────────────── Hover effects ─────────────────────────────────────────── */
+.ft-source-list a {
+  position: relative;
+  overflow: hidden;
+}
+.ft-source-list a::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--ft-green);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ft-source-out {
+  display: inline-flex;
+  padding: 7px;
+  border-radius: 9px;
+}
+/* Cards that are links fill with green (mouse and keyboard). */
+.ft-page :is(.ft-linkcards a, .ft-tool):focus-visible {
+  border-color: var(--ft-green);
+  background: var(--ft-green);
+  color: #fff;
+}
+.ft-page :is(.ft-linkcards a, .ft-tool):focus-visible :is(strong, h3, p, .ft-linkcard-text span, .ft-tool-go) {
+  color: #fff;
+}
+@media (hover: hover) {
+  .ft-page .ft-linkcards a:hover,
+  .ft-page .ft-tool:hover {
+    border-color: var(--ft-green);
+    background: var(--ft-green);
+    color: #fff;
+  }
+  .ft-page .ft-linkcards a:hover :is(strong, .ft-linkcard-text span),
+  .ft-page .ft-tool:hover :is(h3, p, .ft-tool-go) {
+    color: #fff;
+  }
+  .ft-page :is(.ft-linkcards a, .ft-tool):hover .ft-icon {
+    border-color: #fff;
+    background: #fff;
+    color: var(--ft-green);
+  }
+  /* Cards that only inform: the icon fills with green. */
+  .ft-page :is(.ft-cards > li, .ft-highlights > li):hover {
+    border-color: var(--ft-green);
+  }
+  .ft-page :is(.ft-cards > li, .ft-highlights > li, .ft-principles > li, .ft-contact-card):hover .ft-icon {
+    border-color: var(--ft-green);
+    background: var(--ft-green);
+    color: #fff;
+  }
+  .ft-page .ft-principles > li:hover {
+    background: #f3faf6;
+  }
+  .ft-source-list a:hover::before {
+    transform: scaleX(1);
+  }
+  .ft-source-list a:hover .ft-source-out {
+    background: var(--ft-green);
+    color: #fff;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .ft-page a {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -1135,6 +1205,18 @@
   .ft-step-num {
     transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
   }
+  .ft-source-list a::before {
+    transition: transform 0.35s var(--ease-out);
+  }
+  .ft-source-out {
+    transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+  }
+  .ft-linkcard-text strong,
+  .ft-linkcard-text span,
+  .ft-tool h3,
+  .ft-tool p {
+    transition: color 0.2s ease;
+  }
   .ft-faq-list summary::after {
     transition: transform 0.25s var(--ease-out);
   }
@@ -1158,9 +1240,20 @@
   }
   .ft-section:hover .ft-badge,
   .ft-toc a:hover .ft-toc-num,
-  .ft-linkcards a:hover .ft-icon,
   .ft-steps li:hover .ft-step-num {
     transform: scale(1.1);
+  }
+  .ft-linkcards a:hover .ft-icon,
+  .ft-tool:hover .ft-icon,
+  .ft-cards > li:hover .ft-icon,
+  .ft-highlights > li:hover .ft-icon,
+  .ft-principles > li:hover .ft-icon,
+  .ft-source-list a:hover .ft-source-out {
+    transform: scale(1.08) rotate(-6deg);
+  }
+  .ft-source-list a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -22px rgba(10, 63, 48, 0.6);
   }
   .ft-tool:hover .ft-tool-go {
     transform: translateX(4px);

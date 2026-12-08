@@ -32,6 +32,7 @@ const PAGES = [
 // Small files the pages and the PDF need.
 const FILES = [
   "/logo.png",
+  "/logo-header.webp",
   "/icon.png",
   "/apple-icon.png",
   "/manifest.webmanifest",

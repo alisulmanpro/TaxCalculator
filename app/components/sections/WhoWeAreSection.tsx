@@ -1,11 +1,12 @@
 import SectionHeader from "./SectionHeader";
+import { Icon, type IconName } from "@/app/components/info/icons";
 
 /** Each point describes something the calculators already do. */
-const points = [
-  "Understand your salary income tax.",
-  "Explore Pakistan income tax slabs.",
-  "Estimate your take-home salary.",
-  "Compare tax calculations across financial years.",
+const points: { icon: IconName; text: string }[] = [
+  { icon: "wallet", text: "Understand your salary income tax." },
+  { icon: "table", text: "Explore Pakistan income tax slabs." },
+  { icon: "calculator", text: "Estimate your take-home salary." },
+  { icon: "calendarRange", text: "Compare tax calculations across financial years." },
 ];
 
 /** Short introduction on the home page, between the calculator directory and the official resources. */
@@ -26,13 +27,12 @@ export default function WhoWeAreSection() {
             </a>
           </div>
           <ul className="who-points">
-            {points.map((point) => (
-              <li key={point}>
-                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
-                  <circle cx="11" cy="11" r="9.5" />
-                  <path d="M6.8 11.3l2.8 2.8 5.6-5.9" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span>{point}</span>
+            {points.map(({ icon, text }) => (
+              <li key={text}>
+                <span className="who-icon">
+                  <Icon name={icon} size={22} />
+                </span>
+                <span>{text}</span>
               </li>
             ))}
           </ul>
