@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import MultiYearCalculator from "@/app/components/calculator/MultiYearCalculator";
 import Hero from "@/app/components/sections/Hero";
 import CalculationMethodSection from "@/app/components/sections/CalculationMethodSection";
+import YearComparisonSection from "@/app/components/sections/YearComparisonSection";
+import SalaryScenariosSection from "@/app/components/sections/SalaryScenariosSection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
 import LearnMoreSection from "@/app/components/sections/LearnMoreSection";
@@ -25,6 +27,8 @@ export default function MultiYearPage() {
       </Hero>
       <SectionNav
         links={[
+          { href: "#year-comparison", label: "2025-26 vs 2026-27" },
+          { href: "#salary-changes", label: "Salary changes" },
           { href: "#calculation-method", label: "Calculation method" },
           { href: "#faqs", label: "FAQs" },
           { href: "#explore-calculators", label: "Calculators" },
@@ -32,6 +36,8 @@ export default function MultiYearPage() {
           { href: "#resources", label: "Official resources" },
         ]}
       />
+      <YearComparisonSection />
+      <SalaryScenariosSection />
       <CalculationMethodSection />
       <FaqSection
         badge="COMMON QUESTIONS"

@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   },
   // Cache Components / Partial Prefetching are off on purpose: OpenNext on Cloudflare does not support them yet
   // (every page returned HTTP 500 on Workers). The pages are fully static anyway, so nothing is lost.
+  async redirects() {
+    // The blog was removed; its address (and anything under it) now goes to the tax news page.
+    return [{ source: "/blog/:path*", destination: "/tax-news", permanent: true }];
+  },
   async headers() {
     return [
       {

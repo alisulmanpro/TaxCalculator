@@ -4,6 +4,7 @@ import Hero from "@/app/components/sections/Hero";
 import HomeHeroIntro from "@/app/components/sections/HomeHeroIntro";
 import CommonSalariesSection from "@/app/components/sections/CommonSalariesSection";
 import TaxSlabsSection from "@/app/components/sections/TaxSlabsSection";
+import HomeMethodSection from "@/app/components/sections/HomeMethodSection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
 import LearnMoreSection from "@/app/components/sections/LearnMoreSection";
@@ -31,6 +32,7 @@ export default function Home() {
         links={[
           { href: "#common-salaries", label: "Common salaries" },
           { href: "#tax-slabs", label: "Tax slabs" },
+          { href: "#how-to-calculate", label: "How to calculate" },
           { href: "#faqs", label: "FAQs" },
           { href: "#explore-calculators", label: "Calculators" },
           { href: "#learn-more", label: "Guides" },
@@ -39,6 +41,7 @@ export default function Home() {
       />
       <CommonSalariesSection />
       <TaxSlabsSection />
+      <HomeMethodSection />
       <FaqSection faqs={singleYearFaqs} />
       <ExploreCalculatorsSection />
       <LearnMoreSection />

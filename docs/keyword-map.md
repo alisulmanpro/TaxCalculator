@@ -1,0 +1,69 @@
+# Keyword map (December 2026)
+
+Rule: **one search intent → one owner page.** Other pages may mention a topic, but they link to the owner instead of
+competing with it. Search volume and difficulty were "Pending" in the source list, so priorities below are the
+list's own, not measured data.
+
+## Pages and their intent
+
+| Page | Intent it serves | Main keyword |
+|---|---|---|
+| `/` | Calculate this year's salary tax and take-home pay | salary tax calculator Pakistan |
+| `/multi-year-calculator` | Compare years; salary that changed over time | multi year salary tax calculator Pakistan |
+| `/income-tax-slabs` | Look up rates and slabs (reference) | Pakistan income tax slabs 2026-27 |
+| `/tax-news` | What changed recently | Pakistan tax news |
+| `/faqs` | General tax questions | Pakistan income tax FAQ |
+| `/tax-guides/income-tax-slabs` | Understand how progressive slabs work | how income tax slabs work in Pakistan |
+
+## `/` (single-year calculator)
+
+| Cluster | Keywords | Where on the page |
+|---|---|---|
+| Primary calculator | salary tax calculator Pakistan · income tax calculator Pakistan · Pakistan salary tax calculator · tax calculator Pakistan · online salary tax calculator | Title, H1, hero, calculator |
+| FBR / salaried | FBR salary tax calculator · FBR tax calculator for salaried employees · salaried person tax calculator | Title, FAQ |
+| Monthly / yearly | monthly salary tax calculator Pakistan · monthly income tax Pakistan · yearly salary tax Pakistan · calculate monthly salary tax in Pakistan · salary tax 2026-27 Pakistan | Title, hero lead, salary examples |
+| Take-home | salary calculator after tax Pakistan · take home salary calculator Pakistan · calculate take home salary after tax Pakistan · calculate yearly take home salary after tax Pakistan | Hero lead, results, FAQ |
+| Salary examples | how much tax on 100000 salary · tax on 150000 monthly salary · salary after tax 200000 · income tax on 300000 salary | "What does your salary look like after tax?" (H3 per salary) |
+| Method | how to calculate income tax on salary in Pakistan · FBR tax calculation method | "How to calculate income tax on salary" section, FAQ |
+
+## `/multi-year-calculator`
+
+| Cluster | Keywords | Where on the page |
+|---|---|---|
+| Primary | multi year salary tax calculator Pakistan · multi year income tax calculator Pakistan · Pakistan multi year tax calculator · multiple year salary tax calculator | Title, H1, hero |
+| Year comparison | salary tax comparison Pakistan · compare salary tax across years · salary tax comparison by year · annual salary tax comparison Pakistan · compare take home salary by year | Comparison section |
+| 2025-26 vs 2026-27 | income tax comparison 2025-26 vs 2026-27 · compare Pakistan salary tax 2025-26 and 2026-27 · compare income tax between two financial years Pakistan | Comparison table, FAQ |
+| Previous years | historical salary tax calculator Pakistan · historical FBR salary tax calculator Pakistan · Pakistan previous year tax calculator · calculate tax for different financial years · calculate income tax for previous financial years | FAQ, comparison section (see limit below) |
+| Increment | salary increment tax calculator Pakistan · how to calculate salary tax after salary increment · tax on salary increase Pakistan · salary tax calculation when salary changes during year | "Salary changes" examples, FAQ |
+| Job change / part year | calculate salary tax after changing jobs · job change salary tax calculator · calculate tax when joining a new job mid year · tax on partial year salary Pakistan · salary tax for multiple employment periods | "Salary changes" examples, FAQ |
+| Two jobs | tax calculation for two jobs Pakistan | FAQ (states the limit) |
+
+## `/income-tax-slabs`
+
+| Keywords | Where on the page |
+|---|---|
+| Pakistan income tax slabs · FBR salary tax slabs · income tax rates Pakistan · latest FBR salary tax slabs 2026-27 | Title, H1, year tables |
+| how much salary is tax free in Pakistan | "How much salary is tax free?" |
+| historical income tax slabs Pakistan · FBR historical tax rates · compare FBR tax slabs by year | Year tables, "What changed" table |
+
+These were listed under the calculators in the source list. They are **informational** (people want a table, not a
+calculator), so the slab page owns them. The home page keeps its slab table and links here.
+
+## Other pages
+
+| Keyword | Page | Why |
+|---|---|---|
+| salary tax changes Pakistan | `/tax-news` | People want to know what changed |
+| tax deduction from salary Pakistan | `/faqs` (employer deduction question) | It asks about employer withholding, not deductible reliefs |
+
+## Not targeted
+
+| Keyword | Why |
+|---|---|
+| salary tax arrears calculation Pakistan | Neither calculator has an arrears feature. Targeting it would not match what the visitor wants. Revisit if the feature is built. |
+
+## Limits the copy must respect
+
+- The multi-year calculator accepts dates from **1 July 2024 to 30 June 2027** only. Older years (back to 2020–21) are
+  on the single-year calculator and the slab page.
+- Salary periods cannot overlap, so two jobs held at the same time are entered as one combined salary.

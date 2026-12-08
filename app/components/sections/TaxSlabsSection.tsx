@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { FISCAL_YEARS, fiscalLabel, type FiscalYear, TAX_RULES } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
@@ -133,6 +134,10 @@ export default function TaxSlabsSection() {
           {surcharge > 0 &&
             ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
           Review official FBR guidance for your individual circumstances.
+        </p>
+        <p className="tax-table-footnote">
+          Annual salary up to {formatSlabCurrency(TAX_RULES[selectedYear].limits[0])} is tax free in {tabLabel(selectedYear)}.{" "}
+          <Link href="/income-tax-slabs">All FBR salary tax slabs and what changed</Link>
         </p>
       </div>
     </section>

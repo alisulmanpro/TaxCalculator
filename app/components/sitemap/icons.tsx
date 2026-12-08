@@ -57,9 +57,3 @@ export const PageIcon = ({ size = 22 }: P) => (
     <path d="M10.5 2.5V6H14M6 9.5h6M6 12.5h4" />
   </svg>
 );
-export const PostIcon = ({ size = 22 }: P) => (
-  <svg {...base(size)} strokeWidth={1.6}>
-    <path d="M3 4h12M3 7.5h12M3 11h7" />
-    <path d="M12 15.5l3-3 1 1-3 3h-1z" />
-  </svg>
-);

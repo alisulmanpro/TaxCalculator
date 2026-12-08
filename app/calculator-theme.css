@@ -433,6 +433,27 @@ body:has(> main.fx-theme) {
   line-height: 1.6;
 }
 
+.tax-table-footnote a,
+.fx-text-link {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Worked salary examples under the common-salaries table. */
+.fx-examples {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+@media (min-width: 760px) {
+  .fx-examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Fiscal year switcher */
 .fx-year-tabs {
   display: flex;

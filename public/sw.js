@@ -22,6 +22,7 @@ const PAGES = [
   "/tax-guides/tax-deductions-and-credits",
   "/tax-guides/filing-your-tax-return",
   "/faqs",
+  "/tax-news",
   "/about",
   "/contact",
   "/privacy-policy",

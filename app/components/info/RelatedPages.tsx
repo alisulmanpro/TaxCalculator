@@ -16,6 +16,7 @@ const icons: Record<PageKey, IconName> = {
   guideDeductions: "book",
   guideFiling: "book",
   faqs: "info",
+  news: "calendar",
   about: "info",
   contact: "mail",
   privacy: "shield",

@@ -58,6 +58,60 @@ function surchargeNote(year: FiscalYear) {
     : "No surcharge applies to salaried persons in this year.";
 }
 
+const percent = (rate: number) => `${Math.round(rate * 1000) / 10}%`;
+
+/** Each FY 2026–27 band beside the rate the same income carried in FY 2025–26. */
+function ChangeTable() {
+  const now = TAX_RULES["2026"];
+  const before = TAX_RULES["2025"];
+  return (
+    <div className="ft-table-wrap">
+      <table>
+        <caption className="sr-only">Salaried tax rates in FY 2025–26 and FY 2026–27 by income band</caption>
+        <thead>
+          <tr>
+            <th scope="col">Annual taxable income</th>
+            <th scope="col">2025–26</th>
+            <th scope="col">2026–27</th>
+          </tr>
+        </thead>
+        <tbody>
+          {now.limits.map((upper, index) => {
+            const lower = index === 0 ? 0 : now.limits[index - 1];
+            const previous = before.rates[before.limits.findIndex((limit) => lower < limit)];
+            const band =
+              index === 0
+                ? `Up to ${currency(upper)}`
+                : upper === Infinity
+                  ? `Above ${currency(lower)}`
+                  : `${currency(lower + 1)} to ${currency(upper)}`;
+            return (
+              <tr key={band}>
+                <th scope="row">{band}</th>
+                <td>{percent(previous)}</td>
+                <td>{percent(now.rates[index])}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const taxFree = TAX_RULES["2026"].limits[0];
+
+const yearSections = FISCAL_YEARS.map((year): DocSection => ({
+  id: `fy-${year}`,
+  title: `FY ${fiscalLabel(year)} salary tax slabs`,
+  body: (
+    <>
+      <SlabTable year={year} />
+      <p>{surchargeNote(year)}</p>
+    </>
+  ),
+}));
+
 const sections: DocSection[] = [
   {
     id: "how-to-read",
@@ -83,16 +137,32 @@ const sections: DocSection[] = [
       </>
     ),
   },
-  ...FISCAL_YEARS.map((year): DocSection => ({
-    id: `fy-${year}`,
-    title: `FY ${fiscalLabel(year)}`,
+  yearSections[0],
+  {
+    id: "tax-free-limit",
+    title: "How much salary is tax free in Pakistan?",
+    body: (
+      <p>
+        For salaried persons in FY 2026–27, annual taxable salary up to {currency(taxFree)} is taxed at 0%. That is{" "}
+        {currency(taxFree / 12)} a month if your salary is the same all year.
+      </p>
+    ),
+  },
+  {
+    id: "what-changed",
+    title: "What changed from 2025–26 to 2026–27",
     body: (
       <>
-        <SlabTable year={year} />
-        <p>{surchargeNote(year)}</p>
+        <ChangeTable />
+        <p>
+          The surcharge of {Math.round(TAX_RULES["2025"].surcharge * 100)}% on tax, for taxable income above{" "}
+          {currency(10_000_000)}, does not apply to salaried persons in FY 2026–27. To see the effect on your own salary,
+          use the <Link href="/multi-year-calculator">multi-year salary tax calculator</Link>.
+        </p>
       </>
     ),
-  })),
+  },
+  ...yearSections.slice(1),
   {
     id: "official-sources",
     title: "Check against official sources",
@@ -130,7 +200,7 @@ export default function IncomeTaxSlabsPage() {
         ]}
       />
       <LegalDocument sections={sections} label="Income tax slabs" numbered={false} />
-      <RelatedPages keys={["home", "multiYear", "guideSlabs", "guideDeductions", "faqs"]} sources />
+      <RelatedPages keys={["home", "multiYear", "news", "guideSlabs", "faqs"]} sources />
       <CtaBand
         title="See what these slabs mean for your salary"
         text="Enter your monthly salary and the calculator applies the right slabs for the year you choose."

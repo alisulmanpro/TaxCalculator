@@ -86,6 +86,7 @@ export function pageJsonLd(key: CalculatorKey, faqs: Faq[]) {
       inLanguage: site.language,
       isPartOf: { "@id": ids.website },
       about: { "@type": "Thing", name: "Pakistan salaried-person income tax" },
+      dateModified: page.sitemap.lastModified,
     },
     {
       "@type": "WebApplication",

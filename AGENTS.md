@@ -23,7 +23,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 app/
   layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, manifest.ts, opengraph-image.tsx
   multi-year-calculator/page.tsx (+ opengraph-image.tsx)
-  about/, terms-of-use/, privacy-policy/ (page.tsx + opengraph-image.tsx), income-tax-slabs/, faqs/, contact/, blog/ (page.tsx)
+  about/, terms-of-use/, privacy-policy/ (page.tsx + opengraph-image.tsx), income-tax-slabs/, faqs/, contact/, tax-news/ (page.tsx)
   tax-guides/
     income-tax-slabs/page.tsx, tax-deductions-and-credits/page.tsx, filing-your-tax-return/page.tsx
   components/
@@ -33,16 +33,18 @@ app/
     info/        PageHero, LegalDocument, parts, icons, info.css, page-hero.css
     seo/         JsonLd
     sitemap/     SitemapBrowser, QrDialog, icons, sitemap.css
-lib/  tax.ts, salary-history.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
+lib/  tax.ts, salary-history.ts, examples.ts, news.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
 tests/
 ```
 
 ## Routes
 - `/`: Single Year calculator. `/multi-year-calculator`: Multi-Year calculator. The mode tabs are real links.
-- `/about`, `/terms-of-use`, `/privacy-policy`, `/contact`, `/faqs`, `/income-tax-slabs`: information pages (see "Information Pages"). `/blog`: says there are no posts yet, is `noindex` and stays out of sitemap.xml until `posts` in `lib/content.ts` has entries (then drop `robots` there).
+- `/about`, `/terms-of-use`, `/privacy-policy`, `/contact`, `/faqs`, `/income-tax-slabs`: information pages (see "Information Pages").
+- `/tax-news`: items from `lib/news.ts`, newest first, each with a source link. State only what the source says. There is no blog; `/blog` redirects here (`next.config.ts`).
+- **Keyword ownership:** `docs/keyword-map.md` says which page serves which search intent. Check it before changing titles, headings or adding pages.
 - `/income-tax-slabs` shows the rate tables read from `lib/tax.ts`; the guide `/tax-guides/income-tax-slabs` explains how the system works. Keep them different so they do not duplicate each other.
 - `/tax-guides/income-tax-slabs`, `/tax-guides/tax-deductions-and-credits`, `/tax-guides/filing-your-tax-return`: Tax guide pages.
-- `/sitemap`: visitor sitemap (WordPress-style Pages / Posts). Data: `getContentGroups()` in `lib/content.ts` (pages from `lib/site.ts`, posts from `posts` there). **The Posts tab is only rendered when `posts` is not empty.** Each entry: Open, Copy link, QR dialog (`qrcode` package, made in the browser; copy image / download PNG / copy link). `app/sitemap.ts` (sitemap.xml) reads the same data. New page → add to `PAGES` in `public/sw.js` for offline use.
+- `/sitemap`: visitor sitemap. Data: `getPageEntries()` in `lib/content.ts` (pages from `lib/site.ts`). Each entry: Open, Copy link, QR dialog (`qrcode` package, made in the browser; copy image / download PNG / copy link). `app/sitemap.ts` (sitemap.xml) reads the same pages. New page → add to `PAGES` in `public/sw.js` for offline use.
 - All pages are statically prerendered. Calculator state is client-side only.
 
 ## Calculator Behavioral & Visibility Rules
@@ -88,7 +90,7 @@ tests/
 - **Claims:** no government affiliation, team history, credentials or contact form.
 
 ## Home Page Section Order
-Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explore calculators, Who we are, Official resources, Quran reflection, Need help, footer.
+Hero + calculator, "On this page" links, Common salaries (with salary examples), Tax slabs, How to calculate, FAQ, Explore calculators, Who we are, Official resources, Quran reflection, Need help, footer.
 - **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
 - **Need help (`HelpSection.tsx`):** a `mailto:` button to `site.contactEmail`. No form.
 - The warm Ayah card, these two sections and the extra space under the jump links are home only (`.fx-home`).
@@ -105,7 +107,7 @@ Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explor
   - `site.officialResourcesLastReviewed`: Last reviewed date for official government links and portals (e.g. `"14 November 2026"`).
 - **Date Accuracy Rule:** Dates must NEVER be automatically generated (no `Date.now()`, no `new Date()`, no build/deployment time auto-stamps). They must reflect actual human/agent verification activity against official FBR sources.
 - **Hero Update Bar (`Hero.tsx`, multi-year page only; the home hero is `HomeHeroIntro.tsx` and shows no date):**
-  - Trust block with an orange left border: `"Updated for FY 2026–2027 FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"`, and the free/private note.
+  - Trust block with an orange left border: `"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"`, and the free/private note.
 - **Official Resources Badge (`ResourcesSection.tsx`):**
   - Displays `"Last reviewed: [site.officialResourcesLastReviewed]"` under the section heading.
 
@@ -122,7 +124,7 @@ Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explor
 ## Multi-Year Calculator Page Content Sections Architecture
 - **Placement:** Multi-Year Calculator page (`app/multi-year-calculator/page.tsx`) beneath `Hero` / `MultiYearCalculator`.
 - **Flow & Order:**
-  1. `<Hero><MultiYearCalculator /></Hero>`
+  1. `<Hero><MultiYearCalculator /></Hero>`, then `<YearComparisonSection />` and `<SalaryScenariosSection />` (figures from `lib/examples.ts`)
   2. `<CalculationMethodSection />`
   3. `<FaqSection badge="COMMON QUESTIONS" ... />`
   4. `<ResourcesSection tagline="OFFICIAL TAX REFERENCES" ... />`
@@ -137,7 +139,7 @@ Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explor
 - **Section 2: Multi-Year FAQ (`FaqSection.tsx`):**
   - Eyebrow badge: `"COMMON QUESTIONS"`.
   - Heading (H2): `"Frequently Asked Questions About Multi-Year Salary Tax"`.
-  - Content: 10 multi-year specific FAQs (`multiYearFaqs` in `lib/faqs.ts`) feeding both accordion UI and `FAQPage` JSON-LD schema.
+  - Content: the multi-year specific FAQs (`multiYearFaqs` in `lib/faqs.ts`) feeding both accordion UI and `FAQPage` JSON-LD schema.
 - **Section 3: Official Resources (`ResourcesSection.tsx`):**
   - Eyebrow: `"OFFICIAL TAX REFERENCES"`.
   - Heading (H2): `"Official Pakistan Tax Resources"`.

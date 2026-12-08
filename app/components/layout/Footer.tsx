@@ -19,7 +19,7 @@ const usefulLinks = [
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
   { label: "FAQs", href: pages.faqs.path },
-  { label: "Blog", href: "/blog" },
+  { label: pages.news.navLabel, href: pages.news.path },
   { label: "Terms of Use", href: "/terms-of-use" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Income Tax Slabs", href: pages.slabs.path },

@@ -21,12 +21,13 @@ export const pageDates = {
   privacy: "2026-11-30",
   terms: "2026-11-30",
   contact: "2026-12-02",
-  faqs: "2026-12-03",
-  slabs: "2026-12-02",
+  faqs: "2026-12-08",
+  slabs: "2026-12-08",
   guides: "2026-12-03",
   guideSlabs: "2026-12-02",
   guideDeductions: "2026-12-02",
   guideFiling: "2026-12-02",
+  news: "2026-12-08",
 } as const;
 
 export const site = {
@@ -85,6 +86,7 @@ export type PageKey =
   | "guideDeductions"
   | "guideFiling"
   | "faqs"
+  | "news"
   | "about"
   | "contact"
   | "privacy"
@@ -96,7 +98,7 @@ export type CalculatorKey = "home" | "multiYear";
 export type PageSeo = {
   /** URL path, starting with "/". */
   path: string;
-  /** <title> — the site name is added automatically ("… | Tax Calculator"). Keep the total ≤ 60 characters. */
+  /** <title> — the site name is added automatically unless `absoluteTitle` is set. Keep the total near 60 characters. */
   title: string;
   /** Use `title` exactly as written, without adding the site name. */
   absoluteTitle?: boolean;
@@ -123,62 +125,73 @@ export type PageSeo = {
 export const pages: Record<PageKey, PageSeo> = {
   home: {
     path: "/",
-    title: "Pakistan Salary Tax Calculator 2026–27",
+    title: "Salary Tax Calculator Pakistan 2026-27 – FBR Income Tax",
+    absoluteTitle: true,
     description:
-      "Free Pakistan salary tax calculator. Enter your monthly salary to see income tax, take-home pay and tax slabs for FY 2020–21 to 2026–27. Private and instant.",
-    h1: "Pakistan Salary & Income Tax Calculator",
-    lead: "Type your monthly salary. See your tax and your take-home pay in seconds.",
-    socialImageText: "See your tax and take-home pay in seconds",
+      "Calculate your Pakistan salary tax online using the latest FBR tax slabs for 2026-27. Check monthly tax, yearly income tax and take-home salary instantly.",
+    h1: "Salary Tax Calculator Pakistan 2026-27",
+    lead: "Calculate your monthly and yearly salary tax and take-home pay with the FBR salaried slabs for FY 2026–27 (Tax Year 2027).",
+    socialImageText: "Monthly tax, yearly tax and take-home salary",
     keywords: [
-      "Pakistan salary tax calculator",
+      "salary tax calculator Pakistan",
       "income tax calculator Pakistan",
-      "salary tax 2026-27",
-      "FBR tax slabs",
-      "take home salary Pakistan",
-      "monthly tax calculator",
+      "FBR salary tax calculator",
+      "monthly salary tax calculator Pakistan",
+      "take home salary calculator Pakistan",
+      "salary tax 2026-27 Pakistan",
     ],
-    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-11-30" },
+    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-12-08" },
     navLabel: "Salary tax",
     appDescription:
       "Calculates Pakistan salaried-person income tax, monthly and annual take-home pay, tax slabs and year-to-year comparison.",
   },
   multiYear: {
     path: "/multi-year-calculator",
-    title: "Multi-Year Salary Tax Calculator Pakistan",
+    title: "Multi-Year Salary Tax Calculator Pakistan – Compare Tax Years",
+    absoluteTitle: true,
     description:
-      "Changed jobs or got a raise? Add each salary period and get your Pakistan income tax per fiscal year, with mid-month changes and totals. Free and private.",
-    h1: "Pakistan Multi-Year Income Tax Calculator",
-    lead: "Salary changed or new job? Add each period and see your tax for every fiscal year.",
-    socialImageText: "Tax across several salaries and fiscal years",
+      "Calculate and compare Pakistan salary tax across multiple financial years. Account for salary increases, job changes and different salary periods using FBR tax slabs.",
+    h1: "Multi-Year Salary Tax Calculator Pakistan",
+    lead: "Compare tax for FY 2024–25 to 2026–27 (Tax Years 2025–2027), including salary increases, job changes and part-year salary.",
+    socialImageText: "Compare salary tax across financial years",
     keywords: [
       "multi year salary tax calculator Pakistan",
-      "salary increment tax calculator",
-      "income tax with job change Pakistan",
-      "fiscal year tax calculator",
-      "salary history tax",
+      "multi year income tax calculator Pakistan",
+      "compare salary tax across years",
+      "income tax comparison 2025-26 vs 2026-27",
+      "salary increment tax calculator Pakistan",
+      "salary tax after changing jobs Pakistan",
     ],
-    sitemap: { priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-28" },
+    sitemap: { priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-08" },
     navLabel: "Multi-year",
     appDescription:
       "Calculates Pakistan salary income tax across several salary periods, splitting each period by fiscal year and adding up gross, tax and net income.",
   },
   slabs: {
     path: "/income-tax-slabs",
-    title: "Pakistan Income Tax Slabs for Salaried Persons",
+    title: "Pakistan Income Tax Slabs 2026-27 – FBR Salary Tax Rates",
+    absoluteTitle: true,
     description:
-      "Salaried income tax slabs in Pakistan for every fiscal year from 2020–21 to 2026–27, with rates, income bands and surcharge rules as used by our calculators.",
-    h1: "Income Tax Slabs for Salaried Individuals",
-    lead: "The slab rates and income bands our calculators apply, for each fiscal year from 2020–21 to 2026–27.",
+      "FBR salary tax slabs for 2026-27 and earlier years back to 2020-21. See the tax-free salary limit, income tax rates and what changed from 2025-26.",
+    h1: "Pakistan Income Tax Slabs 2026-27",
+    lead: "Salaried income tax rates for FY 2026–27 (Tax Year 2027), what changed from 2025–26, and every year back to 2020–21.",
     socialImageText: "Salaried income tax slabs, year by year",
-    keywords: ["Pakistan income tax slabs", "salaried tax slabs 2026-27", "FBR tax slabs", "tax slabs 2025-26"],
+    keywords: [
+      "Pakistan income tax slabs",
+      "FBR salary tax slabs 2026-27",
+      "income tax rates Pakistan",
+      "tax free salary in Pakistan",
+      "historical income tax slabs Pakistan",
+    ],
     sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.slabs },
     navLabel: "Income Tax Slabs",
   },
   guides: {
     path: "/tax-guides",
     title: "Pakistan Tax Guides: Slabs, Deductions and Filing",
+    absoluteTitle: true,
     description:
-      "Plain-English guides to income tax in Pakistan for salaried people: how slabs work, deductions and credits, and how to file your return, with links to official FBR sources.",
+      "Plain-English income tax guides for salaried people in Pakistan: how slabs work, deductions and credits, and filing your return, with official FBR links.",
     h1: "Pakistan Tax Guides",
     lead: "Practical, plain-English guidance for understanding and filing income tax in Pakistan.",
     socialImageText: "Pakistan tax guides in plain English",
@@ -188,7 +201,8 @@ export const pages: Record<PageKey, PageSeo> = {
   },
   guideSlabs: {
     path: "/tax-guides/income-tax-slabs",
-    title: "Income Tax Slabs & System in Pakistan Explained",
+    title: "How Income Tax Slabs Work in Pakistan: Salaried Guide",
+    absoluteTitle: true,
     description:
       "How Pakistan's progressive income tax works for salaried people: slabs, tax years, the surcharge and a worked example, with links to the calculators.",
     h1: "Income Tax Slabs & System",
@@ -201,6 +215,7 @@ export const pages: Record<PageKey, PageSeo> = {
   guideDeductions: {
     path: "/tax-guides/tax-deductions-and-credits",
     title: "Tax Deductions & Credits for Salaried Persons in Pakistan",
+    absoluteTitle: true,
     description:
       "What deductions, tax credits and exemptions can mean for a salaried person in Pakistan, how they differ, and what our calculators do and do not include.",
     h1: "Tax Deductions & Credits",
@@ -213,8 +228,9 @@ export const pages: Record<PageKey, PageSeo> = {
   guideFiling: {
     path: "/tax-guides/filing-your-tax-return",
     title: "How to File Your Income Tax Return in Pakistan",
+    absoluteTitle: true,
     description:
-      "A step-by-step overview of filing an individual income tax return in Pakistan: registration on IRIS, documents to gather, the 30 September deadline and what to check.",
+      "How to file an individual income tax return in Pakistan: IRIS registration, documents to gather, the 30 September due date and what to check.",
     h1: "Filing Your Tax Return",
     lead: "The main steps of filing an individual income tax return with the FBR, from registration to submission.",
     socialImageText: "Filing your income tax return, step by step",
@@ -225,14 +241,28 @@ export const pages: Record<PageKey, PageSeo> = {
   faqs: {
     path: "/faqs",
     title: "Pakistan Income Tax FAQs: Slabs, Returns and NTN",
+    absoluteTitle: true,
     description:
-      "Plain answers to common questions about income tax in Pakistan: tax slabs, fiscal year, salary tax, NTN, IRIS, the 30 September return deadline and take-home pay.",
+      "Answers on Pakistan income tax: slabs, fiscal year, tax deduction from salary, NTN, IRIS, the 30 September return due date and take-home pay.",
     h1: "Frequently Asked Questions",
     lead: "Plain answers to common questions about income tax in Pakistan, for salaried people.",
     socialImageText: "Pakistan income tax questions, answered",
     keywords: ["Pakistan income tax FAQ", "what is NTN Pakistan", "salary tax questions Pakistan", "FBR return deadline"],
     sitemap: { priority: 0.6, changeFrequency: "monthly", lastModified: pageDates.faqs },
     navLabel: "FAQs",
+  },
+  news: {
+    path: "/tax-news",
+    title: "Pakistan Tax News – FBR and Salary Tax Updates",
+    absoluteTitle: true,
+    description:
+      "Pakistan tax news for salaried people: FBR return forms and deadlines and salary tax changes, each summarised in plain English with a link to its source.",
+    h1: "Pakistan Tax News",
+    lead: "Recent FBR and salary tax updates in plain English, each with a link to its source.",
+    socialImageText: "FBR and salary tax updates",
+    keywords: ["Pakistan tax news", "FBR news", "salary tax changes Pakistan", "income tax return deadline Pakistan"],
+    sitemap: { priority: 0.7, changeFrequency: "weekly", lastModified: pageDates.news },
+    navLabel: "Tax News",
   },
   about: {
     path: "/about",
@@ -293,7 +323,7 @@ export const pages: Record<PageKey, PageSeo> = {
     lead: "Our calculators and key pages in one place. Open one, copy its link or scan its QR code.",
     socialImageText: "Our calculators and key pages in one place",
     keywords: ["FindTaxCalculator sitemap", "Pakistan tax calculator pages"],
-    sitemap: { priority: 0.3, changeFrequency: "monthly", lastModified: "2026-11-30" },
+    sitemap: { priority: 0.3, changeFrequency: "monthly", lastModified: "2026-12-08" },
     navLabel: "Sitemap",
   },
 };
