@@ -26,7 +26,7 @@ export default function Hero({
               <p className="fx-hero-lead">{lead}</p>
             </div>
             <div className="fx-hero-trust">
-              <p className="fx-hero-update">Updated for FY 2026–2027 FBR tax slabs</p>
+              <p className="fx-hero-update">Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs</p>
               <p>Last updated: {site.taxRatesLastUpdated}</p>
               <p className="fx-hero-private">
                 <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">

@@ -1,3 +1,4 @@
+import { pages } from "@/lib/site";
 import { FISCAL_YEARS, type FiscalYear } from "@/lib/tax";
 
 /** "2026" → "2026–27" */
@@ -12,12 +13,9 @@ export default function HomeHeroIntro() {
     <section className="fx-hero fx-home-hero" aria-labelledby="page-title">
       <div className="fx-wrap fx-hero-grid">
         <div>
-          <p className="fx-home-badge">Pakistan salary tax calculator</p>
-          <h1 id="page-title">Pakistan salary &amp; income tax calculator.</h1>
-          <p className="fx-hero-lead">
-            Know what you owe and what you take home. Calculate your Pakistan salary income tax in seconds,
-            without the spreadsheets.
-          </p>
+          <p className="fx-home-badge">FY 2026–27 · Tax Year 2027</p>
+          <h1 id="page-title">{pages.home.h1}</h1>
+          <p className="fx-hero-lead">{pages.home.lead}</p>
           <ul className="fx-home-points">
             {["Free to use", "No sign-up", "Private calculations"].map((point) => (
               <li key={point}>

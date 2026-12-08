@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { Faq } from "@/lib/faqs";
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
@@ -89,7 +90,17 @@ export default function FaqSection({
                   className={`faq-panel ${isOpen ? "faq-panel-open" : ""}`}
                 >
                   <div className="faq-panel-inner">
-                    <p className="faq-answer-text">{faq.a}</p>
+                    <p className="faq-answer-text">
+                      {faq.a}
+                      {faq.more ? (
+                        <>
+                          {" "}
+                          <Link className="fx-text-link" href={faq.more.href}>
+                            {faq.more.label}
+                          </Link>
+                        </>
+                      ) : null}
+                    </p>
                   </div>
                 </div>
               </div>

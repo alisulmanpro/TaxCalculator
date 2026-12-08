@@ -1,5 +1,16 @@
+import { salaryExamples } from "@/lib/examples";
 import { currency } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
+
+/** Headings worded the way people search for each salary. */
+const exampleTitles: Record<number, string> = {
+  100000: "How much tax on a Rs. 100,000 salary in Pakistan?",
+  150000: "Tax on a Rs. 150,000 monthly salary",
+  200000: "Salary after tax on Rs. 200,000",
+  300000: "Income tax on a Rs. 300,000 salary",
+};
+
+const rupees = (value: number) => currency(Math.round(value));
 
 export interface CommonSalaryRow {
   monthly: number;
@@ -68,6 +79,19 @@ export default function CommonSalariesSection() {
           Figures use the full salary with no deductions. Monthly tax is annual tax divided by 12, rounded
           to the nearest rupee.
         </p>
+
+        <div className="fx-examples">
+          {salaryExamples.map((example) => (
+            <div className="calc-method-card fx-rise" key={example.monthly}>
+              <h3>{exampleTitles[example.monthly]}</h3>
+              <p>
+                On {rupees(example.monthly)} a month, income tax for FY 2026–27 is {rupees(example.taxMonthly)} a month (
+                {rupees(example.taxYearly)} a year). Take-home salary is {rupees(example.takeHomeMonthly)} a month, or{" "}
+                {rupees(example.takeHomeYearly)} a year.
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

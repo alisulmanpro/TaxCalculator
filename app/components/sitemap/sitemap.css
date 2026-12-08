@@ -1,4 +1,4 @@
-/* Sitemap page: WordPress-style list of pages / posts with copy link and QR code. Tokens come from app/globals.css. */
+/* Sitemap page: WordPress-style list of pages with copy link and QR code. Tokens come from app/globals.css. */
 .sm-wrap {
   max-width: 1100px;
   margin: 0 auto;
@@ -12,7 +12,7 @@
   overflow: hidden;
 }
 
-/* ── top bar: tabs / heading, search, site QR ── */
+/* ── top bar: heading, search, site QR ── */
 .sm-bar {
   display: flex;
   flex-wrap: wrap;
@@ -32,31 +32,6 @@
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.sm-tabs {
-  display: flex;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  background: var(--mint);
-}
-.sm-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--ink-2);
-}
-.sm-tab:hover {
-  color: var(--green-hover);
-}
-.sm-tab[aria-selected="true"] {
-  background: var(--green);
-  color: #fff;
-}
 .sm-count {
   display: inline-block;
   min-width: 26px;
@@ -68,10 +43,6 @@
   font-size: 14px;
   font-weight: 700;
   text-align: center;
-}
-.sm-tab[aria-selected="true"] .sm-count {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
 }
 .sm-tools {
   display: flex;
@@ -409,9 +380,6 @@
     grid-column: 1 / -1;
     border-color: var(--line);
   }
-  .sm-tab {
-    padding: 0 14px;
-  }
   .qr-body {
     padding: 20px;
   }
@@ -435,7 +403,6 @@
   .qr-dialog[open]::backdrop {
     animation: fade-in 0.3s ease-out;
   }
-  .sm-tab,
   .sm-btn,
   .sm-item {
     transition:
