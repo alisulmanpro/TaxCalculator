@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import CurrentYear from "./CurrentYear";
+import SocialIcons from "./SocialIcons";
 import { pages, site } from "@/lib/site";
 
 const guides = [
@@ -35,13 +36,10 @@ export default function Footer() {
           <div className="fx-footer-brand">
             <Logo footer />
             <p>
-              Free Pakistan salary and income tax calculators to help you understand your tax liability
-              and take-home pay.
+              Free Pakistan salary and income tax calculators. Results are general estimates, not tax or
+              legal advice.
             </p>
-            <p className="fx-footer-note">
-              This calculator provides general estimates of Pakistan salary income tax in rupees and does
-              not constitute tax or legal advice.
-            </p>
+            <SocialIcons />
           </div>
 
           <nav aria-labelledby="footer-guides-title">
@@ -74,7 +72,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="fx-footer-contact">
             <h2>Contact Us</h2>
             <dl>
               <div>
@@ -101,6 +99,15 @@ export default function Footer() {
           </p>
           <span className="fx-footer-sep" aria-hidden="true" />
           <p>Designed with ❤️ in Pakistan</p>
+          {/* Rising steps, like tax slabs: decoration only. */}
+          <span className="fx-footer-steps" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
         </div>
       </div>
     </footer>

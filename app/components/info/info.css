@@ -47,7 +47,7 @@
 }
 /* ─────────────────────────────────────── Bands and headings ─────────────────────────────────────── */
 .ft-band {
-  padding: 48px 0;
+  padding: 36px 0;
 }
 .ft-band[data-tone="soft"] {
   background: var(--ft-soft);
@@ -57,10 +57,10 @@
 }
 .ft-band-head {
   max-width: 62ch;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 .ft-band-head p {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--ft-muted);
   line-height: 1.7;
 }
@@ -69,16 +69,16 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   border: 1px solid #c3dccf;
-  border-radius: 14px;
+  border-radius: 11px;
   background: #e1f0e8;
   color: var(--ft-green);
 }
 .ft-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 21px;
+  height: 21px;
 }
 /* Highlight cards (Privacy Policy). */
 .ft-highlights {
@@ -89,23 +89,29 @@
   list-style: none;
 }
 .ft-highlights li {
-  padding: 22px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 16px;
   border: 1px solid var(--ft-line);
   border-radius: 14px;
   background: #fff;
 }
-.ft-highlights h3 {
-  margin: 16px 0 8px;
+.ft-highlights li > :not(.ft-icon, h3) {
+  grid-column: 1 / -1;
 }
 .ft-highlights p {
   margin: 0;
   color: var(--ft-muted);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 .ft-highlights a {
   display: inline-block;
-  margin-top: 6px;
+  justify-self: start;
+  margin-top: -6px;
   padding: 6px 0;
   font-size: 14.5px;
   font-weight: 650;
@@ -186,8 +192,9 @@
 }
 .ft-callout {
   display: flex;
-  gap: 14px;
-  padding: 16px 18px;
+  gap: 12px;
+  padding: 13px 16px;
+  font-size: 15px;
   border: 1px solid #bfdacb;
   border-radius: 12px;
   background: var(--ft-tint);
@@ -213,13 +220,13 @@
 }
 /* ─────────────────────────────────────────── Closing band ─────────────────────────────────────────── */
 .ft-cta {
-  padding: 48px 0;
+  padding: 32px 0;
   background: var(--ft-green);
   color: #fff;
 }
 .ft-cta-inner {
   display: grid;
-  gap: 24px;
+  gap: 18px;
 }
 .ft-page .ft-cta h2 {
   color: #fff;
@@ -241,8 +248,8 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 50px;
-  padding: 12px 26px;
+  min-height: 46px;
+  padding: 10px 22px;
   border-radius: 10px;
   background: #fff;
   color: var(--ft-green);
@@ -287,8 +294,9 @@
   margin: 14px 0 0;
 }
 .ft-challenges {
+  align-self: start;
   margin: 0;
-  padding: 6px 22px;
+  padding: 2px 16px;
   border: 1px solid var(--ft-line);
   border-radius: 16px;
   background: #fff;
@@ -296,39 +304,46 @@
 }
 .ft-challenges li {
   display: flex;
-  gap: 16px;
-  padding: 18px 0;
+  gap: 12px;
+  padding: 12px 0;
 }
 .ft-challenges li + li {
   border-top: 1px solid var(--ft-line);
 }
 .ft-challenges p {
-  margin: 6px 0 0;
+  margin: 3px 0 0;
   color: var(--ft-muted);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 .ft-cards {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .ft-cards > li {
-  padding: 24px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 14px;
+  padding: 16px;
   border: 1px solid var(--ft-line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fff;
 }
+.ft-cards > li > .ft-icon {
+  grid-row: span 2;
+}
 .ft-cards h3 {
-  margin: 16px 0 8px;
+  margin: 0 0 4px;
 }
 .ft-cards p {
   margin: 0;
   color: var(--ft-muted);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 /* Principles: one ruled grid instead of a second set of cards. */
 .ft-principles {
@@ -344,30 +359,33 @@
 }
 .ft-principles li {
   display: flex;
-  gap: 16px;
-  padding: 22px;
+  gap: 14px;
+  padding: 16px;
   background: #fff;
 }
 .ft-principles p {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   color: var(--ft-muted);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 .ft-tools {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .ft-page .ft-tool {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-items: center;
+  column-gap: 12px;
   height: 100%;
-  padding: 26px;
+  padding: 18px;
   border: 1px solid #c9ddd1;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fff;
   color: var(--ft-text);
   text-decoration: none;
@@ -376,27 +394,28 @@
   border-color: var(--ft-green);
   color: var(--ft-text);
 }
-.ft-tool h3 {
-  margin: 18px 0 8px;
-  font-size: 1.1875rem;
+.ft-tool > :not(.ft-icon, h3) {
+  grid-column: 1 / -1;
 }
 .ft-tool p {
-  margin: 0;
+  margin: 12px 0 0;
   color: var(--ft-muted);
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
 }
 .ft-tool .ft-tool-cover {
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--ft-text);
   font-size: 14.5px;
   font-weight: 550;
 }
 .ft-tool-go {
   display: inline-flex;
+  grid-row: 4;
   align-items: center;
+  align-self: end;
   gap: 8px;
-  margin-top: auto;
-  padding-top: 20px;
+  padding-top: 12px;
   color: var(--ft-green);
   font-weight: 700;
 }
@@ -410,10 +429,10 @@
 .ft-page .ft-steps li {
   position: relative;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  column-gap: 18px;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 14px;
   align-content: start;
-  padding-bottom: 28px;
+  padding-bottom: 20px;
 }
 .ft-steps li:last-child {
   padding-bottom: 0;
@@ -422,9 +441,9 @@
 .ft-steps li:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 60px;
-  bottom: 8px;
-  left: 25px;
+  top: 46px;
+  bottom: 6px;
+  left: 19px;
   width: 2px;
   background: var(--ft-line);
 }
@@ -433,24 +452,25 @@
   grid-row: span 2;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--ft-green);
   color: #fff;
+  font-size: 14px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 .ft-steps h3 {
   align-self: center;
   min-height: 24px;
-  padding-top: 14px;
+  padding-top: 9px;
 }
 .ft-steps p {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--ft-muted);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 .ft-sources {
   display: grid;
@@ -475,10 +495,10 @@
   grid-template-areas:
     "logo out"
     "text text";
-  gap: 12px 16px;
+  gap: 8px 14px;
   align-content: start;
   align-items: start;
-  padding: 18px;
+  padding: 13px 14px;
   border: 1px solid var(--ft-line);
   border-radius: 14px;
   background: #fff;
@@ -496,8 +516,8 @@
   display: block;
   margin-top: 4px;
   color: var(--ft-muted);
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.55;
 }
 /* The logo has its own row (the FBR one is very wide), with the name and text below it. */
 .ft-source-logo {
@@ -505,7 +525,7 @@
   grid-area: logo;
   align-items: center;
   min-width: 0;
-  height: 56px;
+  height: 42px;
 }
 .ft-source-logo img {
   display: block;
@@ -515,7 +535,7 @@
   max-height: 100%;
 }
 .ft-source-logo[data-source="fbr"] img {
-  max-width: min(100%, 280px);
+  max-width: min(100%, 240px);
 }
 .ft-source-logo[data-source="iris"] img {
   max-height: 33px; /* the file is 33px tall: never scale it up */
@@ -556,10 +576,10 @@
     padding-bottom: 0;
   }
   .ft-steps li:not(:last-child)::before {
-    top: 25px;
+    top: 19px;
     right: -20px;
     bottom: auto;
-    left: 68px;
+    left: 54px;
     width: auto;
     height: 2px;
   }
@@ -567,17 +587,17 @@
     grid-row: auto;
   }
   .ft-steps h3 {
-    padding-top: 18px;
+    padding-top: 12px;
   }
 }
 @media (min-width: 960px) {
   .ft-band {
-    padding: 72px 0;
+    padding: 40px 0;
   }
   .ft-why,
   .ft-sources {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 56px;
+    gap: 44px;
   }
   .ft-highlights {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -587,13 +607,14 @@
 /* ───────────────────────────────────── Document and contents ───────────────────────────────────── */
 .ft-doc {
   display: grid;
-  gap: 24px;
-  padding: 32px 0 56px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 0 40px;
 }
 .ft-toc {
-  padding: 20px 22px;
+  padding: 14px 16px;
   border: 1px solid var(--ft-line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fff;
 }
 .ft-toc-title {
@@ -613,7 +634,7 @@
   min-height: 40px;
   padding: 8px 0;
   color: var(--ft-text);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.4;
   text-decoration: none;
 }
@@ -638,7 +659,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  padding: 24px 18px;
+  padding: 18px 16px;
+}
+.ft-section h2 {
+  font-size: 1.3125rem;
 }
 .ft-section + .ft-section {
   border-top: 1px solid var(--ft-line);
@@ -647,8 +671,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--ft-green);
   color: #fff;
@@ -709,28 +733,41 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ft-section {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 20px;
-    padding: 34px 32px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 24px;
   }
   .ft-section[data-plain] {
     grid-template-columns: minmax(0, 1fr);
   }
   .ft-badge {
-    width: 40px;
-    height: 40px;
-    font-size: 15px;
+    width: 32px;
+    height: 32px;
   }
 }
 @media (min-width: 1000px) {
   .ft-doc {
-    padding-top: 40px;
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding-top: 28px;
+  }
+  .ft-toc {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
   }
   .ft-toc ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-page .ft-toc a {
+    min-height: 32px;
+    padding: 6px 0;
+    font-size: 14px;
   }
   .ft-section {
-    padding: 38px 44px;
+    padding: 24px 28px;
   }
 }
 
@@ -763,7 +800,7 @@
 }
 .ft-table-wrap th,
 .ft-table-wrap td {
-  padding: 11px 16px;
+  padding: 9px 14px;
   border-top: 1px solid var(--ft-line);
   text-align: left;
 }
@@ -797,9 +834,9 @@
 .ft-page .ft-linkcards a {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
   height: 100%;
-  padding: 16px;
+  padding: 13px 14px;
   border: 1px solid var(--ft-line);
   border-radius: 14px;
   background: #fff;
@@ -824,7 +861,7 @@
   font-size: 14.5px;
 }
 .ft-linkcards-wrap {
-  padding: 8px 0 56px;
+  padding: 8px 0 40px;
 }
 .ft-callout + .ft-linkcards-wrap {
   margin-top: 28px;
@@ -833,118 +870,7 @@
   margin-bottom: 16px;
 }
 
-/* Contact */
-.ft-contact {
-  display: grid;
-  gap: 20px;
-  padding: 32px 0 24px;
-}
-.ft-contact-card {
-  padding: 26px 24px;
-  border: 1px solid var(--ft-line);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 22px 44px -34px rgba(10, 63, 48, 0.4);
-}
-.ft-contact-card > * + * {
-  margin-top: 14px;
-}
-.ft-contact-card p {
-  margin: 0;
-  line-height: 1.7;
-}
-.ft-contact-card ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ft-contact-card li {
-  position: relative;
-  padding-left: 22px;
-}
-.ft-contact-card li + li {
-  margin-top: 8px;
-}
-.ft-contact-card li::before {
-  content: "";
-  position: absolute;
-  top: 0.72em;
-  left: 4px;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--ft-green);
-}
-.ft-contact-address {
-  color: var(--ft-heading);
-  font-size: clamp(1rem, 0.85rem + 1.5vw, 1.375rem);
-  font-weight: 750;
-  overflow-wrap: anywhere;
-}
-.ft-page .ft-contact-address a {
-  color: var(--ft-green);
-}
-.ft-page .ft-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 50px;
-  padding: 12px 24px;
-  border-radius: 10px;
-  background: var(--ft-green);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-.ft-page .ft-button:hover {
-  background: #0a4735;
-  color: #fff;
-}
-
-/* Tax Guides index: facts card beside the popular questions, sources in a row */
-.ft-glance {
-  display: grid;
-  gap: 24px;
-  align-items: start;
-}
-.ft-glance-card {
-  padding: 24px;
-  border: 1px solid #c9ddd1;
-  border-radius: 16px;
-  background: #fff;
-}
-.ft-glance-card h2,
-.ft-glance-faq h2 {
-  margin: 0 0 16px;
-}
-.ft-glance-card dl {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-}
-.ft-glance-card dl > div {
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--ft-line);
-}
-.ft-glance-card dt {
-  color: var(--ft-muted);
-  font-size: 14.5px;
-}
-.ft-glance-card dd {
-  margin: 4px 0 0;
-  color: var(--ft-heading);
-  font-size: 1.1875rem;
-  font-weight: 700;
-}
-.ft-glance-card p {
-  margin: 16px 0 0;
-  font-weight: 600;
-}
-.ft-glance-more {
-  margin: 14px 0 0;
-  font-weight: 600;
-}
+/* Tax Guides index: sources in a row (its other blocks are in guides-index.css) */
 .ft-source-grid {
   margin-bottom: 24px;
 }
@@ -952,13 +878,6 @@
   margin-top: 0;
 }
 @media (min-width: 900px) {
-  .ft-tools[data-cols="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .ft-glance {
-    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-    gap: 32px;
-  }
   .ft-source-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -985,8 +904,8 @@
 /* FAQ */
 .ft-faq {
   display: grid;
-  gap: 28px;
-  padding: 32px 0 56px;
+  gap: 18px;
+  padding: 24px 0 40px;
 }
 .ft-faq-group h2 {
   margin-bottom: 14px;
@@ -1043,8 +962,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
-  padding: 14px 20px;
+  min-height: 50px;
+  padding: 12px 18px;
   color: var(--ft-heading);
   font-weight: 650;
   line-height: 1.45;
@@ -1086,13 +1005,6 @@
 @media (min-width: 700px) {
   .ft-linkcards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ft-contact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-  .ft-contact-card {
-    padding: 32px;
   }
 }
 @media (min-width: 1000px) {
@@ -1152,7 +1064,7 @@
   .ft-page :is(.ft-cards > li, .ft-highlights > li):hover {
     border-color: var(--ft-green);
   }
-  .ft-page :is(.ft-cards > li, .ft-highlights > li, .ft-principles > li, .ft-contact-card):hover .ft-icon {
+  .ft-page :is(.ft-cards > li, .ft-highlights > li, .ft-principles > li):hover .ft-icon {
     border-color: var(--ft-green);
     background: var(--ft-green);
     color: #fff;
@@ -1183,7 +1095,6 @@
 
   .ft-cards > li,
   .ft-highlights > li,
-  .ft-contact-card,
   .ft-page .ft-linkcards a,
   .ft-page .ft-tool,
   .ft-source-list a,
@@ -1228,7 +1139,6 @@
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .ft-cards > li:hover,
   .ft-highlights > li:hover,
-  .ft-contact-card:hover,
   .ft-page .ft-linkcards a:hover,
   .ft-page .ft-tool:hover {
     transform: translateY(-3px);
@@ -1260,5 +1170,201 @@
   }
   .ft-faq-list summary:hover {
     padding-left: 6px;
+  }
+}
+
+/* ──────────────────────────────── Dark panels (surface and colours: globals.css) ──────────────────────────────── */
+.ft-page .dk-panel a,
+.ft-page .dk-panel a:hover {
+  color: #fff;
+}
+
+/* One section of a document. */
+.ft-section.dk-panel {
+  margin: 8px;
+  border-radius: 14px;
+}
+.ft-section.dk-panel + .ft-section,
+.ft-section + .ft-section.dk-panel {
+  border-top: 0;
+}
+.ft-section.dk-panel .ft-badge {
+  background: #fff;
+  color: var(--ft-forest);
+}
+.ft-section.dk-panel :is(p, li, strong) {
+  color: #fff;
+}
+/* The table uses the whole panel; the text keeps its reading width. */
+.ft-section.dk-panel .ft-prose {
+  max-width: none;
+}
+.ft-section.dk-panel .ft-prose > :is(p, ul) {
+  max-width: 70ch;
+}
+.ft-section.dk-panel .ft-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ft-section.dk-panel .ft-prose ul li {
+  margin-top: 0;
+  padding-block: 9px;
+  border-top: 1px solid var(--dk-line);
+}
+.ft-section.dk-panel .ft-prose ul li:last-child {
+  border-bottom: 1px solid var(--dk-line);
+}
+.ft-section.dk-panel .ft-prose ul li::before {
+  top: calc(9px + 0.72em);
+  background: #f28c28;
+}
+.ft-section.dk-panel .ft-prose ul li strong,
+.ft-section.dk-panel .ft-prose > p > strong {
+  color: var(--dk-warm);
+}
+.dk-panel .ft-callout[data-tone] {
+  border-color: var(--dk-line);
+  background: var(--dk-fill);
+}
+.dk-panel .ft-callout[data-tone] > svg {
+  color: #f28c28;
+}
+.ft-section.dk-panel .ft-callout .ft-callout-title {
+  color: var(--dk-warm);
+}
+
+/* Its table: ruled rows, with the last column (the rate or the tax) as a white strip. */
+.dk-panel .ft-table-wrap {
+  border: 0;
+  border-radius: 10px;
+}
+.dk-panel .ft-table-wrap table {
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.dk-panel .ft-table-wrap :is(th, td) {
+  border-top: 1px solid var(--dk-line);
+  color: #fff;
+}
+.dk-panel .ft-table-wrap thead th {
+  border-top: 0;
+  border-bottom: 2px solid #f28c28;
+  background: var(--dk-fill);
+  color: var(--dk-soft);
+}
+.dk-panel .ft-table-wrap thead th:first-child {
+  border-top-left-radius: 10px;
+}
+.dk-panel .ft-table-wrap thead th:last-child {
+  border-radius: 10px 10px 0 0;
+  background: #f28c28;
+  color: #1c1206;
+}
+.dk-panel .ft-table-wrap tbody td:last-child {
+  border-top-color: var(--ft-line);
+  background: #fff;
+  color: #0a4735;
+  font-weight: 750;
+}
+.dk-panel .ft-table-wrap table:not(:has(tfoot)) tbody tr:last-child td:last-child {
+  border-radius: 0 0 10px 10px;
+}
+.dk-panel .ft-table-wrap tfoot :is(th, td) {
+  background: var(--dk-fill);
+  color: #fff;
+}
+.dk-panel .ft-table-wrap tfoot td {
+  border-radius: 0 0 10px 10px;
+  background: #f28c28;
+  color: #1c1206;
+}
+
+/* About: the three steps. */
+.ft-steps.dk-panel {
+  padding: 22px 18px;
+}
+.ft-steps.dk-panel p {
+  color: var(--dk-soft);
+}
+.ft-steps.dk-panel .ft-step-num {
+  background: #fff;
+  color: var(--ft-forest);
+}
+.ft-steps.dk-panel li:last-child .ft-step-num {
+  background: #f28c28;
+  color: #1c1206;
+}
+.ft-steps.dk-panel li:not(:last-child)::before {
+  background: rgb(255 255 255 / 0.3);
+}
+
+/* Privacy Policy: the four highlights as ruled columns. */
+.ft-privacy-panel {
+  padding: 22px 18px;
+}
+.ft-privacy-panel .ft-highlights {
+  gap: 0;
+}
+.ft-privacy-panel .ft-highlights li {
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--dk-line);
+  border-radius: 0;
+  background: transparent;
+}
+.ft-privacy-panel .ft-highlights p {
+  color: var(--dk-soft);
+}
+.ft-page .ft-privacy-panel .ft-highlights a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ft-page .ft-privacy-panel .ft-highlights > li:hover {
+  transform: none;
+  border-color: var(--dk-line);
+  box-shadow: none;
+}
+.ft-page .ft-privacy-panel .ft-highlights > li:hover .ft-icon {
+  border-color: #f28c28;
+  background: #f28c28;
+  color: #1c1206;
+}
+
+@media (min-width: 700px) {
+  .ft-steps.dk-panel {
+    padding: 28px;
+  }
+  .ft-privacy-panel {
+    padding: 28px;
+  }
+}
+@media (min-width: 960px) {
+  .ft-privacy-panel .ft-highlights li {
+    padding: 4px 18px;
+    border-top: 0;
+    border-left: 1px solid var(--dk-line);
+  }
+  .ft-privacy-panel .ft-highlights li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .ft-privacy-panel .ft-highlights li:last-child {
+    padding-right: 0;
+  }
+  .ft-page .ft-privacy-panel .ft-highlights > li:hover {
+    border-left-color: var(--dk-line);
+  }
+}
+@media (max-width: 600px) {
+  .ft-section.dk-panel {
+    margin: 6px;
+    padding: 16px 10px;
+  }
+  .dk-panel .ft-table-wrap table {
+    font-size: 13.5px;
+  }
+  .dk-panel .ft-table-wrap :is(th, td) {
+    padding: 9px 7px;
   }
 }

@@ -12,6 +12,10 @@ export const salaryExamples = [100_000, 150_000, 200_000, 300_000].map((monthly)
     takeHomeMonthly: result.takeHome / 12,
     taxYearly: result.tax,
     takeHomeYearly: result.takeHome,
+    /** Tax as a percentage of the whole salary. */
+    effectiveRate: result.effective,
+    /** The part of the annual salary that falls in each slab it reaches, and the tax on that part. */
+    slabs: result.bands.filter((band) => band.income > 0).map(({ income, rate, tax }) => ({ income, rate, tax })),
   };
 });
 

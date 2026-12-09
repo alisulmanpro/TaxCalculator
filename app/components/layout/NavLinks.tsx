@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { calculatorPaths, mainNav, menuContains, type NavItem } from "@/lib/navigation";
 import { pages } from "@/lib/site";
 
 /** Same width as the CSS breakpoint in app/chrome.css where the full menu bar appears. */
 const DESKTOP = "(min-width: 920px)";
+/** How long a dropdown opened by hovering stays after the mouse leaves it, so a short slip does not close it. */
+const HOVER_CLOSE_MS = 180;
 
 type Menu = Extract<NavItem, { type: "menu" }>;
 
@@ -21,6 +23,7 @@ function Chevron() {
 
 /**
  * Main navigation: a menu bar on wide screens, a toggled panel on small ones.
+ * On the menu bar a dropdown opens when the mouse is over it, and also by click, touch or keyboard.
  * Dropdowns are plain disclosures (button + list of links). All links are in the server HTML.
  */
 export default function NavLinks({ label }: { label: string }) {
@@ -32,6 +35,12 @@ export default function NavLinks({ label }: { label: string }) {
   const burger = useRef<HTMLButtonElement>(null);
   // Set when a menu is opened with an arrow key, so focus moves into it once it is shown.
   const focusOnOpen = useRef<"first" | "last" | null>(null);
+  // The menu that is open only because the mouse is over it. A click on it keeps it open.
+  const hoverMenu = useRef<string | null>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const stopHoverTimer = () => window.clearTimeout(hoverTimer.current);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 
   const closeAll = () => {
     setOpenMenu(null);
@@ -121,11 +130,39 @@ export default function NavLinks({ label }: { label: string }) {
     links[next]?.focus();
   };
 
+  // Hovering is for a mouse on the menu bar only: a finger has no hover, and the small-screen panel expands by tap.
+  const canHover = (event: ReactPointerEvent) => event.pointerType === "mouse" && window.matchMedia(DESKTOP).matches;
+
+  const onMenuEnter = (id: string) => (event: ReactPointerEvent<HTMLLIElement>) => {
+    if (!canHover(event)) return;
+    stopHoverTimer();
+    if (openMenu === id) return;
+    hoverMenu.current = id;
+    setOpenMenu(id);
+  };
+
+  const onMenuLeave = (id: string) => (event: ReactPointerEvent<HTMLLIElement>) => {
+    if (!canHover(event) || hoverMenu.current !== id) return;
+    const element = event.currentTarget;
+    stopHoverTimer();
+    hoverTimer.current = window.setTimeout(() => {
+      // Someone moving through the menu with the keyboard keeps it, wherever the mouse goes.
+      if (element.contains(document.activeElement)) return;
+      hoverMenu.current = null;
+      setOpenMenu((current) => (current === id ? null : current));
+    }, HOVER_CLOSE_MS);
+  };
+
   const renderMenu = (item: Menu) => {
     const open = openMenu === item.id;
     const current = menuContains(item, pathname);
     const panelId = `nav-menu-${item.id}`;
-    const toggle = () => setOpenMenu(open ? null : item.id);
+    const toggle = () => {
+      stopHoverTimer();
+      const keepOpen = open && hoverMenu.current === item.id;
+      hoverMenu.current = null;
+      setOpenMenu(keepOpen || !open ? item.id : null);
+    };
 
     return (
       <li
@@ -134,6 +171,8 @@ export default function NavLinks({ label }: { label: string }) {
         data-menu={item.id}
         data-open={open || undefined}
         data-current={current || undefined}
+        onPointerEnter={onMenuEnter(item.id)}
+        onPointerLeave={onMenuLeave(item.id)}
         onBlur={(event) => {
           // On the menu bar, tabbing on to something else closes the dropdown. Not in the small-screen
           // panel: closing there on focus change would move the item being tapped before the tap lands.

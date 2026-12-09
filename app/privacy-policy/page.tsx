@@ -63,8 +63,8 @@ const sections: DocSection[] = [
           <div>
             <dt>Messages you send</dt>
             <dd>
-              If you email us, we receive your email address, your name if you include it, your message and any
-              attachments.
+              If you use the <a href="#contact-form">contact form</a> or email us, we receive your email address, your
+              name and your message, and any attachments you email.
             </dd>
           </div>
           <div>
@@ -78,6 +78,15 @@ const sections: DocSection[] = [
         <p>
           We do not ask for payment details, identity documents or passwords, and the website has no newsletter or
           sign-up form.
+        </p>
+        <h3 id="contact-form">The contact form</h3>
+        <p>
+          The form on our <Link href="/contact">Contact page</Link> asks for your name, email address and message. It is
+          delivered by Web3Forms, a service run by Web3Creative. When you press “Send Message”, your browser sends what
+          you typed straight to Web3Forms, with technical details such as your IP address, browser details and the page
+          you sent it from. Web3Forms emails the message to us, keeps a copy and may check it with spam-filtering
+          services such as CleanTalk and Akismet. Nothing you type in the form is sent before you press the button. If
+          you would rather not use it, email us instead.
         </p>
       </>
     ),
@@ -252,8 +261,10 @@ const sections: DocSection[] = [
         <p>
           Cloudflare hosts and delivers the website, so it processes technical request data for us. You can read{" "}
           <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</ExternalLink>.
-          If you email us, the email services used to send and receive the message also process it. The website’s
-          fonts and scripts are served from our own domain.
+          If you send the contact form, Web3Forms processes the message for us; see{" "}
+          <ExternalLink href="https://web3forms.com/privacy">Web3Forms’ Privacy Policy</ExternalLink>. If you email us,
+          the email services used to send and receive the message also process it. The website’s fonts and scripts are
+          served from our own domain.
         </p>
         <p>
           We link to other websites, such as the Federal Board of Revenue (FBR), the FBR IRIS portal and Pakistan
@@ -274,8 +285,8 @@ const sections: DocSection[] = [
           showing it inside a frame and limit what is passed on when you follow a link to another site.
         </p>
         <p>
-          No website or internet transmission can be guaranteed completely secure. Please do not email identity
-          numbers, bank details, passwords or full tax records.
+          No website or internet transmission can be guaranteed completely secure. Please do not send identity numbers,
+          bank details, passwords or full tax records by email or through the contact form.
         </p>
       </>
     ),
@@ -305,6 +316,10 @@ const sections: DocSection[] = [
           </dd>
         </div>
         <div>
+          <dt>Contact form copies</dt>
+          <dd>Web3Forms keeps them for up to three years by default and then deletes them. You can ask us to delete yours.</dd>
+        </div>
+        <div>
           <dt>Emails</dt>
           <dd>Kept as long as needed to deal with your message and keep a record of it. You can ask us to delete them.</dd>
         </div>
@@ -323,7 +338,7 @@ const sections: DocSection[] = [
       <>
         <p>We do not sell or rent personal information. Information may be disclosed:</p>
         <ul>
-          <li>to service providers that run the website or our email, for that purpose;</li>
+          <li>to service providers that run the website, the contact form or our email, for that purpose;</li>
           <li>when the law, a court or a competent authority requires it; or</li>
           <li>when it is needed to protect the website, its visitors or legal rights, for example against abuse.</li>
         </ul>
@@ -337,8 +352,8 @@ const sections: DocSection[] = [
     body: (
       <p>
         The website is a general tool about salary income tax and is not aimed at children. We do not knowingly ask
-        children for personal information. If you believe a child has emailed us personal information, contact us and
-        we will delete it.
+        children for personal information. If you believe a child has sent us personal information, contact us and we
+        will delete it.
       </p>
     ),
   },
@@ -358,7 +373,8 @@ const sections: DocSection[] = [
             <ExternalLink href="https://www.google.com/settings/ads">Google’s ad settings</ExternalLink>. This applies
             to Google ads on other websites today, and would apply here if we show them.
           </li>
-          <li>Ask us what we hold about you, such as your emails, and ask us to correct or delete it.</li>
+          <li>Email us instead of using the contact form.</li>
+          <li>Ask us what we hold about you, such as your messages, and ask us to correct or delete it.</li>
         </ul>
         <p>
           Depending on where you live, the law may give you further rights. To make a request, email {email}. We may
@@ -378,7 +394,9 @@ const sections: DocSection[] = [
         country. Cloudflare runs a global network and states that it primarily stores information in the United States
         and the European Economic Area. Its{" "}
         <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Privacy Policy</ExternalLink> explains the
-        safeguards it relies on for international transfers.
+        safeguards it relies on for international transfers. Web3Forms, which delivers contact form messages, may also
+        process them outside Pakistan; its{" "}
+        <ExternalLink href="https://web3forms.com/privacy">Privacy Policy</ExternalLink> explains how.
       </p>
     ),
   },
@@ -419,7 +437,7 @@ const highlights: { icon: IconName; title: string; text: string; href: string; l
   {
     icon: "shield",
     title: "Privacy and Security",
-    text: "No account is needed and we keep no database of calculator entries. Our host records technical request data.",
+    text: "No account and no database of calculator entries. Our host logs requests; Web3Forms delivers contact messages.",
     href: "#storage-and-security",
     link: "Storage and security",
   },
@@ -445,6 +463,7 @@ export default function PrivacyPolicyPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("privacy", "Home")} />
       <PageHero
+        art="privacy"
         eyebrow="Privacy & data protection"
         title={page.h1}
         description={page.lead}
@@ -454,21 +473,23 @@ export default function PrivacyPolicyPage() {
 
       <section className="ft-band" data-tone="soft" aria-labelledby="at-a-glance">
         <div className="ft-wrap">
-          <div className="ft-band-head">
-            <h2 id="at-a-glance">Privacy at a glance</h2>
+          <div className="dk-panel ft-privacy-panel">
+            <div className="ft-band-head">
+              <h2 id="at-a-glance">Privacy at a glance</h2>
+            </div>
+            <ul className="ft-highlights">
+              {highlights.map((item) => (
+                <li key={item.title}>
+                  <span className="ft-icon">
+                    <Icon name={item.icon} size={22} />
+                  </span>
+                  <h3 id={`glance-${item.href.slice(1)}`}>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <a href={item.href}>{item.link}</a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="ft-highlights">
-            {highlights.map((item) => (
-              <li key={item.title}>
-                <span className="ft-icon">
-                  <Icon name={item.icon} size={22} />
-                </span>
-                <h3 id={`glance-${item.href.slice(1)}`}>{item.title}</h3>
-                <p>{item.text}</p>
-                <a href={item.href}>{item.link}</a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

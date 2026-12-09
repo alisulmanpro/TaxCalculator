@@ -1,7 +1,7 @@
 // Builders for page <head> metadata and JSON-LD structured data.
 // All text comes from lib/site.ts and lib/faqs.ts — edit those, not this file.
 import type { Metadata } from "next";
-import { absoluteUrl, fullTitle, pageDates, pages, site, type CalculatorKey, type PageKey } from "./site";
+import { absoluteUrl, fullTitle, pageDates, pages, site, socialLinks, type CalculatorKey, type PageKey } from "./site";
 import type { Faq } from "./faqs";
 
 /** Metadata for one page (title, description, canonical, social cards). */
@@ -40,6 +40,7 @@ const ids = {
 
 /** Organization + WebSite. Rendered once, in the root layout. */
 export function siteJsonLd() {
+  const sameAs = [...site.sameAs, ...socialLinks.map((link): string => link.url).filter(Boolean)];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -58,7 +59,7 @@ export function siteJsonLd() {
           availableLanguage: "English",
         },
         publishingPrinciples: absoluteUrl("/about#accuracy"),
-        ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+        ...(sameAs.length ? { sameAs } : {}),
       },
       {
         "@type": "WebSite",

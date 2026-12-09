@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/app/components/info/icons";
+import PageArt from "@/app/components/info/PageArt";
+import "@/app/components/info/page-hero.css";
 import { site } from "@/lib/site";
 
 /**
  * Page intro with the H1, followed by the calculator (children).
- * A page can pass its own `intro` section in place of the standard one.
+ * A page can pass its own `intro` section in place of the standard one (the home page does).
+ * The standard one is the multi-year page's: the home hero's design with that page's own illustration.
  */
 export default function Hero({
   h1,
@@ -20,20 +23,33 @@ export default function Hero({
   return (
     <>
       {intro ?? (
-        <section className="fx-hero" aria-labelledby="page-title">
+        <section className="fx-hero fx-calc-hero hero-surface" aria-labelledby="page-title">
           <div className="fx-wrap fx-hero-grid">
             <div>
               <h1 id="page-title">{h1}</h1>
               <p className="fx-hero-lead">{lead}</p>
+              <ul className="fx-home-points fx-calc-points">
+                <li>
+                  <span className="fx-point-icon">
+                    <Icon name="check" size={16} />
+                  </span>
+                  Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs
+                </li>
+                <li>
+                  <span className="fx-point-icon">
+                    <Icon name="calendar" size={16} />
+                  </span>
+                  Last updated: {site.taxRatesLastUpdated}
+                </li>
+                <li>
+                  <span className="fx-point-icon">
+                    <Icon name="lock" size={16} />
+                  </span>
+                  Free · Private · Runs in your browser
+                </li>
+              </ul>
             </div>
-            <div className="fx-hero-trust">
-              <p className="fx-hero-update">Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs</p>
-              <p>Last updated: {site.taxRatesLastUpdated}</p>
-              <p className="fx-hero-private">
-                <Icon name="lock" size={16} />
-                Free · Private · Runs in your browser
-              </p>
-            </div>
+            <PageArt name="multiYear" />
           </div>
         </section>
       )}

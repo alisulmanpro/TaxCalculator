@@ -1,10 +1,10 @@
 /*
- * Introduction of the information pages (PageHero): one plain green band, no image, no pattern, no gradient.
- * Text is white or very light green on #0f5c45 (white = 8.1:1). Scoped to .ph.
+ * Introduction of the information pages (PageHero): the home page's hero design. The background is .hero-surface
+ * (app/globals.css); the illustration (PageArt.tsx) sits beside the text, never behind it. Scoped to .ph, and
+ * .page-art for the drawing (the multi-year calculator page uses it too).
  */
 .ph {
-  padding: 20px 0 48px;
-  background: #0f5c45;
+  padding: 20px 0 40px;
   color: #e8f3ed;
 }
 .ph-wrap {
@@ -14,7 +14,7 @@
 
 /* Breadcrumb: one rounded bar, home icon first, chevrons between the steps, the current page in bold. */
 .ph-crumbs {
-  margin: 0 0 26px;
+  margin: 0 0 24px;
 }
 .ph-crumbs ol {
   display: inline-flex;
@@ -54,13 +54,15 @@
   border-radius: 999px;
   overflow-wrap: anywhere;
 }
-.ph-crumbs a {
+/* ".ph" in front: the information pages' link colour (.ft-page a) must not win, whichever file loads last. */
+.ph .ph-crumbs a {
   color: #fff;
   font-weight: 500;
   text-decoration: none;
 }
-.ph-crumbs a:hover {
+.ph .ph-crumbs a:hover {
   background: rgba(255, 255, 255, 0.16);
+  color: #fff;
 }
 .ph-crumbs a svg {
   flex: none;
@@ -71,31 +73,39 @@
   font-weight: 700;
 }
 
-.ph-eyebrow {
-  display: inline-flex;
+.ph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
+  gap: 22px;
+}
+.ph-eyebrow {
+  display: inline-block;
   margin: 0 0 16px;
-  padding: 6px 13px;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.28);
   border-radius: 999px;
-  background: #fff;
-  color: #0a3f30;
+  background: rgb(0 0 0 / 0.18);
+  color: #fff;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
-.ph-eyebrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #f28c28;
+.page-art {
+  justify-self: center;
+  width: 100%;
+  max-width: 156px;
+  height: auto;
+  margin-block: -4px -8px;
+  font-family: var(--font-body);
+  pointer-events: none;
 }
 .ph h1 {
   max-width: 17em;
   margin: 0;
   color: #fff;
+  font-family: var(--font-body);
   font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
   font-weight: 750;
   letter-spacing: -0.028em;
@@ -159,17 +169,57 @@
   align-items: center;
   gap: 8px;
 }
-.ph-facts svg {
+.ph-fact-icon {
+  display: inline-flex;
   flex: none;
-  color: #ffe6c2;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.13);
+  color: #ffc47d;
 }
 .ph :focus-visible {
   outline: 3px solid #ffe6c2;
   outline-offset: 2px;
 }
-@media (min-width: 960px) {
+@media (min-width: 860px) {
   .ph {
-    padding: 24px 0 60px;
+    padding: 22px 0 44px;
+  }
+  .ph-grid[data-art] {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 36px;
+  }
+  .page-art {
+    max-width: 250px;
+  }
+}
+@media (min-width: 1060px) {
+  .ph-grid[data-art] {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 56px;
+  }
+  .page-art {
+    max-width: 280px;
+  }
+}
+/* The drawing's badges drop into place once. The text is never animated: it is the page's largest paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-art-pop {
+    animation: art-pop 0.7s var(--ease-out) 0.25s backwards;
+  }
+}
+@keyframes art-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@media print {
+  .page-art {
+    display: none;
   }
 }
 @media (max-width: 520px) {

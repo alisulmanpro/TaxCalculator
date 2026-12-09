@@ -17,18 +17,33 @@
  * wording changes: it is shown on the page and written to sitemap.xml.
  */
 export const pageDates = {
-  about: "2026-12-03",
-  privacy: "2026-11-30",
-  terms: "2026-11-30",
-  contact: "2026-12-02",
-  faqs: "2026-12-08",
-  slabs: "2026-12-08",
-  guides: "2026-12-03",
-  guideSlabs: "2026-12-02",
-  guideDeductions: "2026-12-02",
-  guideFiling: "2026-12-02",
-  news: "2026-12-08",
+  about: "2026-12-09",
+  privacy: "2026-12-09",
+  terms: "2026-12-09",
+  contact: "2026-12-09",
+  faqs: "2026-12-09",
+  slabs: "2026-12-09",
+  guides: "2026-12-09",
+  guideSlabs: "2026-12-09",
+  guideDeductions: "2026-12-09",
+  guideFiling: "2026-12-09",
+  news: "2026-12-09",
+  sitemap: "2026-12-08",
 } as const;
+
+/**
+ * Social media profiles shown as icons in the footer. Paste the full address of a profile into `url` when the account
+ * exists: the icon then becomes a link and the address is added to the Organization structured data.
+ */
+export const socialLinks = [
+  { id: "facebook", name: "Facebook", url: "" },
+  { id: "instagram", name: "Instagram", url: "" },
+  { id: "x", name: "X (Twitter)", url: "" },
+  { id: "youtube", name: "YouTube", url: "" },
+  { id: "whatsapp", name: "WhatsApp", url: "" },
+] as const satisfies readonly { id: string; name: string; url: string }[];
+
+export type SocialId = (typeof socialLinks)[number]["id"];
 
 export const site = {
   /** Brand name shown in titles, structured data and the share image. */
@@ -42,6 +57,8 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://findtaxcalculator.com").replace(/\/+$/, ""),
   /** Official contact email address. */
   contactEmail: "contact@findtaxcalculator.com",
+  /** Shown on the contact page and in the "Message sent" popup. It is a promise to visitors: keep it true. */
+  responseTime: "Typically within 24-48 business hours",
   /** Language of the content (html lang attribute + structured data). */
   language: "en",
   /** OpenGraph locale. */
@@ -52,7 +69,7 @@ export const site = {
   themeColor: "#0F6B4C",
   /** Optional: X/Twitter handle without the @ (leave "" if none). */
   twitterHandle: "",
-  /** Optional: social profile URLs, listed in the Organization structured data. */
+  /** Optional: other profile URLs for the Organization structured data (social profiles go in `socialLinks`). */
   sameAs: [] as string[],
   /**
    * Search Console / Bing verification codes. Prefer setting these as
@@ -140,7 +157,7 @@ export const pages: Record<PageKey, PageSeo> = {
       "take home salary calculator Pakistan",
       "salary tax 2026-27 Pakistan",
     ],
-    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-12-08" },
+    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-12-09" },
     navLabel: "Salary tax",
     appDescription:
       "Calculates Pakistan salaried-person income tax, monthly and annual take-home pay, tax slabs and year-to-year comparison.",
@@ -282,10 +299,10 @@ export const pages: Record<PageKey, PageSeo> = {
     path: "/contact",
     title: "Contact Us",
     description:
-      "Contact FindTaxCalculator by email with questions about the calculators, a figure that looks wrong, or suggestions. Please do not send personal tax documents.",
+      "Contact FindTaxCalculator with the contact form or by email about the calculators, a figure that looks wrong or an idea. Please send no tax documents.",
     h1: "Contact Us",
-    lead: "Questions about a calculator, a figure that looks wrong or an idea for improving the site? Send us an email.",
-    socialImageText: "Questions or feedback? Email us",
+    lead: "Questions about a calculator, a figure that looks wrong or an idea for improving the site? Send us a message.",
+    socialImageText: "Questions or feedback? Write to us",
     keywords: ["contact FindTaxCalculator", "tax calculator feedback"],
     sitemap: { priority: 0.4, changeFrequency: "yearly", lastModified: pageDates.contact },
     navLabel: "Contact Us",
@@ -323,7 +340,7 @@ export const pages: Record<PageKey, PageSeo> = {
     lead: "Our calculators and key pages in one place. Open one, copy its link or scan its QR code.",
     socialImageText: "Our calculators and key pages in one place",
     keywords: ["FindTaxCalculator sitemap", "Pakistan tax calculator pages"],
-    sitemap: { priority: 0.3, changeFrequency: "monthly", lastModified: "2026-12-08" },
+    sitemap: { priority: 0.3, changeFrequency: "monthly", lastModified: pageDates.sitemap },
     navLabel: "Sitemap",
   },
 };
