@@ -7,6 +7,7 @@ import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
+import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
  * General education only. It names kinds of relief and does not state limits or conditions, because those
@@ -20,6 +21,7 @@ const sections: DocSection[] = [
   {
     id: "three-things",
     title: "Deductions, credits and exemptions",
+    panel: true,
     body: (
       <>
         <p>These three words sound alike, but they work in different places.</p>
@@ -121,6 +123,7 @@ export default function TaxDeductionsAndCreditsPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("guideDeductions", "Home", [], "guides")} />
       <PageHero
+        art="guideDeductions"
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
@@ -132,6 +135,7 @@ export default function TaxDeductionsAndCreditsPage() {
         updated={{ iso: pageDates.guideDeductions, label: longDate(pageDates.guideDeductions) }}
       />
       <LegalDocument sections={sections} label="Tax deductions and credits" />
+      <RelatedNews path={pages.guideDeductions.path} />
       <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />
       <CtaBand
         title="Start with the slabs"

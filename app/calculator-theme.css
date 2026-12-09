@@ -58,76 +58,33 @@ body:has(> main.fx-theme) {
 }
 
 /* ───────────────────────────────────────────── Hero ───────────────────────────────────────────── */
+/* Both calculator pages use the dark hero. Its background is .hero-surface (app/globals.css). */
 .fx-hero {
-  background: var(--tint);
   padding: 44px 0 48px;
 }
 .fx-hero-grid {
   display: grid;
   gap: 22px;
 }
-.fx-hero h1 {
-  color: var(--green);
-  font-size: clamp(30px, 4.1vw, 44px);
+.fx-theme .fx-hero h1 {
+  max-width: 14em;
+  color: #fff;
+  font-size: clamp(32px, 4.3vw, 48px);
   font-weight: 750;
   line-height: 1.12;
   letter-spacing: -0.028em;
-  max-width: 17em;
   text-wrap: balance;
 }
 .fx-hero-lead {
-  margin-top: 14px;
-  max-width: 34em;
-  color: var(--ink-2);
+  margin-top: 18px;
+  max-width: 31em;
+  color: #fff;
   font-size: clamp(16.5px, 1.6vw, 18.5px);
   line-height: 1.55;
   text-wrap: pretty;
 }
-.fx-hero-trust {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-left: 16px;
-  border-left: 3px solid var(--orange);
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.fx-hero-update {
-  font-weight: 650;
-  color: var(--green);
-}
-.fx-hero-private {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.fx-hero-private svg {
-  flex: none;
-  color: var(--green);
-}
-
-/* Home page hero: dark green background with a faint grid, text on the left, illustration and year card on the right.
-   The background is CSS only and the illustration is inline SVG, so the hero needs no image download. */
-.fx-home-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 44px 0 48px;
-  background:
-    radial-gradient(52rem 26rem at 78% 8%, rgb(80 200 150 / 0.22), transparent 70%),
-    radial-gradient(30rem 20rem at 4% 108%, rgb(242 140 40 / 0.2), transparent 70%),
-    linear-gradient(135deg, #082e22 0%, #0b4533 52%, #0f5c45 100%);
-}
-.fx-home-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(105deg, transparent 20%, #000 90%);
+.fx-hero :focus-visible {
+  outline-color: var(--orange-on-dark);
 }
 .fx-home-badge {
   display: inline-block;
@@ -144,17 +101,10 @@ body:has(> main.fx-theme) {
 }
 .fx-theme .fx-home-hero h1 {
   max-width: 12em;
-  color: #fff;
-  font-size: clamp(32px, 4.3vw, 48px);
 }
 .fx-hero-accent {
   color: #ffc47d;
   white-space: nowrap;
-}
-.fx-home-hero .fx-hero-lead {
-  margin-top: 18px;
-  max-width: 31em;
-  color: #e4f1ea;
 }
 .fx-home-points {
   display: flex;
@@ -171,6 +121,18 @@ body:has(> main.fx-theme) {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.fx-home-points.fx-calc-points {
+  gap: 10px 22px;
+}
+.fx-home-updated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
 }
 .fx-point-icon {
   display: inline-flex;
@@ -306,7 +268,7 @@ body:has(> main.fx-theme) {
 
 /* ─────────────────────────────────────────── Sections ─────────────────────────────────────────── */
 .fx-section {
-  padding: 68px 0;
+  padding: 52px 0;
   scroll-margin-top: 0;
 }
 /* Alternate soft and light-green bands, whatever the order of sections on the page. */
@@ -499,6 +461,128 @@ body:has(> main.fx-theme) {
   gap: 16px;
   margin-top: 28px;
 }
+.fx-pay-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+.fx-pay-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.fx-pay-card dt {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fx-pay-card dd {
+  margin: 2px 0 0;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.fx-pay-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.fx-pay-head dd {
+  color: #111111;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.fx-pay-head > div:last-child {
+  text-align: right;
+}
+.fx-pay-head > div:last-child dd {
+  color: var(--green);
+}
+.fx-pay-bar {
+  overflow: hidden;
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: #cfe5da;
+}
+.fx-pay-bar span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: var(--orange);
+}
+.fx-pay-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+  border-radius: var(--radius-field);
+  background: var(--soft);
+}
+.fx-pay-totals > div {
+  padding: 10px 14px;
+}
+.fx-pay-totals > div + div {
+  border-left: 1px solid var(--line);
+}
+.fx-pay-totals dd {
+  color: var(--orange-ink);
+  font-size: 17px;
+}
+.fx-pay-label {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.fx-pay-slabs {
+  margin: 6px 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.fx-pay-slabs li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+.fx-pay-slabs li + li {
+  border-top: 1px dashed var(--line);
+}
+.fx-pay-slabs strong {
+  font-weight: 700;
+}
+.fx-pay-rate {
+  padding: 2px 0;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+}
+/* Pushed to the bottom, so the take-home lines of two cards in a row sit level. */
+.fx-pay-home {
+  margin: auto -20px -20px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.fx-pay-home strong {
+  color: var(--green);
+}
 @media (min-width: 760px) {
   .fx-examples {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -580,12 +664,12 @@ body:has(> main.fx-theme) {
 }
 .faq-trigger {
   width: 100%;
-  min-height: 58px;
+  min-height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 15px 18px;
+  padding: 12px 16px;
   color: var(--ink);
   font-size: 16px;
   font-weight: 600;
@@ -659,8 +743,8 @@ body:has(> main.fx-theme) {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 24px;
+  gap: 8px;
+  padding: 18px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -669,8 +753,8 @@ body:has(> main.fx-theme) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 2px solid var(--green);
   color: var(--green);
@@ -679,15 +763,15 @@ body:has(> main.fx-theme) {
   font-variant-numeric: tabular-nums;
 }
 .calc-method-card h3 {
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
 .calc-method-card p {
   color: var(--muted);
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 /* ───────────────────────────────────────── Explore calculators ───────────────────────────────────────── */
@@ -746,8 +830,8 @@ body:has(> main.fx-theme) {
 .tool-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px;
+  gap: 14px;
+  padding: 15px 16px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -760,8 +844,8 @@ body:has(> main.fx-theme) {
 }
 .tool-card-icon-wrap {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -846,8 +930,8 @@ body:has(> main.fx-theme) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  padding: 24px;
+  gap: 8px;
+  padding: 18px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -863,7 +947,7 @@ body:has(> main.fx-theme) {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 60px;
+  height: 46px;
 }
 .resource-logo img {
   display: block;
@@ -873,7 +957,7 @@ body:has(> main.fx-theme) {
   max-height: 100%;
 }
 .resource-logo[data-source="fbr"] img {
-  max-width: min(100%, 290px);
+  max-width: min(100%, 250px);
 }
 .resource-logo[data-source="iris"] img {
   max-height: 33px; /* the file is 33px tall: never scale it up */
@@ -909,8 +993,8 @@ body:has(> main.fx-theme) {
 .who-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding: 32px;
+  gap: 20px;
+  padding: 24px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -975,7 +1059,7 @@ body:has(> main.fx-theme) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 32px 34px;
+  padding: 28px 24px 24px;
   background: var(--tint);
   border: 1px solid #c7ddd0;
   border-radius: var(--radius-card);
@@ -1163,8 +1247,8 @@ body:has(> main.fx-theme) {
 @media (min-width: 860px) {
   .who-card {
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 44px;
-    padding: 36px 40px;
+    gap: 36px;
+    padding: 26px 30px;
   }
   .who-points {
     padding: 0 0 0 40px;
@@ -1199,13 +1283,18 @@ body:has(> main.fx-theme) {
     display: none;
   }
   .fx-hero-grid {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
     gap: 48px;
   }
   .fx-home-hero .fx-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
     align-items: center;
+  }
+  .fx-calc-hero .fx-hero-grid {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    align-items: center;
+  }
+  .fx-calc-hero .page-art {
+    max-width: 250px;
   }
   .calc-method-grid,
   .resource-grid {
@@ -1284,6 +1373,13 @@ body:has(> main.fx-theme) {
 }
 /* Home hero, wide screens: illustration beside the year card. */
 @media (min-width: 1060px) {
+  .fx-calc-hero .fx-hero-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 56px;
+  }
+  .fx-calc-hero .page-art {
+    max-width: 280px;
+  }
   .fx-home-hero .fx-hero-grid {
     grid-template-columns: minmax(0, 1fr) 508px;
     gap: 28px;
@@ -1320,11 +1416,14 @@ body:has(> main.fx-theme) {
   .fx-hero {
     padding: 28px 0 32px;
   }
+  .fx-home-points.fx-calc-points {
+    margin-top: 18px;
+  }
   .fx-calc-wrap {
     margin-top: 20px;
   }
   .fx-section {
-    padding: 48px 0;
+    padding: 38px 0;
   }
   .fx-home .fx-jump {
     padding-bottom: 32px;
@@ -1337,7 +1436,7 @@ body:has(> main.fx-theme) {
   }
   .calc-method-card,
   .resource-card {
-    padding: 20px;
+    padding: 16px;
   }
   .who-card {
     padding: 24px 20px;
@@ -1503,8 +1602,10 @@ body:has(> main.fx-theme) {
     background: #fff;
   }
   /* Cards that only inform: the icon or step number fills with green. */
-  .fx-theme .calc-method-card:hover,
-  .fx-theme .fx-examples .calc-method-card:hover {
+  .fx-theme .fx-pay-card:hover {
+    border-color: var(--green);
+  }
+  .fx-theme .calc-method-card:hover {
     border-color: var(--green);
     background: #f1f9f4;
   }
@@ -1537,6 +1638,225 @@ body:has(> main.fx-theme) {
   .fx-theme .faq-item:hover .faq-icon-wrapper {
     background: var(--green);
     color: #fff;
+  }
+}
+
+/* ──────────────────────────────── Dark panels: the tables (surface: globals.css) ──────────────────────────────── */
+.fx-panel {
+  padding: 32px 28px;
+}
+.fx-theme .fx-panel :is(.fx-data-eyebrow) {
+  color: var(--dk-warm);
+}
+.fx-theme .fx-panel :is(.fx-data-title, .fx-title) {
+  color: #fff;
+}
+.fx-theme .fx-panel :is(.fx-data-lead, .fx-lead, .tax-table-footnote) {
+  color: var(--dk-soft);
+}
+.fx-theme .fx-panel .fx-eyebrow {
+  border-color: var(--dk-line);
+  background: var(--dk-fill);
+  color: var(--dk-warm);
+}
+.fx-panel .fx-data-head {
+  margin-bottom: 22px;
+}
+.fx-theme .fx-panel .tax-table-footnote {
+  font-size: 14.5px;
+}
+.fx-theme .fx-panel :is(.tax-table-footnote a, .tax-table-footnote a:hover) {
+  color: #fff;
+}
+.fx-panel .tax-data-table thead th {
+  border-bottom: 2px solid #f28c28;
+  background: var(--dk-fill);
+  color: var(--dk-soft);
+}
+.fx-panel .tax-data-table td {
+  border: 0;
+  border-bottom: 1px solid var(--dk-line);
+  background: transparent;
+  color: #fff;
+}
+.fx-panel .tax-data-table tbody tr:nth-child(even) td {
+  background: rgb(0 0 0 / 0.1);
+}
+.fx-panel .tax-data-table tbody tr:hover td {
+  background: rgb(255 255 255 / 0.07);
+}
+.fx-panel .tax-data-table tbody tr:last-child td {
+  border-bottom: 0;
+  border-radius: 0;
+}
+.fx-panel .tax-data-table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+.fx-panel .tax-data-table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+/* The column people came for (take-home, or the saving) is a white strip through the panel. */
+.fx-panel .tax-data-table thead th.col-key {
+  border-bottom-color: #f28c28;
+  border-radius: 10px 10px 0 0;
+  background: #f28c28;
+  color: #1c1206;
+}
+.fx-panel .tax-data-table tbody tr td.cell-takehome-amt {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: #0a4735;
+  font-weight: 750;
+}
+.fx-panel .tax-data-table tbody tr:hover td.cell-takehome-amt {
+  background: #fdf1e2;
+}
+.fx-panel .tax-data-table tbody tr:last-child td.cell-takehome-amt {
+  border-bottom: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Slabs panel: year buttons, the rates as steps, then plain ruled rows. */
+.fx-panel-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.fx-panel-top .fx-year-tabs {
+  margin-bottom: 0;
+}
+.fx-theme .fx-panel .fx-year-tab {
+  min-width: 124px;
+  border-color: rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  background-color: transparent;
+  color: #fff;
+}
+.fx-theme .fx-panel .fx-year-tab:hover {
+  border-color: #fff;
+  background-color: rgb(0 0 0 / 0.28);
+}
+.fx-theme .fx-panel :is(.fx-year-tab[aria-pressed="true"], .fx-year-more.is-active) {
+  border-color: #fff;
+  background-color: #fff;
+  color: #0a3f30;
+}
+.fx-theme .fx-panel .fx-year-tab:focus-visible {
+  outline-color: #ffc27a;
+}
+.fx-theme .fx-panel .fx-year-more {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5l4.5 4.5L6 12.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.fx-theme .fx-panel .fx-year-more.is-active {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5l4.5 4.5L6 12.5' fill='none' stroke='%230a3f30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.fx-ladder {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 0;
+  min-height: 132px;
+}
+.fx-ladder span {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  height: calc(34px + var(--rate) * 280px);
+  padding-top: 8px;
+  border-radius: 7px 7px 2px 2px;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.fx-ladder span:last-child {
+  background: #f28c28;
+  color: #1c1206;
+}
+/* Earlier years have up to twelve rates, such as 22.5%. */
+.fx-ladder[data-many] {
+  gap: 3px;
+}
+.fx-ladder[data-many] span {
+  font-size: 11px;
+}
+.fx-panel-slabs .tax-data-table thead th {
+  border-bottom: 1px solid rgb(255 255 255 / 0.5);
+  background: transparent;
+}
+.fx-panel-slabs .tax-data-table tbody tr:nth-child(even) td {
+  background: transparent;
+}
+.fx-panel-slabs .tax-data-table tbody tr:hover td {
+  background: rgb(255 255 255 / 0.07);
+}
+.fx-panel-slabs .tax-data-table tbody td:first-child {
+  box-shadow: inset 3px 0 0 rgb(255 255 255 / 0.3);
+}
+.fx-panel-slabs .tax-data-table tbody tr:last-child td:first-child {
+  box-shadow: inset 3px 0 0 #f28c28;
+}
+
+@media (min-width: 900px) {
+  .fx-panel-top {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
+  }
+}
+@media (max-width: 600px) {
+  .fx-panel {
+    margin-inline: -8px;
+    padding: 20px 10px;
+  }
+  .fx-theme .fx-panel .fx-year-tab {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .fx-theme .fx-panel .fx-year-more {
+    padding-right: 24px;
+    background-position: right 9px center;
+  }
+  .fx-ladder {
+    gap: 3px;
+  }
+  .fx-ladder span {
+    font-size: 11.5px;
+  }
+  /* Up to twelve rates: the labels stand upright so they still fit their bars. */
+  .fx-ladder[data-many] span {
+    padding-top: 0;
+    padding-block: 6px;
+    writing-mode: vertical-rl;
+    justify-content: flex-start;
+    align-items: center;
+    transform: rotate(180deg);
+    border-radius: 2px 2px 7px 7px;
+    height: calc(48px + var(--rate) * 240px);
+  }
+}
+/* Phones: columns take the width their figures need, so "Rs." never breaks away from its amount.
+   Narrower than 360px the figures wrap as before, so nothing scrolls sideways. */
+@media (min-width: 360px) and (max-width: 480px) {
+  .fx-panel .tax-table-wrap {
+    margin-inline: -6px;
+  }
+  .fx-theme .fx-panel .tax-data-table-common {
+    table-layout: auto;
+  }
+  .fx-theme .fx-panel .tax-data-table-common td {
+    padding-inline: 4px;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fx-ladder span {
+    transition: height 0.35s var(--ease-out);
   }
 }
 

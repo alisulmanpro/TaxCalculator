@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { FISCAL_YEARS, fiscalLabel, type FiscalYear, TAX_RULES } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
 
@@ -66,79 +66,100 @@ export default function TaxSlabsSection() {
   const slabs = getSlabsForYear(selectedYear);
   const isEarlier = earlierYears.includes(selectedYear);
   const { surcharge } = TAX_RULES[selectedYear];
+  const ratePercents = TAX_RULES[selectedYear].rates.map((rate) => `${Math.round(rate * 1000) / 10}%`);
 
   return (
     <section className="fx-section fx-data fx-data-slabs" id="tax-slabs" aria-labelledby="tax-slabs-title">
       <div className="fx-wrap">
-        <DataSectionHeader
-          eyebrow="Understand your tax"
-          title="Income tax slabs in Pakistan"
-          titleId="tax-slabs-title"
-          lead="Your salary is taxed progressively. Only the income within each band is charged at that band’s rate."
-        />
+        <div className="dk-panel fx-panel fx-panel-slabs">
+          <div className="fx-panel-top">
+            <div>
+              <DataSectionHeader
+                eyebrow="Understand your tax"
+                title="Income tax slabs in Pakistan"
+                titleId="tax-slabs-title"
+                lead="Your salary is taxed progressively. Only the income within each band is charged at that band’s rate."
+              />
 
-        <div className="fx-year-tabs fx-rise" role="group" aria-label="Fiscal year">
-          {tabYears.map((year) => (
-            <button
-              key={year}
-              type="button"
-              className="fx-year-tab"
-              data-year={year}
-              aria-pressed={selectedYear === year}
-              onClick={() => setSelectedYear(year)}
+              <div className="fx-year-tabs fx-rise" role="group" aria-label="Fiscal year">
+                {tabYears.map((year) => (
+                  <button
+                    key={year}
+                    type="button"
+                    className="fx-year-tab"
+                    data-year={year}
+                    aria-pressed={selectedYear === year}
+                    onClick={() => setSelectedYear(year)}
+                  >
+                    {tabLabel(year)}
+                  </button>
+                ))}
+                <select
+                  className={`fx-year-tab fx-year-more${isEarlier ? " is-active" : ""}`}
+                  aria-label="Earlier fiscal years"
+                  value={isEarlier ? selectedYear : ""}
+                  onChange={(e) => setSelectedYear(e.target.value as FiscalYear)}
+                >
+                  <option value="" disabled>
+                    FY Earlier years
+                  </option>
+                  {earlierYears.map((year) => (
+                    <option key={year} value={year}>
+                      {tabLabel(year)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* The rates of the table below, drawn as steps. Keyed by position, so a year change moves the same bars. */}
+            <div
+              className="fx-ladder"
+              role="img"
+              aria-label={`Rates rise in steps in ${tabLabel(selectedYear)}: ${ratePercents.join(", ")}`}
+              data-many={ratePercents.length > 8 ? "" : undefined}
             >
-              {tabLabel(year)}
-            </button>
-          ))}
-          <select
-            className={`fx-year-tab fx-year-more${isEarlier ? " is-active" : ""}`}
-            aria-label="Earlier fiscal years"
-            value={isEarlier ? selectedYear : ""}
-            onChange={(e) => setSelectedYear(e.target.value as FiscalYear)}
-          >
-            <option value="" disabled>
-              FY Earlier years
-            </option>
-            {earlierYears.map((year) => (
-              <option key={year} value={year}>
-                {tabLabel(year)}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="tax-table-wrap">
-          <table
-            className="tax-data-table tax-data-table-slabs"
-            aria-label={`Income Tax Slabs for FY ${fiscalLabel(selectedYear)}`}
-          >
-            <thead>
-              <tr className="fx-rise">
-                <th scope="col">Annual taxable income</th>
-                <th scope="col">Income tax calculation</th>
-              </tr>
-            </thead>
-            <tbody>
-              {slabs.map((slab) => (
-                <tr key={slab.range} className="fx-rise">
-                  <td className="cell-num">{slab.range}</td>
-                  <td>{slab.tax}</td>
-                </tr>
+              {TAX_RULES[selectedYear].rates.map((rate, index) => (
+                <span key={index} style={{ "--rate": rate } as CSSProperties} aria-hidden="true">
+                  {ratePercents[index]}
+                </span>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </div>
+          </div>
 
-        <p className="tax-table-footnote fx-rise">
-          Salaried-person rates shown for the selected fiscal year.
-          {surcharge > 0 &&
-            ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
-          Review official FBR guidance for your individual circumstances.
-        </p>
-        <p className="tax-table-footnote">
-          Annual salary up to {formatSlabCurrency(TAX_RULES[selectedYear].limits[0])} is tax free in {tabLabel(selectedYear)}.{" "}
-          <Link href="/income-tax-slabs">All FBR salary tax slabs and what changed</Link>
-        </p>
+          <div className="tax-table-wrap">
+            <table
+              className="tax-data-table tax-data-table-slabs"
+              aria-label={`Income Tax Slabs for FY ${fiscalLabel(selectedYear)}`}
+            >
+              <thead>
+                <tr className="fx-rise">
+                  <th scope="col">Annual taxable income</th>
+                  <th scope="col">Income tax calculation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {slabs.map((slab) => (
+                  <tr key={slab.range} className="fx-rise">
+                    <td className="cell-num">{slab.range}</td>
+                    <td>{slab.tax}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="tax-table-footnote fx-rise">
+            Salaried-person rates shown for the selected fiscal year.
+            {surcharge > 0 &&
+              ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
+            Review official FBR guidance for your individual circumstances.
+          </p>
+          <p className="tax-table-footnote">
+            Annual salary up to {formatSlabCurrency(TAX_RULES[selectedYear].limits[0])} is tax free in {tabLabel(selectedYear)}.{" "}
+            <Link href="/income-tax-slabs">All FBR salary tax slabs and what changed</Link>
+          </p>
+        </div>
       </div>
     </section>
   );

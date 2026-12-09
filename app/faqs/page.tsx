@@ -7,6 +7,7 @@ import RelatedPages from "@/app/components/info/RelatedPages";
 import { generalTaxFaqs } from "@/lib/faqs";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
+import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
  * General questions about income tax in Pakistan (lib/faqs.ts → generalTaxFaqs). Each calculator keeps its own
@@ -21,6 +22,7 @@ export default function FaqsPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("faqs", "Home", generalTaxFaqs)} />
       <PageHero
+        art="faqs"
         eyebrow="Pakistan income tax"
         title={page.h1}
         description={page.lead}
@@ -54,6 +56,7 @@ export default function FaqsPage() {
           <Link href="/#faqs">salary tax calculator</Link> and <Link href="/multi-year-calculator">multi-year calculator</Link>.
         </p>
       </div>
+      <RelatedNews path={pages.faqs.path} panel />
       <RelatedPages keys={["home", "multiYear", "guideSlabs", "guideFiling"]} sources />
       <CtaBand title="Still have a question?" text="Send us an email and tell us which calculator and fiscal year you are using.">
         <Link className="ft-cta-button" href="/contact">

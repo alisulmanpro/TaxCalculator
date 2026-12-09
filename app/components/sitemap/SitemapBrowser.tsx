@@ -52,7 +52,7 @@ export default function SitemapBrowser({ pages, siteName, siteUrl }: Props) {
   return (
     <div className="sm-wrap">
       <div className="sm-card">
-        <div className="sm-bar">
+        <div className="sm-bar dk-panel">
           <h2 className="sm-heading">
             Pages <span className="sm-count">{pages.length}</span>
           </h2>

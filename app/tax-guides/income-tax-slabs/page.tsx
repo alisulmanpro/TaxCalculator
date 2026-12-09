@@ -8,6 +8,7 @@ import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
 import { TAX_RULES, calculateTax, currency, type FiscalYear } from "@/lib/tax";
+import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
  * Educational text only. The worked example is computed by the calculator's own engine.
@@ -84,6 +85,7 @@ const sections: DocSection[] = [
   {
     id: "worked-example",
     title: "A worked example",
+    panel: true,
     body: (
       <>
         <p>
@@ -173,6 +175,7 @@ export default function IncomeTaxSlabsGuidePage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("guideSlabs", "Home", [], "guides")} />
       <PageHero
+        art="guideSlabs"
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
@@ -184,6 +187,7 @@ export default function IncomeTaxSlabsGuidePage() {
         updated={{ iso: pageDates.guideSlabs, label: longDate(pageDates.guideSlabs) }}
       />
       <LegalDocument sections={sections} label="Income tax slabs and system" />
+      <RelatedNews path={pages.guideSlabs.path} />
       <RelatedPages keys={["slabs", "home", "guideDeductions", "guideFiling"]} sources />
       <CtaBand title="Try it with your own salary" text="The salary tax calculator shows your tax slab by slab, and your take-home pay.">
         <Link className="ft-cta-button" href="/">

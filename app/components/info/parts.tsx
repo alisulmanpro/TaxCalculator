@@ -53,7 +53,7 @@ export function CtaBand({ title, text, children }: { title: string; text: string
   );
 }
 
-/** "Contact Us" opens the visitor's own email app. There is deliberately no form. */
+/** "Contact Us" here opens the visitor's own email app. The form is on /contact. */
 export function ContactCta({ title, text }: { title: string; text: string }) {
   return (
     <CtaBand title={title} text={text}>

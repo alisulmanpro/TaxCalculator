@@ -1,6 +1,7 @@
 import { salaryExamples } from "@/lib/examples";
 import { currency } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
+import SalaryExampleCard from "./SalaryExampleCard";
 
 /** Headings worded the way people search for each salary. */
 const exampleTitles: Record<number, string> = {
@@ -9,8 +10,6 @@ const exampleTitles: Record<number, string> = {
   200000: "Salary after tax on Rs. 200,000",
   300000: "Income tax on a Rs. 300,000 salary",
 };
-
-const rupees = (value: number) => currency(Math.round(value));
 
 export interface CommonSalaryRow {
   monthly: number;
@@ -44,52 +43,49 @@ export default function CommonSalariesSection() {
   return (
     <section className="fx-section fx-data fx-data-common" id="common-salaries" aria-labelledby="common-salaries-title">
       <div className="fx-wrap">
-        <DataSectionHeader
-          eyebrow="Tax on common salaries, FY 2026–27"
-          eyebrowInTitle
-          title="What does your salary look like after tax?"
-          titleId="common-salaries-title"
-          lead="Compare monthly tax and take-home pay for common salaries in Pakistan. FY 2026–27."
-        />
+        <div className="dk-panel fx-panel fx-panel-common">
+          <DataSectionHeader
+            eyebrow="Tax on common salaries, FY 2026–27"
+            eyebrowInTitle
+            title="What does your salary look like after tax?"
+            titleId="common-salaries-title"
+            lead="Compare monthly tax and take-home pay for common salaries in Pakistan. FY 2026–27."
+          />
 
-        <div className="tax-table-wrap">
-          <table className="tax-data-table tax-data-table-common" aria-label="Tax on Common Salaries for FY 2026-27">
-            <thead>
-              <tr className="fx-rise">
-                <th scope="col">Monthly gross salary</th>
-                <th scope="col">Monthly income tax</th>
-                <th scope="col">Monthly take-home</th>
-                <th scope="col">Annual income tax</th>
-              </tr>
-            </thead>
-            <tbody>
-              {commonSalariesData.map((row) => (
-                <tr key={row.monthly} className="fx-rise">
-                  <td className="cell-num">{currency(row.monthly)}</td>
-                  <td>{currency(row.taxMonthly)}</td>
-                  <td className="cell-takehome-amt">{currency(row.takeHomeMonthly)}</td>
-                  <td>{currency(row.taxYearly)}</td>
+          <div className="tax-table-wrap">
+            <table className="tax-data-table tax-data-table-common" aria-label="Tax on Common Salaries for FY 2026-27">
+              <thead>
+                <tr className="fx-rise">
+                  <th scope="col">Monthly gross salary</th>
+                  <th scope="col">Monthly income tax</th>
+                  <th scope="col" className="col-key">
+                    Monthly take-home
+                  </th>
+                  <th scope="col">Annual income tax</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {commonSalariesData.map((row) => (
+                  <tr key={row.monthly} className="fx-rise">
+                    <td className="cell-num">{currency(row.monthly)}</td>
+                    <td>{currency(row.taxMonthly)}</td>
+                    <td className="cell-takehome-amt">{currency(row.takeHomeMonthly)}</td>
+                    <td>{currency(row.taxYearly)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <p className="tax-table-footnote fx-rise">
-          Figures use the full salary with no deductions. Monthly tax is annual tax divided by 12, rounded
-          to the nearest rupee.
-        </p>
+          <p className="tax-table-footnote fx-rise">
+            Figures use the full salary with no deductions. Monthly tax is annual tax divided by 12, rounded
+            to the nearest rupee.
+          </p>
+        </div>
 
         <div className="fx-examples">
           {salaryExamples.map((example) => (
-            <div className="calc-method-card fx-rise" key={example.monthly}>
-              <h3>{exampleTitles[example.monthly]}</h3>
-              <p>
-                On {rupees(example.monthly)} a month, income tax for FY 2026–27 is {rupees(example.taxMonthly)} a month (
-                {rupees(example.taxYearly)} a year). Take-home salary is {rupees(example.takeHomeMonthly)} a month, or{" "}
-                {rupees(example.takeHomeYearly)} a year.
-              </p>
-            </div>
+            <SalaryExampleCard key={example.monthly} example={example} title={exampleTitles[example.monthly]} />
           ))}
         </div>
       </div>

@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project Architecture & Tech Stack
 - Framework: Next.js 16.4.6 (App Router, Turbopack; Cache Components is off because Cloudflare/OpenNext does not support it yet), React 19.3.0, TypeScript.
-- Styling: Tailwind CSS v4 base + hand-written CSS using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages), `app/components/info/*.css` (Privacy, Terms, About).
+- Styling: hand-written CSS (`tailwindcss` is installed and imported, but no loader is configured: utility classes do not work) using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages), `app/components/info/*.css` (Privacy, Terms, About).
 - Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the older placeholder pages and the sitemap only; Amiri (400 on the home page, 700 on the multi-year page) for the Quran verse.
 - Charts: Recharts (`app/components/calculator/charts.tsx`). PDF: `@react-pdf/renderer`, loaded with `import()` only when "Download PDF" is clicked (`calculator/pdf/reports.tsx`).
 - Calculations: standalone TypeScript modules in `lib/` (`tax.ts`, `salary-history.ts`). **Do not change tax logic without tests.**
@@ -28,19 +28,21 @@ app/
     income-tax-slabs/page.tsx, tax-deductions-and-credits/page.tsx, filing-your-tax-return/page.tsx
   components/
     calculator/  SingleYearCalculator, MultiYearCalculator, charts, ui, pdf/reports, calculator.css
-    layout/      Header, Footer, CurrentYear, Logo, NavLinks, OfflineSupport, ScrollObserver, RiseOnScroll
-    sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, TaxSlabsSection, ExploreCalculatorsSection
-    info/        PageHero, LegalDocument, parts, icons, info.css, page-hero.css
+    layout/      Header, Footer, SocialIcons, CurrentYear, Logo, NavLinks, OfflineSupport, ScrollObserver, RiseOnScroll
+    sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, SalaryExampleCard, TaxSlabsSection, ExploreCalculatorsSection
+    info/        PageHero, PageArt, LegalDocument, parts, icons, info.css, page-hero.css
+    news/        NewsFeed, NewsDate, NewsTopics, RelatedNews, news.css
+    contact/     ContactForm, SentPopup, contact.css
     seo/         JsonLd
     sitemap/     SitemapBrowser, QrDialog, icons, sitemap.css
-lib/  tax.ts, salary-history.ts, examples.ts, news.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
+lib/  tax.ts, salary-history.ts, examples.ts, news.ts, format.ts, share.ts, contact.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
 tests/
 ```
 
 ## Routes
 - `/`: Single Year calculator. `/multi-year-calculator`: Multi-Year calculator. The mode tabs are real links.
 - `/about`, `/terms-of-use`, `/privacy-policy`, `/contact`, `/faqs`, `/income-tax-slabs`: information pages (see "Information Pages").
-- `/tax-news`: items from `lib/news.ts`, newest first, each with a source link. State only what the source says. There is no blog; `/blog` redirects here (`next.config.ts`).
+- `/tax-news`: items from `lib/news.ts`, newest first, each with a category, a source link, a "Read more" link to the page of this site that explains it (`related`) and other pages on the topic (`more`). State only what the source says; never publish placeholder or invented news. A blue notice at the top points to the FBR and says the site is independent; `NewsTopics` groups the guides below the list. `RelatedNews` on the guides, `/income-tax-slabs` and `/faqs` links back to the items that point to that page, so a new item appears there by itself. There is no blog; `/blog` redirects here (`next.config.ts`).
 - **Keyword ownership:** `docs/keyword-map.md` says which page serves which search intent. Check it before changing titles, headings or adding pages.
 - `/income-tax-slabs` shows the rate tables read from `lib/tax.ts`; the guide `/tax-guides/income-tax-slabs` explains how the system works. Keep them different so they do not duplicate each other.
 - `/tax-guides/income-tax-slabs`, `/tax-guides/tax-deductions-and-credits`, `/tax-guides/filing-your-tax-return`: Tax guide pages.
@@ -58,51 +60,66 @@ tests/
 
 ## Calculator Pages Design (`/` and `/multi-year-calculator`)
 - **Scope:** only these two routes use this design. Global CSS stays loaded after client-side navigation, so every rule in `app/calculator-theme.css` is scoped to `.fx-theme` (the page's `<main>`), `.fx-` classes, or `body:has(> main.fx-theme)`.
-- **Header / footer:** one `Header` and one `Footer` on every page, styled in `app/chrome.css`. The footer has no newsletter or email form; list only links and contact details that exist (`lib/site.ts`). Footer column titles are H2.
+- **Header / footer:** one `Header` and one `Footer` on every page, styled in `app/chrome.css`. The footer has no newsletter or email form; list only links and contact details that exist (`lib/site.ts`). Footer column titles are H2. Design (`chrome.css`): dark panel gradient, orange top line, ruled link rows, boxed Contact Us, decorative step bars; two columns on phones, four from 960px. Under the logo: one paragraph, then the social icons (`SocialIcons.tsx`, brand shapes from Simple Icons, CC0). A profile address goes into `socialLinks` in `lib/site.ts`; until then its icon is not a link.
 - **Colors:** green `#0F5C45`, orange `#F28C28` (decoration only; orange text uses `#7D4300`), soft background `#F4F7F5`, light green surface `#EAF3EE`, text `#24352E`, secondary `#3F5048`, borders `#DCE7E0`. Tax figures orange, take-home green, always with a text label. Footer is dark green.
 - **Layout:** `.fx-wrap` (1120px) for every block; sections are `.fx-section` with alternating tints; `SectionHeader` for headings (side rail from 1000px with `.fx-split`).
 - **Type:** Inter only. Sentence-level hierarchy via `.fx-title` / `.fx-lead`; inputs at least 52px high.
 - **Motion:** one hero entrance, one reveal per section (`.scroll-reveal` on the section's wrapper, not on each card), short hover/open transitions. All inside `prefers-reduced-motion: no-preference`. Exception: the two home table sections raise their pieces one at a time as you scroll (`.fx-rise` + `RiseOnScroll.tsx`).
 - **Headings:** black (`#111111`) on the light surfaces of both calculator pages; text on dark green stays white.
-- **Home hero (`HomeHeroIntro.tsx`, `HeroArt.tsx`):** dark green gradient with a CSS grid pattern, white text, year accent `#FFC47D`. The illustration is original inline SVG (no image request, no real logos or emblems) and never sits behind text: beside the year card below 860px and from 1060px, hidden between the two. The H1 words come from `lib/site.ts` unchanged.
+- **Hero surface:** `.hero-surface` in `app/globals.css` (dark green gradient with a CSS grid pattern) is the background of every hero: home, multi-year and `PageHero`.
+- **Home hero (`HomeHeroIntro.tsx`, `HeroArt.tsx`):** the hero surface, white text, the "Last updated" line (`site.taxRatesLastUpdated`), year accent `#FFC47D`. The illustration is original inline SVG (no image request, no real logos or emblems) and never sits behind text: beside the year card below 860px and from 1060px, hidden between the two. The H1 words come from `lib/site.ts` unchanged.
 - **Icons:** one set, Lucide, through `Icon` in `app/components/info/icons.tsx`, which draws the shapes of the data-only `lucide` package as plain SVG. Use it in Server Components. Do not switch to `lucide-react`: its base icon is a client component and it was sent to the browser. Card icons sit in a light green tile.
 - **Hover and focus:** cards that are links fill green with white text (keyboard focus too); cards that only inform fill just the icon or step number; official resource cards stay white (the logos need it) with a green top line and filled link. Movement only inside `prefers-reduced-motion: no-preference`.
 - **No `content-visibility: auto` on whole home sections:** it made the jump links land hundreds of pixels off. (The Quran section keeps it.)
 
+## Dark Panels (`.dk-panel`)
+- **What:** the dark green gradient container of "FY 2026–27 at a glance", shared in `app/globals.css` (`body .dk-panel`; tokens `--dk-soft`, `--dk-warm`, `--dk-line`, `--dk-fill`). Page-specific rules sit in `calculator-theme.css`, `info.css`, `news.css` and `sitemap.css`.
+- **A few per page, not all:** home (both tables), multi-year (year comparison), `/income-tax-slabs` (FY 2026–27 table), the three guides (worked example; deductions/credits/exemptions; deadline), Terms (no professional advice), Privacy (at a glance), About (steps), Contact ("Connect With Us" column and the popup), Tax News (newest item), FAQs (related news), Sitemap (search bar), Tax Guides (its own panel). The 404 page has none.
+- **How:** `panel: true` on a `LegalDocument` section; `panel` on `RelatedNews`; otherwise add the class.
+- **Contrast:** text stays at least 7:1, on hover too: darken a hovered area, do not lighten it. Keep the focus ring orange.
+
 ## Main Navigation (`NavLinks.tsx`, `lib/navigation.ts`, styles in `app/chrome.css`)
 - **Items, in order, and no others:** Home, Calculators (dropdown only), Tax Guides (link plus dropdown), FAQ, About Us, Contact Us.
 - **Calculators dropdown:** "All Tax Calculators" (`/#explore-calculators`), then every category and tool of `lib/tools-directory.ts`.
-- **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/income-tax-slabs`), Terms and Conditions, Privacy Policy. There is no `/tax-guides` index page; the label opens `/tax-guides/income-tax-slabs`.
+- **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/income-tax-slabs`), Terms and Conditions, Privacy Policy. The label opens the `/tax-guides` index page.
 - **FAQ:** the `/faqs` page. (The home and multi-year pages keep their own `#faqs` section.)
-- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). Opens on click, Enter, Space or arrow keys; one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
+- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). On the menu bar a mouse over an item opens its dropdown and moving away closes it after a short delay; a click on a hover-opened dropdown keeps it open. Also opens on click, tap, Enter, Space or arrow keys (hover does nothing below 920px or for touch); one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
 - `tests/navigation.test.ts` fails if a menu link has no page or section.
 
 ## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`, `/contact`, `/faqs`, `/income-tax-slabs`, tax guides)
-- **Hero:** every information page and the 404 page start with `PageHero` (`app/components/info/PageHero.tsx`): a plain solid green hero (`#0F5C45`, white text) with a rounded breadcrumb bar (home icon, chevrons, current page highlighted), eyebrow pill, title, description, and optionally the update date, actions and feature points. No background pattern, gradient, aside card or script. Do not animate it in from opacity 0: its text is the page's LCP. Reuse it for new information pages. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
+- **Hero:** every information page, the sitemap and the 404 page start with `PageHero` (`app/components/info/PageHero.tsx`): the hero surface of the home page, white text, a rounded breadcrumb bar (home icon, chevrons, current page highlighted), eyebrow pill, title, description, optionally the update date, actions and feature points, and a drawing for that page (`art` prop, `PageArt.tsx`: inline SVG, no real logos, below the text on phones and beside it from 860px). Do not animate the text in from opacity 0: it is the page's LCP. Reuse it for new pages and draw them their own art. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
 - **Documents:** pass `sections` (id, title, body) to `LegalDocument`; numbering and the contents list follow the array (`numbered={false}` for sections that are not a sequence). Keep ids stable. `LinkCards` lists links to other pages.
 - **Dates:** `pageDates` in `lib/site.ts` is shown as "Last Updated" and written to sitemap.xml. Change it by hand when the wording changes.
 - **Accuracy rule:** the Privacy Policy describes the code. Before adding analytics, ads (AdSense also needs a certified consent tool for EEA/UK/Swiss visitors), cookies, forms, accounts, browser storage or another third party, update that text, the summary and highlight cards, the Terms and the About page.
 - **Style:** everything scoped to `.ph` (hero) or `.ft-page` / `.ft-` classes. Inter and the calculator colours. The pages are server-rendered HTML with no client code of their own: `ScrollObserver` (layout) tags their blocks (`INFO_BLOCKS`) with `.scroll-reveal` so they rise as you scroll, and the hover motion is CSS in `info.css`, all inside `prefers-reduced-motion: no-preference`. Add a new block type to `INFO_BLOCKS` to animate it.
-- **Tax Guides index (`/tax-guides`):** start-here cards for the three guides, an "FY 2026–27 at a glance" box read from `lib/tax.ts`, popular questions from `generalTaxFaqs`, official resources, a disclaimer and the contact band. The "Tax Guides" menu item opens it, and the three guides show `Home / Tax Guides / <guide>` breadcrumbs (`infoPageJsonLd(key, "Home", [], "guides")`).
+- **Tax Guides index (`/tax-guides`):** the three guides as a numbered reading path, an "FY 2026–27 at a glance" panel (facts and a step for each slab rate, read from `lib/tax.ts`; links to `/income-tax-slabs` and to the Finance Act PDF, `financeAct2026Url`), popular questions from `generalTaxFaqs` in two columns that do not move on hover (`app/components/info/guides-index.css`), official resources, a disclaimer and the contact band. The "Tax Guides" menu item opens it, and the three guides show `Home / Tax Guides / <guide>` breadcrumbs (`infoPageJsonLd(key, "Home", [], "guides")`).
 - **Official source logos:** the owner supplied them; the files are in `public/sources/` and their paths and pixel sizes are in `lib/official-sources.ts` (no file-system lookup: the Worker has none, so a lookup shows no logo in production). Shown on the calculator pages, About and Tax Guides. Do not draw or recreate logos. Keep the "independent, not part of the FBR" notices next to them.
-- **Calculator pages:** the intro (`.fx-hero`, minimum height 320px from 760px wide) and the calculator block are separate sections; the calculator no longer overlaps the intro.
+- **Calculator pages:** the intro and the calculator block are separate sections; the calculator no longer overlaps the intro.
+- **Compact boxes (owner's request):** cards put the icon beside the title, padding is about 13–18px, bands about 40px; card text stays at least 15px. From 1000px a document's contents list is a sticky column beside the text.
 - **FAQs page (`/faqs`):** general Pakistan income tax questions (`generalTaxFaqs` in `lib/faqs.ts`), no rates or amounts. The calculator questions (`singleYearFaqs`, `multiYearFaqs`) stay only on their calculator pages.
 - **Performance:** charts load through `app/components/calculator/lazy-charts.tsx` (Recharts is not in the first bundle); the PDF code is warmed only after the first touch/click/key; the Arabic font section uses `content-visibility: auto`; Inter uses `display: optional`.
 - **Contrast:** body and secondary text are at least 7:1 on their background (muted text `#3F5048`, orange text `#7D4300`). Check with a computed-contrast scan before lightening a grey.
 - **Tax guides** state no percentages, caps or penalty amounts that are not in `lib/tax.ts` or checked against the law or the FBR; they point to the official sources instead.
 - **404:** `app/not-found.tsx`, `noindex`, links to the main pages.
-- **Claims:** no government affiliation, team history, credentials or contact form.
+- **Claims:** no government affiliation, team history or credentials.
+
+## Contact Form (`/contact`)
+- **Layout:** one white card; left "Connect With Us" (dark panel: email, location, `site.responseTime`), right the form. Stacked on phones.
+- **Delivery (`lib/contact.ts`, tested):** the browser posts to Web3Forms with `NEXT_PUBLIC_WEB3FORMS_KEY` (set at build time). No API route: Web3Forms takes browser requests only on the free plan. Without a key, "Send Message" opens the visitor's email app and never claims the message was sent.
+- **States:** `idle`, `submitting`, `success`, `error`. Success clears the fields and shows `SentPopup` (6 s, pauses on hover/focus, close button and Escape). Errors stay on screen with the text kept and an email link.
+- The Privacy Policy names Web3Forms: change the provider or the fields there too. Hidden `botcheck` box = honeypot.
 
 ## Home Page Section Order
 Hero + calculator, "On this page" links, Common salaries (with salary examples), Tax slabs, How to calculate, FAQ, Explore calculators, Who we are, Official resources, Quran reflection, Need help, footer.
 - **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
-- **Need help (`HelpSection.tsx`):** a `mailto:` button to `site.contactEmail`. No form.
+- **Need help (`HelpSection.tsx`):** a link to `/contact`. No form here.
 - The warm Ayah card, these two sections and the extra space under the jump links are home only (`.fx-home`).
 
 ## Section A & B: Tax on Common Salaries & Income Tax Slabs Sections
 - **Placement:** Homepage (`app/page.tsx`) directly below the Hero / SingleYearCalculator and before `FaqSection`.
-- **Section A (`CommonSalariesSection.tsx`):** H2 `Tax on common salaries, FY 2026–27` (small line) + `What does your salary look like after tax?`; 4 left-aligned columns (`Monthly gross salary`, `Monthly income tax`, `Monthly take-home`, `Annual income tax`); white section, solid green header, zebra rows, bold green take-home, all four columns fit a phone screen without side scrolling. Server Component.
-- **Section B (`TaxSlabsSection.tsx`):** H2 `Income tax slabs in Pakistan`; 2 columns (`Annual taxable income`, `Income tax calculation`); mint section, solid green header, zebra rows; year buttons for the three newest years and an `Earlier years` `<select>` for the rest of `lib/tax.ts` (small client component).
+- **Salary example cards (`SalaryExampleCard.tsx`):** below the table, one card per example: H3, monthly salary and effective rate, tax a month and a year, how each slab adds up, take-home. Every figure comes from `lib/examples.ts` (tested against the tax engine).
+- **Section A (`CommonSalariesSection.tsx`):** H2 `Tax on common salaries, FY 2026–27` (small line) + `What does your salary look like after tax?`; 4 left-aligned columns (`Monthly gross salary`, `Monthly income tax`, `Monthly take-home`, `Annual income tax`); dark panel with the take-home column as a white key column (`th.col-key`), all four columns fit a phone screen without side scrolling. Server Component.
+- **Section B (`TaxSlabsSection.tsx`):** H2 `Income tax slabs in Pakistan`; 2 columns (`Annual taxable income`, `Income tax calculation`); dark panel with ruled rows and left bars (orange on the top slab), a ladder of one bar per slab rate drawn from `TAX_RULES` (`.fx-ladder`, `data-many` above 8 rates); year buttons for the three newest years and an `Earlier years` `<select>` for the rest of `lib/tax.ts` (small client component).
 - The two tables stay visibly different from each other while sharing the theme.
 
 ## Trust Indicators & Verification Date Management
@@ -110,8 +127,7 @@ Hero + calculator, "On this page" links, Common salaries (with salary examples),
   - `site.taxRatesLastUpdated`: Last verified date for tax calculation rules and rates (e.g. `"14 November 2026"`).
   - `site.officialResourcesLastReviewed`: Last reviewed date for official government links and portals (e.g. `"14 November 2026"`).
 - **Date Accuracy Rule:** Dates must NEVER be automatically generated (no `Date.now()`, no `new Date()`, no build/deployment time auto-stamps). They must reflect actual human/agent verification activity against official FBR sources.
-- **Hero Update Bar (`Hero.tsx`, multi-year page only; the home hero is `HomeHeroIntro.tsx` and shows no date):**
-  - Trust block with an orange left border: `"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"`, and the free/private note.
+- **Hero dates:** `Hero.tsx` (multi-year) lists `"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"` and the free/private note as points with icons; the home hero shows `"Last updated: [site.taxRatesLastUpdated]"`; `PageHero` shows the page's `pageDates` entry.
 - **Official Resources Badge (`ResourcesSection.tsx`):**
   - Displays `"Last reviewed: [site.officialResourcesLastReviewed]"` under the section heading.
 
@@ -215,6 +231,12 @@ Hero + calculator, "On this page" links, Common salaries (with salary examples),
 - All SEO text/settings: `lib/site.ts` and `lib/faqs.ts` (the body text of the information pages is in their `page.tsx`). Builders: `lib/seo.ts`. Guide: `SEO.md`.
 - Per page: title, description, canonical, Open Graph/Twitter, JSON-LD (WebPage, WebApplication, FAQPage, BreadcrumbList). Site-wide: Organization + WebSite, robots, sitemap, manifest, icons.
 - One H1 per page (Hero), H2 for sections, H3 for cards/FAQ items.
+
+## Indexing
+- Every page is indexable by default: `app/layout.tsx` sets `robots: index, follow`; only `not-found.tsx` opts out.
+- New page → add it to `pages` in `lib/site.ts` (that puts it in `sitemap.xml`; robots.txt points there). `tests/seo.test.ts` fails if a `page.tsx` is missing or marked noindex.
+- `lastModified` dates in the sitemap are real edit dates (see "Dates"); Google uses them only while they stay accurate.
+- No tag or ping can force Google to index a page. Google retired the sitemap ping, and its Indexing API is for job postings and livestreams only: do not add either. The owner submits the sitemap in Search Console (`GOOGLE_SITE_VERIFICATION`).
 
 ## Numeric Input Formatting Rules
 - All amount inputs use live thousands separators via `lib/format.ts` (`MoneyInput` in `calculator/ui.tsx`).

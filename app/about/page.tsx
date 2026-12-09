@@ -138,7 +138,7 @@ const accuracy: Item[] = [
   {
     icon: "mail",
     title: "How we correct",
-    text: "If a figure or an explanation looks wrong, email us the page, the fiscal year and the figures. We check it against official sources and correct it when it is wrong.",
+    text: "If a figure or an explanation looks wrong, send us the page, the fiscal year and the figures. We check it against official sources and correct it when it is wrong.",
   },
 ];
 
@@ -151,6 +151,7 @@ export default function AboutPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("about", "Home")} />
       <PageHero
+        art="about"
         eyebrow="Built to make tax calculations simpler"
         title={page.h1}
         description={page.lead}
@@ -292,7 +293,7 @@ export default function AboutPage() {
           <div className="ft-band-head">
             <h2 id="how-it-works">How Our Calculators Work</h2>
           </div>
-          <ol className="ft-steps">
+          <ol className="ft-steps dk-panel">
             {steps.map((step, index) => (
               <li key={step.title}>
                 <span className="ft-step-num" aria-hidden="true">
@@ -327,7 +328,8 @@ export default function AboutPage() {
             ))}
           </ul>
           <p className="ft-accuracy-note">
-            Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> to report an error. See also the{" "}
+            To report an error, use the <Link href="/contact">contact form</Link> or write to{" "}
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. See also the{" "}
             <Link href="/income-tax-slabs">income tax slabs we apply</Link> and our <Link href="/faqs">tax FAQs</Link>.
           </p>
         </div>
@@ -343,7 +345,7 @@ export default function AboutPage() {
             </p>
             <p>
               Tax rules change, so check anything important against official sources or with a qualified tax adviser.
-              If you spot a figure that looks wrong, tell us at{" "}
+              If you spot a figure that looks wrong, tell us through the <Link href="/contact">contact form</Link> or at{" "}
               <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
             </p>
             <p>

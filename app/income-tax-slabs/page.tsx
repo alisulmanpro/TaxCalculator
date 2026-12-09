@@ -8,6 +8,7 @@ import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site } from "@/lib/site";
 import { FISCAL_YEARS, TAX_RULES, currency, fiscalLabel, type FiscalYear } from "@/lib/tax";
+import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
  * The tables are read from lib/tax.ts, the same rules the calculators use, so they cannot drift apart.
@@ -137,7 +138,7 @@ const sections: DocSection[] = [
       </>
     ),
   },
-  yearSections[0],
+  { ...yearSections[0], panel: true },
   {
     id: "tax-free-limit",
     title: "How much salary is tax free in Pakistan?",
@@ -189,6 +190,7 @@ export default function IncomeTaxSlabsPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("slabs", "Home")} />
       <PageHero
+        art="slabs"
         eyebrow="Tax slabs 2020–21 to 2026–27"
         title={page.h1}
         description={page.lead}
@@ -200,6 +202,7 @@ export default function IncomeTaxSlabsPage() {
         ]}
       />
       <LegalDocument sections={sections} label="Income tax slabs" numbered={false} />
+      <RelatedNews path={pages.slabs.path} />
       <RelatedPages keys={["home", "multiYear", "news", "guideSlabs", "faqs"]} sources />
       <CtaBand
         title="See what these slabs mean for your salary"

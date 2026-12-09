@@ -9,6 +9,8 @@ export type DocSection = {
   /** Not shown any more; kept so older section lists still compile. */
   icon?: IconName;
   body: ReactNode;
+  /** Draws the section as a dark panel (styles: info.css). Keep it to one section of a page. */
+  panel?: boolean;
 };
 
 /**
@@ -43,7 +45,9 @@ export default function LegalDocument({
 
       <article className="ft-sheet" aria-label={label}>
         {sections.map((section, index) => (
-          <section className="ft-section" data-plain={numbered ? undefined : ""} key={section.id}>
+          <section
+            className={section.panel ? "ft-section dk-panel" : "ft-section"}
+            data-plain={numbered ? undefined : ""} key={section.id}>
             {numbered ? (
               <span className="ft-badge" aria-hidden="true">
                 {index + 1}

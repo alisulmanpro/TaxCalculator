@@ -2,6 +2,9 @@
 // Logo files are the ones the owner supplied, in public/sources/. Their paths and pixel sizes are written here
 // because the Cloudflare Worker has no file system to look them up in.
 
+/** The Finance Act, 2026 as published by the FBR. The salaried rate table is in it; compare it when rates change. */
+export const financeAct2026Url = "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf";
+
 export type OfficialSourceId = "fbr" | "iris" | "pakistan-code";
 
 export const officialSources: {

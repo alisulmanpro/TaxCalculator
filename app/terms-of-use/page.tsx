@@ -66,6 +66,7 @@ const sections: DocSection[] = [
   {
     id: "no-professional-advice",
     title: "No Tax, Legal or Financial Advice",
+    panel: true,
     icon: "scale",
     body: (
       <>
@@ -224,7 +225,8 @@ const sections: DocSection[] = [
     body: (
       <p>
         Calculations run in your browser. Technical request data is processed when you visit, and figures included in
-        a share link reach our web server when that link is opened. The{" "}
+        a share link reach our web server when that link is opened. A message sent with the{" "}
+        <Link href="/contact">contact form</Link> reaches us through Web3Forms, an outside service. The{" "}
         <Link href="/privacy-policy">Privacy Policy</Link> describes this in full.
       </p>
     ),
@@ -298,6 +300,7 @@ export default function TermsOfUsePage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("terms", "Home")} />
       <PageHero
+        art="terms"
         eyebrow="Website terms & conditions"
         title={page.h1}
         description={page.lead}

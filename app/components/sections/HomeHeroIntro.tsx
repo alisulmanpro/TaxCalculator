@@ -1,6 +1,6 @@
 import { Icon, type IconName } from "@/app/components/info/icons";
 import HeroArt from "./HeroArt";
-import { pages } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 import { FISCAL_YEARS, type FiscalYear } from "@/lib/tax";
 
 /** "2026" → "2026–27" */
@@ -20,7 +20,7 @@ export default function HomeHeroIntro() {
   const [, heading = pages.home.h1, year] = pages.home.h1.match(/^(.*) (\d{4}-\d{2})$/) ?? [];
 
   return (
-    <section className="fx-hero fx-home-hero" aria-labelledby="page-title">
+    <section className="fx-hero fx-home-hero hero-surface" aria-labelledby="page-title">
       <div className="fx-wrap fx-hero-grid">
         <div>
           <p className="fx-home-badge">FY 2026–27 · Tax Year 2027</p>
@@ -39,6 +39,13 @@ export default function HomeHeroIntro() {
               </li>
             ))}
           </ul>
+          {/* Typed by hand in lib/site.ts when the rates are checked; never generated. */}
+          <p className="fx-home-updated">
+            <span className="fx-point-icon">
+              <Icon name="calendar" size={16} />
+            </span>
+            Last updated: {site.taxRatesLastUpdated}
+          </p>
         </div>
         <div className="fx-hero-visual">
           <HeroArt />

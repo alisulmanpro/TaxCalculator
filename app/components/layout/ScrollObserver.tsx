@@ -20,13 +20,18 @@ const INFO_BLOCKS = [
   ".ft-sources",
   ".ft-highlights > li",
   ".ft-callout",
-  ".ft-contact-card",
   ".ft-linkcards > li",
   ".ft-faq-group",
-  ".ft-glance-card",
-  ".ft-glance-faq",
+  ".tg-path-head",
+  ".tg-steps > li",
+  ".tg-glance",
+  ".tg-faq",
   ".ft-source-grid > li",
   ".ft-cta-inner",
+  ".nw-notice",
+  ".nw-item",
+  ".nw-topic-grid > li",
+  ".nw-related li",
 ].join(",");
 
 /**

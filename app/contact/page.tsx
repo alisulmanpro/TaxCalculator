@@ -1,18 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import ContactForm from "@/app/components/contact/ContactForm";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { Icon } from "@/app/components/info/icons";
+import { Icon, type IconName } from "@/app/components/info/icons";
 import PageHero from "@/app/components/info/PageHero";
 import { Callout, LinkCards } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site } from "@/lib/site";
+import "@/app/components/contact/contact.css";
 
 /*
- * Email only, on purpose: there is no contact form. No response time is promised, because nothing
- * here can guarantee one. When the wording changes, update `pageDates.contact` in lib/site.ts.
+ * The form sends through Web3Forms (lib/contact.ts); the Privacy Policy describes it. When the wording changes,
+ * update `pageDates.contact` in lib/site.ts.
  */
 
 export const metadata: Metadata = pageMetadata("contact");
+
+// On narrow screens the address may only break after the "@".
+const [mailbox, domain] = site.contactEmail.split("@");
+
+const details: { icon: IconName; label: string; value: ReactNode; href?: string }[] = [
+  {
+    icon: "mail",
+    label: "Email Address",
+    value: (
+      <>
+        {mailbox}@<wbr />
+        {domain}
+      </>
+    ),
+    href: `mailto:${site.contactEmail}`,
+  },
+  { icon: "pin", label: "Location", value: site.country },
+  { icon: "clock", label: "Response Time", value: site.responseTime },
+];
 
 export default function ContactPage() {
   const page = pages.contact;
@@ -20,6 +42,7 @@ export default function ContactPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("contact", "Home")} />
       <PageHero
+        art="contact"
         eyebrow="Get in touch"
         title={page.h1}
         description={page.lead}
@@ -28,26 +51,39 @@ export default function ContactPage() {
       />
 
       <div className="ft-wrap">
-        <div className="ft-contact">
-          <section className="ft-contact-card" aria-labelledby="email-us">
-            <h2 id="email-us">Email us</h2>
-            <p className="ft-contact-address">
-              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+        <div className="cf-card">
+          <section className="cf-connect dk-panel" aria-labelledby="connect-title">
+            <h2 id="connect-title">Connect With Us</h2>
+            <p>
+              Found a bug, have an idea for a new feature or a question about a calculator? Send a message with the
+              form, or write to us by email.
             </p>
-            <p>Writing opens your own email app. We are based in {site.country} and the site is for all Pakistan provinces.</p>
-            <a className="ft-button" href={`mailto:${site.contactEmail}`}>
-              <Icon name="mail" size={19} />
-              Write an email
-            </a>
+            <ul className="cf-info">
+              {details.map((item) => (
+                <li key={item.label}>
+                  <span className="cf-badge">
+                    <Icon name={item.icon} size={21} />
+                  </span>
+                  <div>
+                    <span className="cf-info-label">{item.label}</span>
+                    {item.href ? <a href={item.href}>{item.value}</a> : <span>{item.value}</span>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <span className="cf-bars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
           </section>
 
-          <section className="ft-contact-card" aria-labelledby="before-you-write">
-            <h2 id="before-you-write">To help us answer</h2>
-            <ul>
-              <li>Say which calculator and fiscal year you used.</li>
-              <li>For a figure that looks wrong, include the salary, bonus and deductions you entered.</li>
-              <li>Tell us what result you expected and why.</li>
-            </ul>
+          <section className="cf-form-card" aria-labelledby="form-title">
+            <h2 id="form-title">Send us a message</h2>
+            <ContactForm address={site.contactEmail} responseTime={site.responseTime} />
           </section>
         </div>
 
@@ -55,7 +91,7 @@ export default function ContactPage() {
           <p>
             Leave out your CNIC, NTN, bank details, passwords and tax returns. We cannot give tax or legal advice, and
             we cannot look up or change your FBR account. See our <Link href="/privacy-policy">Privacy Policy</Link> for
-            how email is handled.
+            how messages are handled.
           </p>
         </Callout>
 

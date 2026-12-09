@@ -13,6 +13,7 @@ export default function NotFound() {
   return (
     <main id="main" className="ft-page">
       <PageHero
+        art="notFound"
         eyebrow="Error 404"
         title="We can’t find that page"
         description="The address may have a typo, or the page may have moved. These pages will get you back on track."

@@ -7,6 +7,7 @@ import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
+import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
  * An overview of the filing process, checked against the FBR's published due dates and press releases.
@@ -87,6 +88,7 @@ const sections: DocSection[] = [
   {
     id: "deadline",
     title: "The deadline",
+    panel: true,
     body: (
       <>
         <p>
@@ -111,6 +113,7 @@ export default function FilingYourTaxReturnPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("guideFiling", "Home", [], "guides")} />
       <PageHero
+        art="guideFiling"
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
@@ -126,6 +129,7 @@ export default function FilingYourTaxReturnPage() {
         ]}
       />
       <LegalDocument sections={sections} label="Filing your tax return" />
+      <RelatedNews path={pages.guideFiling.path} />
       <RelatedPages keys={["guideDeductions", "slabs", "faqs", "home"]} sources />
       <CtaBand
         title="Know your estimate before you file"

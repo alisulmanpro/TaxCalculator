@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { Icon, type IconName } from "@/app/components/info/icons";
+import { Icon } from "@/app/components/info/icons";
 import PageHero from "@/app/components/info/PageHero";
 import SourceMark from "@/app/components/info/SourceMark";
 import { Callout, ContactCta, ExternalLink } from "@/app/components/info/parts";
 import { generalTaxFaqs } from "@/lib/faqs";
-import { officialSources } from "@/lib/official-sources";
+import { financeAct2026Url, officialSources } from "@/lib/official-sources";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site, type PageKey } from "@/lib/site";
 import { TAX_RULES, currency, fiscalLabel } from "@/lib/tax";
+import "@/app/components/info/guides-index.css";
 
 /*
- * The Tax Guides index. The facts in the "at a glance" box are read from lib/tax.ts (the rules the calculators use),
+ * The Tax Guides index. The facts and rate steps in the "at a glance" panel are read from lib/tax.ts (the rules the calculators use),
  * so they cannot drift. Names and descriptions of the guides come from lib/site.ts. When the text changes, update
  * `pageDates.guides` in lib/site.ts.
  */
 
 export const metadata: Metadata = pageMetadata("guides");
 
-const guides: { key: PageKey; icon: IconName }[] = [
-  { key: "guideSlabs", icon: "chart" },
-  { key: "guideDeductions", icon: "receipt" },
-  { key: "guideFiling", icon: "fileCheck" },
-];
+/** In reading order. */
+const guides: PageKey[] = ["guideSlabs", "guideDeductions", "guideFiling"];
+
+const percent = (rate: number) => `${Math.round(rate * 100)}%`;
 
 /** Questions of the FAQs page that are most useful before reading a guide. */
 const popular = [
@@ -46,6 +47,7 @@ export default function TaxGuidesPage() {
     <main id="main" className="ft-page">
       <JsonLd data={infoPageJsonLd("guides", "Home")} />
       <PageHero
+        art="guides"
         eyebrow="Plain-English tax guidance"
         title={page.h1}
         description={page.lead}
@@ -59,33 +61,35 @@ export default function TaxGuidesPage() {
       />
 
       <section className="ft-band" aria-labelledby="start-here">
-        <div className="ft-wrap">
-          <div className="ft-band-head">
+        <div className="ft-wrap tg-path">
+          <div className="tg-path-head">
             <h2 id="start-here">Start Here</h2>
             <p>Three guides for anyone who earns a salary in Pakistan. Read them in this order or pick the one you need.</p>
           </div>
-          <ul className="ft-tools" data-cols="3">
-            {guides.map(({ key, icon }) => (
+          <ol className="tg-steps">
+            {guides.map((key, index) => (
               <li key={key}>
-                <Link className="ft-tool" href={pages[key].path}>
-                  <span className="ft-icon">
-                    <Icon name={icon} size={22} />
+                <Link className="tg-step" href={pages[key].path}>
+                  <span className="tg-step-num" aria-hidden="true">
+                    {index + 1}
                   </span>
-                  <h3 id={key}>{pages[key].navLabel}</h3>
-                  <p>{pages[key].lead}</p>
-                  <span className="ft-tool-go">Read guide</span>
+                  <div className="tg-step-text">
+                    <h3 id={key}>{pages[key].navLabel}</h3>
+                    <p>{pages[key].lead}</p>
+                  </div>
+                  <span className="tg-step-go">Read guide</span>
                 </Link>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section className="ft-band" data-tone="soft" aria-labelledby="glance-title">
-        <div className="ft-wrap ft-glance">
-          <div className="ft-glance-card">
+      <section className="ft-band tg-glance-band" aria-labelledby="glance-title">
+        <div className="ft-wrap">
+          <div className="tg-glance">
             <h2 id="glance-title">FY {fiscalLabel("2026")} at a Glance</h2>
-            <dl>
+            <dl className="tg-facts">
               <div>
                 <dt>Tax year</dt>
                 <dd>1 July 2026 – 30 June 2027</dd>
@@ -97,33 +101,54 @@ export default function TaxGuidesPage() {
               <div>
                 <dt>Top salaried rate</dt>
                 <dd>
-                  {Math.round(topRate * 100)}% above {currency(topFrom)}
+                  {percent(topRate)} above {currency(topFrom)}
                 </dd>
               </div>
             </dl>
-            <p>
-              <Link href={pages.slabs.path}>See the slabs for every fiscal year</Link>
-            </p>
+            {/* One step for each salaried slab, as high as its rate. */}
+            <div className="tg-ladder" role="img" aria-label={`Salaried rates, slab by slab: ${rates.map(percent).join(", ")}`}>
+              {rates.map((rate) => (
+                <span key={rate} style={{ "--rate": rate } as CSSProperties}>
+                  {percent(rate)}
+                </span>
+              ))}
+            </div>
+            <ul className="tg-glance-links">
+              <li>
+                <Link href={pages.slabs.path}>See the slabs for every fiscal year</Link>
+              </li>
+              <li>
+                <a className="tg-source" href={financeAct2026Url} target="_blank" rel="noreferrer noopener">
+                  Source: Finance Act 2026 (FBR)
+                  <Icon name="external" size={16} />
+                  <span className="sr-only"> (PDF, opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
           </div>
+        </div>
+      </section>
 
-          <div className="ft-glance-faq">
+      <section className="ft-band" data-tone="soft" aria-labelledby="popular-questions">
+        <div className="ft-wrap">
+          <div className="tg-faq-head">
             <h2 id="popular-questions">Popular Questions</h2>
-            <div className="ft-faq-list">
-              {questions.map((faq) => (
-                <details key={faq.q}>
-                  <summary>{faq.q}</summary>
+            <Link href={pages.faqs.path}>All income tax questions</Link>
+          </div>
+          <div className="tg-faq">
+            {questions.map((faq) => (
+              <details key={faq.q}>
+                <summary>{faq.q}</summary>
+                <div className="tg-answer">
                   <p>{faq.a}</p>
                   {faq.more ? (
-                    <p className="ft-faq-more">
+                    <p>
                       <Link href={faq.more.href}>{faq.more.label}</Link>
                     </p>
                   ) : null}
-                </details>
-              ))}
-            </div>
-            <p className="ft-glance-more">
-              <Link href={pages.faqs.path}>All income tax questions</Link>
-            </p>
+                </div>
+              </details>
+            ))}
           </div>
         </div>
       </section>
