@@ -6,7 +6,7 @@ import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocum
 import PageHero from "@/app/components/info/PageHero";
 import { Callout, ContactCta, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 
 /*
  * Every statement here describes what the code does today. Update the text, and `pageDates.privacy`
@@ -407,7 +407,7 @@ const sections: DocSection[] = [
     body: (
       <p>
         We may update this policy when the website, its providers or legal requirements change. The new version will
-        appear on this page with a new “Last Updated” date. Please check it from time to time.
+        appear on this page. Please check it from time to time.
       </p>
     ),
   },
@@ -468,7 +468,6 @@ export default function PrivacyPolicyPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.privacy, label: longDate(pageDates.privacy) }}
       />
 
       <section className="ft-band" data-tone="soft" aria-labelledby="at-a-glance">

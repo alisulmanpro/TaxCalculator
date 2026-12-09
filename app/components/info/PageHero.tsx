@@ -18,8 +18,6 @@ export type PageHeroProps = {
   description: string;
   /** Left out on the 404 page. */
   breadcrumbs?: Crumb[];
-  /** ISO date (YYYY-MM-DD) and its readable form, shown as "Last Updated: …". */
-  updated?: { iso: string; label: string };
   /** Buttons or links under the description. Use the classes "ph-button" and "ph-button ph-button-ghost". */
   actions?: ReactNode;
   /** Short facts listed under the description. */
@@ -32,7 +30,7 @@ export type PageHeroProps = {
  * The introduction shared by the information pages, in the design of the home page hero: dark green background
  * with a faint grid, white text and the page's own illustration. Server-rendered, CSS and inline SVG only.
  */
-export default function PageHero({ eyebrow, title, description, breadcrumbs, updated, actions, features, art }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, description, breadcrumbs, actions, features, art }: PageHeroProps) {
   return (
     <section className="ph hero-surface" aria-labelledby="page-title">
       <div className="ph-wrap">
@@ -63,19 +61,9 @@ export default function PageHero({ eyebrow, title, description, breadcrumbs, upd
 
             {actions ? <div className="ph-actions">{actions}</div> : null}
 
-            {updated || features?.length ? (
+            {features?.length ? (
               <ul className="ph-facts">
-                {updated ? (
-                  <li className="ph-updated">
-                    <span className="ph-fact-icon">
-                      <Icon name="calendar" size={16} />
-                    </span>
-                    <span>
-                      Last Updated: <time dateTime={updated.iso}>{updated.label}</time>
-                    </span>
-                  </li>
-                ) : null}
-                {features?.map((feature) => (
+                {features.map((feature) => (
                   <li key={feature.label}>
                     <span className="ph-fact-icon">
                       <Icon name={feature.icon} size={16} />

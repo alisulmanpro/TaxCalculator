@@ -1,4 +1,4 @@
-import { pages, type PageKey } from "@/lib/site";
+import { pages, site, type PageKey } from "@/lib/site";
 import { ExternalLink, LinkCards } from "./parts";
 import type { IconName } from "./icons";
 
@@ -52,7 +52,7 @@ export default function RelatedPages({
             Official sources: the <ExternalLink href="https://www.fbr.gov.pk/">Federal Board of Revenue</ExternalLink>, the{" "}
             <ExternalLink href="https://iris.fbr.gov.pk/">FBR IRIS portal</ExternalLink> and{" "}
             <ExternalLink href="https://pakistancode.gov.pk/">Pakistan Code</ExternalLink>. FindTaxCalculator is an
-            independent website and is not part of the FBR.
+            independent website and is not part of the FBR. Last reviewed: {site.officialResourcesLastReviewed}.
           </p>
         ) : null}
       </div>

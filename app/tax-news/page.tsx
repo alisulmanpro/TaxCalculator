@@ -7,7 +7,7 @@ import NewsFeed from "@/app/components/news/NewsFeed";
 import NewsTopics from "@/app/components/news/NewsTopics";
 import { newsItems } from "@/lib/news";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages } from "@/lib/site";
+import { pages } from "@/lib/site";
 
 /* The items come from lib/news.ts. */
 
@@ -24,7 +24,6 @@ export default function TaxNewsPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.news, label: longDate(pageDates.news) }}
       />
       <NewsFeed items={newsItems} />
       <NewsTopics />

@@ -886,6 +886,19 @@
   }
 }
 
+/* "Official sources last reviewed" line next to the source list. */
+.ft-reviewed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ft-forest);
+  font-weight: 600;
+}
+.ft-reviewed svg {
+  flex: none;
+  color: var(--ft-green);
+}
+
 /* Small notes under link groups */
 .ft-related-sources,
 .ft-accuracy-note {

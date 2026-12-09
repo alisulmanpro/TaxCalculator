@@ -30,12 +30,12 @@ app/
     calculator/  SingleYearCalculator, MultiYearCalculator, charts, ui, pdf/reports, calculator.css
     layout/      Header, Footer, SocialIcons, CurrentYear, Logo, NavLinks, OfflineSupport, ScrollObserver, RiseOnScroll
     sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, SalaryExampleCard, TaxSlabsSection, ExploreCalculatorsSection
-    info/        PageHero, PageArt, LegalDocument, parts, icons, info.css, page-hero.css
+    info/        PageHero, PageArt, LegalDocument, parts, icons, info.css, page-hero.css, author.css
     news/        NewsFeed, NewsDate, NewsTopics, RelatedNews, news.css
     contact/     ContactForm, SentPopup, contact.css
     seo/         JsonLd
     sitemap/     SitemapBrowser, QrDialog, icons, sitemap.css
-lib/  tax.ts, salary-history.ts, examples.ts, news.ts, format.ts, share.ts, contact.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
+lib/  tax.ts, salary-history.ts, examples.ts, news.ts, format.ts, share.ts, contact.ts, author.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
 tests/
 ```
 
@@ -87,9 +87,9 @@ tests/
 - `tests/navigation.test.ts` fails if a menu link has no page or section.
 
 ## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`, `/contact`, `/faqs`, `/income-tax-slabs`, tax guides)
-- **Hero:** every information page, the sitemap and the 404 page start with `PageHero` (`app/components/info/PageHero.tsx`): the hero surface of the home page, white text, a rounded breadcrumb bar (home icon, chevrons, current page highlighted), eyebrow pill, title, description, optionally the update date, actions and feature points, and a drawing for that page (`art` prop, `PageArt.tsx`: inline SVG, no real logos, below the text on phones and beside it from 860px). Do not animate the text in from opacity 0: it is the page's LCP. Reuse it for new pages and draw them their own art. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
+- **Hero:** every information page, the sitemap and the 404 page start with `PageHero` (`app/components/info/PageHero.tsx`): the hero surface of the home page, white text, a rounded breadcrumb bar (home icon, chevrons, current page highlighted), eyebrow pill, title, description, actions and feature points (no date: see "Dates"), and a drawing for that page (`art` prop, `PageArt.tsx`: inline SVG, no real logos, below the text on phones and beside it from 860px). Do not animate the text in from opacity 0: it is the page's LCP. Reuse it for new pages and draw them their own art. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
 - **Documents:** pass `sections` (id, title, body) to `LegalDocument`; numbering and the contents list follow the array (`numbered={false}` for sections that are not a sequence). Keep ids stable. `LinkCards` lists links to other pages.
-- **Dates:** `pageDates` in `lib/site.ts` is shown as "Last Updated" and written to sitemap.xml. Change it by hand when the wording changes.
+- **Dates (owner's decision):** a "last updated" date is shown only in the hero of the two calculator pages (`site.taxRatesLastUpdated`) and next to a list of official sources ("Last reviewed", `site.officialResourcesLastReviewed`: home/multi-year `ResourcesSection`, `/tax-guides` Official Resources, About, and the sources line of `RelatedPages`). `PageHero` has no date, so do not add one back. `pageDates` in `lib/site.ts` is not shown: it feeds `lastmod` in sitemap.xml and `dateModified` in the JSON-LD. Change it by hand when a page's wording changes.
 - **Accuracy rule:** the Privacy Policy describes the code. Before adding analytics, ads (AdSense also needs a certified consent tool for EEA/UK/Swiss visitors), cookies, forms, accounts, browser storage or another third party, update that text, the summary and highlight cards, the Terms and the About page.
 - **Style:** everything scoped to `.ph` (hero) or `.ft-page` / `.ft-` classes. Inter and the calculator colours. The pages are server-rendered HTML with no client code of their own: `ScrollObserver` (layout) tags their blocks (`INFO_BLOCKS`) with `.scroll-reveal` so they rise as you scroll, and the hover motion is CSS in `info.css`, all inside `prefers-reduced-motion: no-preference`. Add a new block type to `INFO_BLOCKS` to animate it.
 - **Tax Guides index (`/tax-guides`):** the three guides as a numbered reading path, an "FY 2026–27 at a glance" panel (facts and a step for each slab rate, read from `lib/tax.ts`; links to `/income-tax-slabs` and to the Finance Act PDF, `financeAct2026Url`), popular questions from `generalTaxFaqs` in two columns that do not move on hover (`app/components/info/guides-index.css`), official resources, a disclaimer and the contact band. The "Tax Guides" menu item opens it, and the three guides show `Home / Tax Guides / <guide>` breadcrumbs (`infoPageJsonLd(key, "Home", [], "guides")`).
@@ -102,6 +102,7 @@ tests/
 - **Tax guides** state no percentages, caps or penalty amounts that are not in `lib/tax.ts` or checked against the law or the FBR; they point to the official sources instead.
 - **404:** `app/not-found.tsx`, `noindex`, links to the main pages.
 - **Claims:** no government affiliation, team history or credentials.
+- **Author (`/about#author`, `lib/author.ts`):** the one named person (Mohsin Raza, Founder, his own LinkedIn link) as a card under the question heading "Who Is the Founder of FindTaxCalculator?" (name, role, bio, areas of work as tags, LinkedIn button); no written by / reviewed by strip (removed on request). In "How We Keep Information Accurate" the source-check and "Who reviews the pages" cards stay. Put in `bio` and `focus` only what he has confirmed (his LinkedIn profile cannot be fetched by tools: he pastes it). The bio was adjusted to the site's scope: the calculators cover salaried people only, so it does not say "freelancers and businesses" or "estimate deductions", and it does not say "recognized"; never invent a degree, employer or a tax adviser/accountant/lawyer credential (`tests/author.test.ts` blocks the usual titles). The page says no qualified tax professional reviews the pages: if one does, name them here, with proof. The Person (`founder` of the Organization, `author` of the About page) is built in `lib/seo.ts` from the same file.
 
 ## Contact Form (`/contact`)
 - **Layout:** one white card; left "Connect With Us" (dark panel: email, location, `site.responseTime`), right the form. Stacked on phones.
@@ -127,7 +128,7 @@ Hero + calculator, "On this page" links, Common salaries (with salary examples),
   - `site.taxRatesLastUpdated`: Last verified date for tax calculation rules and rates (e.g. `"14 November 2026"`).
   - `site.officialResourcesLastReviewed`: Last reviewed date for official government links and portals (e.g. `"14 November 2026"`).
 - **Date Accuracy Rule:** Dates must NEVER be automatically generated (no `Date.now()`, no `new Date()`, no build/deployment time auto-stamps). They must reflect actual human/agent verification activity against official FBR sources.
-- **Hero dates:** `Hero.tsx` (multi-year) lists `"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"` and the free/private note as points with icons; the home hero shows `"Last updated: [site.taxRatesLastUpdated]"`; `PageHero` shows the page's `pageDates` entry.
+- **Hero dates:** `Hero.tsx` (multi-year) lists `"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"` and the free/private note as points with icons; the home hero shows `"Last updated: [site.taxRatesLastUpdated]"`; `PageHero` shows no date.
 - **Official Resources Badge (`ResourcesSection.tsx`):**
   - Displays `"Last reviewed: [site.officialResourcesLastReviewed]"` under the section heading.
 

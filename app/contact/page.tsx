@@ -7,7 +7,7 @@ import { Icon, type IconName } from "@/app/components/info/icons";
 import PageHero from "@/app/components/info/PageHero";
 import { Callout, LinkCards } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 import "@/app/components/contact/contact.css";
 
 /*
@@ -47,7 +47,6 @@ export default function ContactPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.contact, label: longDate(pageDates.contact) }}
       />
 
       <div className="ft-wrap">

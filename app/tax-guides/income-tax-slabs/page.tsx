@@ -6,7 +6,7 @@ import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages } from "@/lib/site";
+import { pages } from "@/lib/site";
 import { TAX_RULES, calculateTax, currency, type FiscalYear } from "@/lib/tax";
 import RelatedNews from "@/app/components/news/RelatedNews";
 
@@ -184,7 +184,6 @@ export default function IncomeTaxSlabsGuidePage() {
           { label: pages.guides.navLabel, href: pages.guides.path },
           { label: page.navLabel },
         ]}
-        updated={{ iso: pageDates.guideSlabs, label: longDate(pageDates.guideSlabs) }}
       />
       <LegalDocument sections={sections} label="Income tax slabs and system" />
       <RelatedNews path={pages.guideSlabs.path} />

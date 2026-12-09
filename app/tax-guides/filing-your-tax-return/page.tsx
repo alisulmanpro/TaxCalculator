@@ -6,7 +6,7 @@ import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages } from "@/lib/site";
+import { pages } from "@/lib/site";
 import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
@@ -122,7 +122,6 @@ export default function FilingYourTaxReturnPage() {
           { label: pages.guides.navLabel, href: pages.guides.path },
           { label: page.navLabel },
         ]}
-        updated={{ iso: pageDates.guideFiling, label: longDate(pageDates.guideFiling) }}
         features={[
           { icon: "info", label: "An overview, not tax advice" },
           { icon: "shield", label: "FindTaxCalculator does not file returns" },

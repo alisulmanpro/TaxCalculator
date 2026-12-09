@@ -6,13 +6,16 @@ import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
 import { CtaBand } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 import { toolCategories } from "@/lib/tools-directory";
 import { officialSources as sources } from "@/lib/official-sources";
 import SourceMark from "@/app/components/info/SourceMark";
+import { author, authorInitials } from "@/lib/author";
+import "@/app/components/info/author.css";
 
 /*
- * Describe only what the website really does: no founding story, team, credentials or partnerships.
+ * Describe only what the website really does: no founding story, team history, credentials or partnerships.
+ * The one named person is the author in lib/author.ts, and only with what he has confirmed.
  * When the wording changes, update `pageDates.about` in lib/site.ts.
  */
 
@@ -29,6 +32,7 @@ const jumpLinks = [
   { id: "principles", label: "Guiding principles" },
   { id: "calculators", label: "Calculators" },
   { id: "how-it-works", label: "How it works" },
+  { id: "author", label: "Founder" },
   { id: "accuracy", label: "Accuracy and corrections" },
   { id: "information", label: "Information approach" },
 ];
@@ -118,7 +122,7 @@ const steps = [
   },
 ];
 
-/** Methodology, update and correction policy. Describes only what the site does; no reviewers or credentials. */
+/** Methodology, source checks, review and correction policy. Describes only what the site does; no invented reviewers or credentials. */
 const accuracy: Item[] = [
   {
     icon: "calculator",
@@ -131,14 +135,24 @@ const accuracy: Item[] = [
     text: "The rates come from the Finance Acts and the FBR’s published schedules. Guides and FAQs explain how the rules work in general and send you to the FBR for the current notice.",
   },
   {
+    icon: "fileCheck",
+    title: "How we verify a source",
+    text: "A rate or rule is matched to the Finance Act or an FBR notice before it goes live, and the guides link to those official sources. The worked salary examples are produced by the calculator code itself and checked by automated tests, so they cannot drift from the calculators.",
+  },
+  {
     icon: "calendar",
     title: "How we update",
-    text: `Every information page shows when it was last updated. When a rate or rule changes, the calculators and the dates are updated together. Tax rates and calculator rules were last updated on ${site.taxRatesLastUpdated}.`,
+    text: `The calculator pages show when the tax rates were last updated, and each list of official sources shows when its links were last reviewed. When a rate or rule changes, the calculators and the dates are updated together. Tax rates and calculator rules were last updated on ${site.taxRatesLastUpdated}.`,
   },
   {
     icon: "mail",
     title: "How we correct",
     text: "If a figure or an explanation looks wrong, send us the page, the fiscal year and the figures. We check it against official sources and correct it when it is wrong.",
+  },
+  {
+    icon: "userCheck",
+    title: "Who reviews the pages",
+    text: `${author.name} writes and checks the pages. No qualified tax professional reviews them, so treat them as information, not tax advice.`,
   },
 ];
 
@@ -156,7 +170,6 @@ export default function AboutPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.about, label: longDate(pageDates.about) }}
         actions={
           <>
             <Link className="ph-button" href="/#explore-calculators">
@@ -307,6 +320,42 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="ft-band" data-tone="soft" aria-labelledby="author">
+        <div className="ft-wrap">
+          <div className="ft-band-head">
+            <h2 id="author">Who Is the Founder of FindTaxCalculator?</h2>
+            <p>
+              FindTaxCalculator was founded by {author.name}, a full-stack web developer and SEO specialist, who is also the
+              named author of the pages on this site.
+            </p>
+          </div>
+          <article className="ft-author" aria-labelledby="author-name">
+            <div className="ft-author-id">
+              <span className="ft-author-mark" aria-hidden="true">
+                {authorInitials()}
+              </span>
+              <p className="ft-author-role">{author.role}</p>
+              <h3 id="author-name">{author.name}</h3>
+            </div>
+            <div className="ft-author-bio">
+              {author.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <ul className="ft-author-focus" aria-label="Areas of work">
+                {author.focus.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <a className="ft-author-link" href={author.linkedinUrl} target="_blank" rel="noreferrer noopener">
+                View LinkedIn profile
+                <Icon name="external" size={18} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="ft-band" data-tone="tint" aria-labelledby="accuracy">
         <div className="ft-wrap">
           <div className="ft-band-head">
@@ -351,6 +400,10 @@ export default function AboutPage() {
             <p>
               FindTaxCalculator is an independent website. It is not part of, or authorised by, the FBR or the
               Government of Pakistan. See our <Link href="/terms-of-use">Terms of Use</Link>.
+            </p>
+            <p className="ft-reviewed">
+              <Icon name="calendar" size={18} />
+              Official sources last reviewed: {site.officialResourcesLastReviewed}
             </p>
           </div>
           <ul className="ft-source-list">

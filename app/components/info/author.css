@@ -1,0 +1,129 @@
+/*
+ * The founder card on /about.
+ * Scoped to .ft-page like the rest of the information pages; colours come from the tokens in info.css.
+ */
+.ft-author {
+  display: grid;
+  gap: 16px;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--ft-line);
+  border-left: 4px solid var(--ft-green);
+  border-radius: 14px;
+  background: #fff;
+}
+.ft-author-id {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 8px;
+}
+.ft-author-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ft-green);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ft-orange);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.ft-author-role {
+  margin: 6px 0 0;
+  padding: 3px 12px;
+  border: 1px solid #c3dccf;
+  border-radius: 999px;
+  background: #e1f0e8;
+  color: var(--ft-forest);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ft-page .ft-author-id h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.ft-author-bio {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
+}
+.ft-author-bio p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ft-muted);
+  line-height: 1.7;
+}
+.ft-page .ft-author-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ft-green);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ft-page .ft-author-link:hover {
+  background: var(--ft-forest);
+  color: #fff;
+}
+.ft-page .ft-author-link:focus-visible {
+  outline: 3px solid var(--ft-orange);
+  outline-offset: 3px;
+}
+.ft-author-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Areas of work: plain tags, not links. */
+.ft-author-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-author-focus li {
+  padding: 4px 12px;
+  border: 1px solid #c3dccf;
+  border-radius: 999px;
+  background: #eaf3ee;
+  color: var(--ft-forest);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (min-width: 760px) {
+  .ft-author {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 32px;
+    padding: 22px 26px 22px 24px;
+  }
+  .ft-author-id {
+    align-content: start;
+    padding-right: 28px;
+    border-right: 1px solid var(--ft-line);
+  }
+}
+
+@media (max-width: 359px) {
+  .ft-author {
+    padding-inline: 14px;
+  }
+  .ft-page .ft-author-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
