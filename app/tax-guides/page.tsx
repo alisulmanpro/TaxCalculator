@@ -9,7 +9,7 @@ import { Callout, ContactCta, ExternalLink } from "@/app/components/info/parts";
 import { generalTaxFaqs } from "@/lib/faqs";
 import { financeAct2026Url, officialSources } from "@/lib/official-sources";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site, type PageKey } from "@/lib/site";
+import { pages, site, type PageKey } from "@/lib/site";
 import { TAX_RULES, currency, fiscalLabel } from "@/lib/tax";
 import "@/app/components/info/guides-index.css";
 
@@ -52,7 +52,6 @@ export default function TaxGuidesPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.guides, label: longDate(pageDates.guides) }}
         features={[
           { icon: "book", label: "Three guides" },
           { icon: "shield", label: "Official sources linked" },

@@ -6,7 +6,7 @@ import { CtaBand } from "@/app/components/info/parts";
 import RelatedPages from "@/app/components/info/RelatedPages";
 import { generalTaxFaqs } from "@/lib/faqs";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages } from "@/lib/site";
+import { pages } from "@/lib/site";
 import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
@@ -27,7 +27,6 @@ export default function FaqsPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.faqs, label: longDate(pageDates.faqs) }}
         features={[
           { icon: "info", label: "General information, not tax advice" },
           { icon: "shield", label: "Independent of the FBR" },

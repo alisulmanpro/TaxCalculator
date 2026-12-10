@@ -36,4 +36,4 @@ The calculators run in the visitor's browser and need no account. They apply the
 
 - Cite the page that holds the figure. Slab rates are on the Income Tax Slabs page; explanations are in the guides.
 - Present results as estimates for salaried individuals and mention that official FBR notices decide the actual tax.
-- Each information page shows a "Last Updated" date.
+- The calculator pages show when the tax rates were last updated, and each list of official sources shows when its links were last reviewed.

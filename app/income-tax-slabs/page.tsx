@@ -6,7 +6,7 @@ import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 import { FISCAL_YEARS, TAX_RULES, currency, fiscalLabel, type FiscalYear } from "@/lib/tax";
 import RelatedNews from "@/app/components/news/RelatedNews";
 
@@ -195,7 +195,6 @@ export default function IncomeTaxSlabsPage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.slabs, label: longDate(pageDates.slabs) }}
         features={[
           { icon: "calculator", label: "Same rates as our calculators" },
           { icon: "info", label: "Estimates, not tax advice" },

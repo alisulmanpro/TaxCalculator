@@ -5,7 +5,7 @@ import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocum
 import PageHero from "@/app/components/info/PageHero";
 import { Callout, ContactCta, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 
 /* When the wording changes, update `pageDates.terms` in lib/site.ts. */
 
@@ -267,7 +267,7 @@ const sections: DocSection[] = [
     icon: "refresh",
     body: (
       <p>
-        We may update these Terms. The new version will appear on this page with a new “Last Updated” date. If you
+        We may update these Terms. The new version will appear on this page. If you
         continue to use the website after a change, the updated Terms apply to that use.
       </p>
     ),
@@ -305,7 +305,6 @@ export default function TermsOfUsePage() {
         title={page.h1}
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
-        updated={{ iso: pageDates.terms, label: longDate(pageDates.terms) }}
         features={[
           { icon: "calculator", label: "Results are estimates" },
           { icon: "scale", label: "Not tax or legal advice" },

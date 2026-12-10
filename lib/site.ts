@@ -17,16 +17,16 @@
  * wording changes: it is shown on the page and written to sitemap.xml.
  */
 export const pageDates = {
-  about: "2026-12-09",
-  privacy: "2026-12-09",
-  terms: "2026-12-09",
+  about: "2026-12-10",
+  privacy: "2026-12-10",
+  terms: "2026-12-10",
   contact: "2026-12-09",
-  faqs: "2026-12-09",
-  slabs: "2026-12-09",
+  faqs: "2026-12-10",
+  slabs: "2026-12-10",
   guides: "2026-12-09",
-  guideSlabs: "2026-12-09",
-  guideDeductions: "2026-12-09",
-  guideFiling: "2026-12-09",
+  guideSlabs: "2026-12-10",
+  guideDeductions: "2026-12-10",
+  guideFiling: "2026-12-10",
   news: "2026-12-09",
   sitemap: "2026-12-08",
 } as const;

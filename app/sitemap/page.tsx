@@ -4,7 +4,7 @@ import SitemapBrowser from "@/app/components/sitemap/SitemapBrowser";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { getPageEntries } from "@/lib/content";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages, site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata("sitemap");
 
@@ -18,7 +18,6 @@ export default function SitemapPage() {
         title={pages.sitemap.h1}
         description={pages.sitemap.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: pages.sitemap.navLabel }]}
-        updated={{ iso: pageDates.sitemap, label: longDate(pageDates.sitemap) }}
       />
       <SitemapBrowser pages={getPageEntries()} siteName={site.name} siteUrl={site.url} />
     </main>

@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { absoluteUrl, fullTitle, pageDates, pages, site, socialLinks, type CalculatorKey, type PageKey } from "./site";
 import type { Faq } from "./faqs";
+import { author } from "./author";
 
 /** Metadata for one page (title, description, canonical, social cards). */
 export function pageMetadata(key: PageKey): Metadata {
@@ -36,6 +37,7 @@ export function pageMetadata(key: PageKey): Metadata {
 const ids = {
   org: `${site.url}/#organization`,
   website: `${site.url}/#website`,
+  author: `${site.url}/about#author`,
 };
 
 /** Organization + WebSite. Rendered once, in the root layout. */
@@ -59,7 +61,20 @@ export function siteJsonLd() {
           availableLanguage: "English",
         },
         publishingPrinciples: absoluteUrl("/about#accuracy"),
+        founder: { "@id": ids.author },
         ...(sameAs.length ? { sameAs } : {}),
+      },
+      // The named author. Only what /about states: name, role, areas of work, the page about him and his own LinkedIn profile.
+      {
+        "@type": "Person",
+        "@id": ids.author,
+        name: author.name,
+        jobTitle: author.role,
+        description: author.summary,
+        knowsAbout: author.focus,
+        url: absoluteUrl("/about#author"),
+        sameAs: [author.linkedinUrl],
+        worksFor: { "@id": ids.org },
       },
       {
         "@type": "WebSite",
@@ -173,6 +188,8 @@ export function infoPageJsonLd(
         inLanguage: site.language,
         isPartOf: { "@id": ids.website },
         publisher: { "@id": ids.org },
+        // The About page names its author; the Person itself is defined once, in siteJsonLd().
+        ...(key === "about" ? { author: { "@id": ids.author } } : {}),
         ...(modified ? { dateModified: modified } : {}),
       },
       {

@@ -17,6 +17,7 @@ const INFO_BLOCKS = [
   ".ft-principles > li",
   ".ft-tools > li",
   ".ft-steps > li",
+  ".ft-author",
   ".ft-sources",
   ".ft-highlights > li",
   ".ft-callout",

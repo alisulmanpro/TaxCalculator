@@ -6,7 +6,7 @@ import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages } from "@/lib/site";
+import { pages } from "@/lib/site";
 import RelatedNews from "@/app/components/news/RelatedNews";
 
 /*
@@ -132,7 +132,6 @@ export default function TaxDeductionsAndCreditsPage() {
           { label: pages.guides.navLabel, href: pages.guides.path },
           { label: page.navLabel },
         ]}
-        updated={{ iso: pageDates.guideDeductions, label: longDate(pageDates.guideDeductions) }}
       />
       <LegalDocument sections={sections} label="Tax deductions and credits" />
       <RelatedNews path={pages.guideDeductions.path} />
