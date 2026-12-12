@@ -149,6 +149,29 @@ export function pageJsonLd(key: CalculatorKey, faqs: Faq[]) {
 }
 
 /**
+ * Article node for a guide, beside infoPageJsonLd(). The organisation is the author, as the visible byline says.
+ * `citations` are the official pages the guide relies on; they must be linked on the page too.
+ */
+export function articleJsonLd(key: Exclude<PageKey, CalculatorKey>, citations: string[]) {
+  const page = pages[key];
+  const url = absoluteUrl(page.path);
+  const modified = (pageDates as Record<string, string | undefined>)[key];
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: page.h1,
+    description: page.description,
+    inLanguage: site.language,
+    ...(modified ? { dateModified: modified } : {}),
+    author: { "@id": ids.org },
+    publisher: { "@id": ids.org },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    citation: citations,
+  };
+}
+
+/**
  * WebPage + BreadcrumbList for a plain information page. `homeCrumb` is the name of the first
  * breadcrumb; pass the same text the page shows.
  */

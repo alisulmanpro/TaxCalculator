@@ -26,7 +26,7 @@ export const pageDates = {
   guides: "2026-12-09",
   guideSlabs: "2026-12-10",
   guideDeductions: "2026-12-10",
-  guideFiling: "2026-12-10",
+  guideFiling: "2026-12-13",
   news: "2026-12-09",
   sitemap: "2026-12-08",
 } as const;
@@ -244,15 +244,22 @@ export const pages: Record<PageKey, PageSeo> = {
   },
   guideFiling: {
     path: "/tax-guides/filing-your-tax-return",
-    title: "How to File Your Income Tax Return in Pakistan",
+    title: "How to File Income Tax Return in Pakistan – FBR IRIS Guide",
     absoluteTitle: true,
     description:
-      "How to file an individual income tax return in Pakistan: IRIS registration, documents to gather, the 30 September due date and what to check.",
-    h1: "Filing Your Tax Return",
-    lead: "The main steps of filing an individual income tax return with the FBR, from registration to submission.",
+      "Learn how to file income tax return in Pakistan using FBR IRIS. Explore NTN registration, required documents, wealth statement, tax payment and filer status.",
+    h1: "How to File an Income Tax Return in Pakistan",
+    lead: "Register on FBR’s IRIS portal, declare your income, complete your wealth statement, pay any balance and submit, one step at a time.",
     socialImageText: "Filing your income tax return, step by step",
-    keywords: ["how to file income tax return Pakistan", "IRIS portal return", "FBR return deadline 30 September"],
-    sitemap: { priority: 0.7, changeFrequency: "monthly", lastModified: pageDates.guideFiling },
+    keywords: [
+      "how to file income tax return in Pakistan",
+      "FBR IRIS portal",
+      "NTN registration with CNIC",
+      "wealth statement Pakistan",
+      "check filer status ATL",
+      "income tax return last date 2026",
+    ],
+    sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.guideFiling },
     navLabel: "Filing Your Tax Return",
   },
   faqs: {

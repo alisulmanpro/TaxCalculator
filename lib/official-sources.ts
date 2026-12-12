@@ -5,6 +5,20 @@
 /** The Finance Act, 2026 as published by the FBR. The salaried rate table is in it; compare it when rates change. */
 export const financeAct2026Url = "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf";
 
+/** The official pages the filing guide links to. Open each one again when the guide is updated. */
+export const filingLinks = {
+  iris: "https://iris.fbr.gov.pk/",
+  irisHelp: "https://e.fbr.gov.pk/SOP/IRIS/help/index.html",
+  ntn: "https://www.fbr.gov.pk/categ/apply-for-ntn/51147/30849/71148",
+  fileReturn: "https://fbr.gov.pk/categ/file-income-tax-return/51147/80860/71160",
+  reviseReturn: "https://fbr.gov.pk/categ/file-income-tax-return/51147/80860/71161",
+  dueDates: "https://fbr.gov.pk/categ/income-tax-due-dates/51147/40846/81148",
+  atl: "https://www.fbr.gov.pk/categ/income-tax/51148/30859/71169",
+  ordinance: "https://www.fbr.gov.pk/Categ/income-tax-income-tax-ordinance/326",
+  fbr: "https://www.fbr.gov.pk/",
+  pakistanCode: "https://pakistancode.gov.pk/",
+} as const;
+
 export type OfficialSourceId = "fbr" | "iris" | "pakistan-code";
 
 export const officialSources: {

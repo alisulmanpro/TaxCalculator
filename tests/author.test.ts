@@ -66,7 +66,7 @@ test("the About page asks who the founder is, shows him and links to LinkedIn sa
   assert.doesNotMatch(about, /new Date\(|Date\.now\(/);
 });
 
-test("a last-updated date is shown only on the calculator heroes and next to official sources", () => {
+test("last-updated dates: calculator heroes, next to official sources and the filing guide, never from the clock", () => {
   const pagesDir = ["app/about", "app/contact", "app/faqs", "app/income-tax-slabs", "app/privacy-policy", "app/sitemap", "app/tax-guides", "app/tax-news", "app/terms-of-use"];
   const files = [...pagesDir.map((d) => `${d}/page.tsx`), "app/tax-guides/income-tax-slabs/page.tsx", "app/tax-guides/tax-deductions-and-credits/page.tsx", "app/tax-guides/filing-your-tax-return/page.tsx"];
   for (const file of files) assert.doesNotMatch(read(file), /updated=\{\{/, `${file} passes a date to PageHero`);
@@ -76,4 +76,8 @@ test("a last-updated date is shown only on the calculator heroes and next to off
   assert.match(read("app/components/sections/ResourcesSection.tsx"), /Last reviewed: \{site\.officialResourcesLastReviewed\}/);
   assert.match(read("app/components/info/RelatedPages.tsx"), /Last reviewed: \{site\.officialResourcesLastReviewed\}/);
   assert.match(read("app/tax-guides/page.tsx"), /Last reviewed: \{site\.officialResourcesLastReviewed\}/);
+  // Owner's request: the filing guide hero shows "Updated <date>", from the hand-typed pageDates value only.
+  const filing = read("app/tax-guides/filing-your-tax-return/page.tsx");
+  assert.match(filing, /pageDates\.guideFiling/);
+  assert.doesNotMatch(filing, /new Date\(\)|Date\.now\(/);
 });

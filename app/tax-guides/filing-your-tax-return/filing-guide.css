@@ -1,0 +1,986 @@
+/*
+ * The filing guide (/tax-guides/filing-your-tax-return). Everything is scoped to .fr- classes. Colours, the
+ * numbered document, tables, callouts and the FAQ list come from app/components/info/info.css.
+ */
+.fr-guide [id] {
+  scroll-margin-top: 20px;
+}
+.fr-guide .ph-button {
+  gap: 8px;
+}
+.fr-guide code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ft-tint);
+  color: var(--ft-heading);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+.fr-guide h4 {
+  color: var(--ft-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Buttons inside the page (the hero uses its own .ph-button). */
+.ft-page .fr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid var(--ft-green);
+  border-radius: 10px;
+  background: var(--ft-green);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.ft-page .fr-btn:hover {
+  border-color: var(--ft-forest);
+  background: var(--ft-forest);
+  color: #fff;
+}
+
+/* ───────────────────────────── Overview: notice, quick answer, facts, 7 steps ───────────────────────────── */
+.fr-overview {
+  padding: 24px 0 0;
+}
+.fr-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.fr-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border: 1px solid #f0d3ac;
+  border-left: 5px solid var(--ft-orange);
+  border-radius: 14px;
+  background: #fff7ec;
+}
+.fr-alert > svg {
+  flex: none;
+  color: var(--ft-orange-ink);
+}
+.fr-alert p {
+  flex: 1 1 260px;
+  margin: 0;
+  line-height: 1.6;
+}
+.fr-alert strong {
+  color: var(--ft-heading);
+}
+.fr-card {
+  min-width: 0;
+  padding: 18px 16px;
+  border: 1px solid var(--ft-line);
+  border-radius: 18px;
+  background: #fff;
+}
+.ft-page .fr-card h2 {
+  font-size: 1.25rem;
+}
+.fr-answer p {
+  margin: 12px 0 0;
+  line-height: 1.7;
+}
+.fr-answer .fr-answer-lead {
+  color: var(--ft-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.fr-glance dl {
+  margin: 12px 0 0;
+}
+.fr-glance dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ft-line);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.fr-glance dl > div:last-child {
+  padding-bottom: 0;
+}
+.fr-glance dt {
+  color: var(--ft-muted);
+}
+.fr-glance dd {
+  margin: 0;
+  color: var(--ft-heading);
+  font-weight: 650;
+}
+.fr-journey > p {
+  margin: 8px 0 0;
+  color: var(--ft-muted);
+  line-height: 1.65;
+}
+.fr-journey > p a {
+  font-weight: 650;
+}
+.ft-page .fr-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.fr-flow li {
+  position: relative;
+  min-width: 0;
+}
+.ft-page .fr-flow a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ft-line);
+  border-radius: 12px;
+  background: var(--ft-soft);
+  color: var(--ft-heading);
+  text-decoration: none;
+}
+.ft-page .fr-flow a:hover {
+  border-color: var(--ft-green);
+  background: var(--ft-tint);
+  color: var(--ft-forest);
+}
+.fr-flow-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ft-green);
+  color: #fff;
+}
+.fr-flow-text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.35;
+}
+.fr-flow-text small {
+  color: var(--ft-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fr-flow-text strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+/* Phones: two tiles a row, so the overview does not push the guide far down. */
+@media (max-width: 599px) {
+  .ft-page .fr-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fr-flow li:last-child {
+    grid-column: 1 / -1;
+  }
+  .ft-page .fr-flow a {
+    gap: 9px;
+    padding: 9px;
+  }
+  .fr-flow-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .fr-flow-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .fr-flow-text strong {
+    font-size: 14px;
+  }
+  .fr-flow-text small {
+    font-size: 12px;
+  }
+}
+@media (min-width: 420px) {
+  .fr-glance dl > div {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+}
+@media (min-width: 600px) {
+  .ft-page .fr-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fr-flow li:last-child {
+    grid-column: 1 / -1;
+  }
+  .fr-card {
+    padding: 22px 22px;
+  }
+}
+@media (min-width: 900px) {
+  .fr-overview-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .fr-alert,
+  .fr-journey {
+    grid-column: 1 / -1;
+  }
+}
+/* Seven across, joined by small arrows. */
+@media (min-width: 960px) {
+  .ft-page .fr-flow {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .fr-flow li:last-child {
+    grid-column: auto;
+  }
+  .ft-page .fr-flow a {
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 6px;
+    text-align: center;
+  }
+  .fr-flow li + li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border-top: 2px solid var(--ft-green);
+    border-right: 2px solid var(--ft-green);
+    transform: rotate(45deg);
+  }
+}
+
+/* ───────────────────────────────────────────── Side links ───────────────────────────────────────────── */
+.fr-official {
+  padding: 12px 16px;
+  border: 1px solid var(--ft-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.fr-official p {
+  margin: 0 0 6px;
+  color: var(--ft-heading);
+  font-size: 15px;
+  font-weight: 750;
+}
+.fr-official ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .fr-official a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ft-page .fr-official a:hover {
+  text-decoration: underline;
+}
+.fr-official svg {
+  flex: none;
+}
+.fr-doc .ft-toc a {
+  min-height: 36px;
+}
+@media (max-width: 999px) {
+  .fr-doc .ft-toc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+}
+/* Desktop: contents and official links fit together in a 768px tall window. */
+@media (min-width: 1000px) {
+  .ft-page .fr-doc .ft-toc a {
+    min-height: 28px;
+    padding-block: 4px;
+  }
+  .ft-page .fr-official a {
+    min-height: 29px;
+  }
+}
+
+/* ─────────────────────────────────────────── Document contents ─────────────────────────────────────────── */
+/* Grids use the whole column; running text keeps a comfortable reading width. */
+.fr-doc .ft-prose {
+  max-width: none;
+}
+.fr-doc .ft-prose p {
+  max-width: 72ch;
+}
+.ft-page .fr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .fr-grid > li {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ft-line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ft-page .fr-grid > li::before {
+  content: none;
+}
+@media (min-width: 640px) {
+  .ft-page .fr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ft-page .fr-grid.fr-ready > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* One icon and one line: who must file, what to keep ready, what is new, mistakes. */
+.ft-page :is(.fr-who, .fr-ready, .fr-new, .fr-mistakes) > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+:is(.fr-who, .fr-ready, .fr-new, .fr-mistakes) svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ft-green);
+}
+.fr-new svg {
+  color: var(--ft-orange-ink);
+}
+.fr-mistakes svg {
+  color: #a3261b;
+}
+
+/* Cards with a title: benefits, situations, after submitting. */
+.ft-page .fr-cards > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 16px;
+}
+.ft-page .fr-cards h3 {
+  margin: 0;
+}
+.ft-page .fr-cards p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ft-muted);
+}
+
+/* The one fact to remember. */
+.fr-key {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #bfdacb;
+  border-radius: 14px;
+  background: var(--ft-tint);
+}
+.fr-key strong {
+  color: var(--ft-heading);
+}
+.fr-note {
+  padding: 10px 14px;
+  border-left: 4px solid var(--ft-orange);
+  border-radius: 0 10px 10px 0;
+  background: #fff7ec;
+}
+.fr-check-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border: 1px solid #bfdacb;
+  border-radius: 14px;
+  background: var(--ft-tint);
+}
+.fr-check-box p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+/* Numbered rows (registration, Form ATL-U). */
+.ft-page .fr-numbered {
+  margin-top: 14px;
+  border: 1px solid var(--ft-line);
+  border-radius: 12px;
+  overflow: hidden;
+  counter-reset: fr-row;
+}
+.fr-numbered > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  counter-increment: fr-row;
+}
+.fr-numbered > li + li {
+  border-top: 1px solid var(--ft-line);
+}
+.fr-numbered > li::before {
+  content: counter(fr-row);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ft-tint);
+  color: var(--ft-forest);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* The steps of the return, joined by a line. */
+.ft-page .fr-timeline {
+  margin-top: 22px;
+}
+.fr-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 26px;
+}
+.fr-timeline > li:last-child {
+  padding-bottom: 0;
+}
+.fr-timeline > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 6px;
+  left: 13px;
+  width: 2px;
+  background: var(--ft-line);
+}
+.fr-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ft-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.fr-step-body {
+  min-width: 0;
+}
+.ft-page .fr-step-body h3 {
+  margin: 0;
+  padding-top: 3px;
+}
+.fr-step-body > * + * {
+  margin-top: 10px;
+}
+.fr-step-body > h4 {
+  margin-top: 18px;
+}
+.fr-step-body > h4 + * {
+  margin-top: 6px;
+}
+.fr-step-body > ul {
+  margin-bottom: 0;
+}
+@media (min-width: 520px) {
+  .fr-timeline > li {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .fr-timeline > li:not(:last-child)::before {
+    top: 42px;
+    left: 17px;
+  }
+  .fr-num {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .ft-page .fr-step-body h3 {
+    padding-top: 7px;
+  }
+}
+
+/* ────────────────────────────────────────────── Checklists ────────────────────────────────────────────── */
+.ft-page .fr-checklist {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 1px solid var(--ft-line);
+  border-radius: 12px;
+  overflow: hidden;
+  list-style: none;
+  counter-reset: fr-done;
+}
+.ft-page .fr-checklist > li {
+  margin: 0;
+  padding: 0;
+}
+.ft-page .fr-checklist > li::before {
+  content: none;
+}
+.fr-checklist > li + li {
+  border-top: 1px solid var(--ft-line);
+}
+.fr-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.fr-checklist label:hover {
+  background: var(--ft-soft);
+}
+.fr-checklist label:has(input:checked) {
+  background: var(--ft-tint);
+}
+.fr-checklist input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  accent-color: var(--ft-green);
+  cursor: pointer;
+}
+.fr-checklist input:checked {
+  counter-increment: fr-done;
+}
+.fr-checklist strong {
+  color: var(--ft-heading);
+}
+/* How many are ticked, counted by CSS alone. */
+.ft-page .fr-progress {
+  margin: 8px 0 0;
+  color: var(--ft-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.fr-progress[data-total]::after {
+  content: counter(fr-done) " of " attr(data-total) " ticked";
+}
+.fr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.fr-actions span {
+  color: var(--ft-muted);
+  font-size: 14px;
+}
+
+/* ─────────────────────────────────────────────── Diagrams ─────────────────────────────────────────────── */
+/* Last year + income − expenses = this year. */
+.ft-page .fr-formula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+.fr-formula li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.fr-op {
+  color: var(--ft-forest);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+.fr-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #bfdacb;
+  border-radius: 12px;
+  background: var(--ft-tint);
+  color: var(--ft-heading);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.fr-term svg {
+  flex: none;
+  color: var(--ft-green);
+}
+.fr-formula li:last-child .fr-term {
+  border-color: var(--ft-forest);
+  background: var(--ft-forest);
+  color: #fff;
+}
+.fr-formula li:last-child .fr-term svg {
+  color: #ffc47d;
+}
+@media (min-width: 760px) {
+  .ft-page .fr-formula {
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1.3fr));
+    align-items: stretch;
+  }
+  .fr-formula li {
+    flex-direction: row;
+  }
+  .fr-term {
+    align-self: stretch;
+    padding: 12px 8px;
+  }
+}
+
+/* The worked example: bars for income, assets and the part still to explain. */
+.fr-example {
+  padding: 16px;
+  border: 1px solid var(--ft-line);
+  border-radius: 14px;
+  background: var(--ft-soft);
+}
+.fr-example figcaption {
+  color: var(--ft-heading);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ft-page .fr-example ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .fr-example li {
+  margin: 0;
+  padding: 0;
+}
+.ft-page .fr-example li::before {
+  content: none;
+}
+.ft-page .fr-example li + li {
+  margin-top: 12px;
+}
+.ft-page .fr-example li p {
+  display: flex;
+  max-width: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0 0 5px;
+  font-size: 14.5px;
+}
+.fr-example li strong {
+  margin-left: auto;
+  color: var(--ft-heading);
+  font-variant-numeric: tabular-nums;
+}
+.fr-track {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: #e2ebe5;
+  overflow: hidden;
+}
+.fr-track span {
+  display: block;
+  height: 100%;
+  background: var(--ft-green);
+}
+.fr-example [data-tone="assets"] .fr-track span {
+  background: #3f8f71;
+}
+.fr-example [data-tone="gap"] .fr-track span {
+  background: repeating-linear-gradient(135deg, var(--ft-orange) 0 6px, #ffb25e 6px 12px);
+}
+
+/* Filer and non-filer, and the deadline table: every column reads from the left. */
+.ft-page .fr-table {
+  margin-top: 14px;
+}
+.ft-page .fr-table table {
+  min-width: 0;
+}
+.ft-page .fr-table :is(th, td):last-child {
+  text-align: left;
+}
+.fr-table thead th {
+  white-space: nowrap;
+}
+.ft-page .dk-panel .fr-table thead th {
+  white-space: normal;
+}
+.fr-table tbody th {
+  color: var(--ft-heading);
+  font-weight: 650;
+}
+.ft-page .dk-panel .fr-table tbody th {
+  color: #fff;
+}
+@media (max-width: 480px) {
+  .ft-page .fr-table :is(th, td) {
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+}
+.ft-page .fr-grid.fr-three h4 + p {
+  margin: 6px 0 0;
+}
+@media (min-width: 760px) {
+  .ft-page .fr-grid.fr-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Late filing: how the reduction shrinks. */
+.ft-page .fr-penalty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.fr-penalty li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 14px;
+  border: 1px solid var(--ft-line);
+  border-top: 4px solid var(--ft-green);
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.fr-penalty-cut {
+  color: var(--ft-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.fr-penalty-status {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ft-tint);
+  color: var(--ft-forest);
+  font-size: 13px;
+  font-weight: 700;
+}
+.fr-penalty li[data-state="passed"] {
+  border-top-color: #9aa8a1;
+  background: var(--ft-soft);
+}
+.fr-penalty li[data-state="passed"] .fr-penalty-cut {
+  color: var(--ft-muted);
+  text-decoration: line-through;
+}
+.fr-penalty li[data-state="open"] {
+  border-color: var(--ft-orange);
+  background: #fff7ec;
+}
+.fr-penalty li[data-state="open"] .fr-penalty-status {
+  background: var(--ft-orange);
+  color: #1c1206;
+}
+@media (min-width: 480px) {
+  .ft-page .fr-penalty {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 760px) {
+  .ft-page .fr-penalty {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Surcharge or Form ATL-U: one question, two answers. */
+.fr-decision {
+  padding: 16px;
+  border: 1px solid var(--ft-line);
+  border-radius: 14px;
+  background: var(--ft-soft);
+}
+.ft-page .fr-decision .fr-question {
+  max-width: none;
+  margin: 0;
+  color: var(--ft-heading);
+  font-weight: 750;
+  line-height: 1.5;
+  text-align: center;
+}
+.ft-page .fr-decision ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .fr-decision li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #bfdacb;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+.ft-page .fr-decision li::before {
+  content: none;
+}
+.fr-decision li p {
+  margin: 0;
+  color: var(--ft-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.fr-answer-tag {
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--ft-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+@media (min-width: 600px) {
+  .ft-page .fr-decision ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Official sources. */
+.ft-page .fr-sources a {
+  display: block;
+  font-weight: 700;
+}
+.fr-sources li > span {
+  display: block;
+  color: var(--ft-muted);
+  font-size: 15px;
+}
+
+/* ───────────────────────────────────────────────── FAQ ───────────────────────────────────────────────── */
+.fr-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.fr-faq-head p {
+  margin: 10px 0 0;
+  color: var(--ft-muted);
+  line-height: 1.65;
+}
+.fr-faq-head ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .fr-faq-head a {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 700;
+}
+@media (min-width: 960px) {
+  .fr-faq {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+  }
+  .fr-faq-head ul {
+    display: grid;
+  }
+}
+
+/* ───────────────────────────────────────────────── Print ───────────────────────────────────────────────── */
+.fr-print-only {
+  display: none;
+}
+@media print {
+  /* Blocks that have not been scrolled into view yet must still be printed. */
+  .fr-guide .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ft-page .fr-print-only {
+    display: block;
+  }
+  .ft-page .fr-print-title {
+    margin: 0 0 8px;
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  /* "Print checklist": keep the .fr-print blocks and the boxes around them, hide everything else. */
+  html[data-print="checklist"] body :not(:has(.fr-print), .fr-print, .fr-print *) {
+    display: none !important;
+  }
+  html[data-print="checklist"] :is(body, body :has(.fr-print)) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html[data-print="checklist"] .fr-print {
+    margin: 0 0 28px;
+  }
+  /* The dark "last date" panel would print pale without its background. */
+  body .fr-doc .dk-panel {
+    border: 1px solid #000;
+    background: #fff;
+    box-shadow: none;
+  }
+  body .fr-doc .dk-panel,
+  body .fr-doc .dk-panel * {
+    border-color: #999;
+    background: transparent !important;
+    color: #000 !important;
+  }
+}

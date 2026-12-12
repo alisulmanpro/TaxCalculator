@@ -120,6 +120,33 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
+/* Byline: date, reading time and author in one quiet row. */
+.ph-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #d9ece2;
+  font-size: 14px;
+}
+.ph-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ph-meta svg {
+  flex: none;
+  color: #ffc47d;
+}
+.ph .ph-meta a {
+  display: inline-block;
+  padding: 3px 0;
+  color: #fff;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
 .ph-actions {
   display: flex;
   flex-wrap: wrap;
