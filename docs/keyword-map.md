@@ -14,6 +14,7 @@ list's own, not measured data.
 | `/tax-news` | What changed recently | Pakistan tax news |
 | `/faqs` | General tax questions | Pakistan income tax FAQ |
 | `/tax-guides/income-tax-slabs` | Understand how progressive slabs work | how income tax slabs work in Pakistan |
+| `/tax-guides/filing-your-tax-return` | File a return on FBR IRIS | how to file income tax return in Pakistan |
 
 ## `/` (single-year calculator)
 
@@ -48,6 +49,19 @@ list's own, not measured data.
 
 These were listed under the calculators in the source list. They are **informational** (people want a table, not a
 calculator), so the slab page owns them. The home page keeps its slab table and links here.
+
+## `/tax-guides/filing-your-tax-return`
+
+| Cluster | Keywords | Where on the page |
+|---|---|---|
+| Primary | how to file income tax return in Pakistan · file tax return online Pakistan | Title, H1, quick answer |
+| IRIS and NTN | FBR IRIS portal · IRIS registration · NTN registration with CNIC | Register section, FAQ |
+| Documents | documents required for income tax return Pakistan | Documents checklist, FAQ |
+| Wealth statement | wealth statement Pakistan · wealth reconciliation | Step 5, FAQ |
+| Filer status | filer vs non-filer · check filer status · Active Taxpayers List · Form ATL-U | Filer and late filing sections, FAQ |
+| Deadline | income tax return last date 2026 · late filing penalty Pakistan | Last date section, late filing section |
+
+What changed about the deadline is news and stays on `/tax-news`; the guide links to those items.
 
 ## Other pages
 

@@ -16,6 +16,8 @@ export type PageHeroProps = {
   /** The page's H1. */
   title: string;
   description: string;
+  /** A small byline under the description (used by the filing guide: date, reading time, author). */
+  meta?: { id: string; icon: IconName; label: ReactNode }[];
   /** Left out on the 404 page. */
   breadcrumbs?: Crumb[];
   /** Buttons or links under the description. Use the classes "ph-button" and "ph-button ph-button-ghost". */
@@ -30,7 +32,7 @@ export type PageHeroProps = {
  * The introduction shared by the information pages, in the design of the home page hero: dark green background
  * with a faint grid, white text and the page's own illustration. Server-rendered, CSS and inline SVG only.
  */
-export default function PageHero({ eyebrow, title, description, breadcrumbs, actions, features, art }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, description, breadcrumbs, meta, actions, features, art }: PageHeroProps) {
   return (
     <section className="ph hero-surface" aria-labelledby="page-title">
       <div className="ph-wrap">
@@ -58,6 +60,17 @@ export default function PageHero({ eyebrow, title, description, breadcrumbs, act
             <p className="ph-eyebrow">{eyebrow}</p>
             <h1 id="page-title">{title}</h1>
             <p className="ph-description">{description}</p>
+
+            {meta?.length ? (
+              <ul className="ph-meta">
+                {meta.map((item) => (
+                  <li key={item.id}>
+                    <Icon name={item.icon} size={15} />
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
             {actions ? <div className="ph-actions">{actions}</div> : null}
 

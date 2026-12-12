@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singleYearFaqs } from "../lib/faqs.ts";
+import { filingFaqs, singleYearFaqs } from "../lib/faqs.ts";
 
 test("the slab answers state the rates the calculator uses", () => {
   const [now, previous] = singleYearFaqs;
@@ -9,5 +9,17 @@ test("the slab answers state the rates the calculator uses", () => {
   }
   for (const part of ["23% on Rs. 2,200,001–3,200,000", "35% above Rs. 4,100,000", "surcharge of 9%"]) {
     assert.ok(previous.a.includes(part), part);
+  }
+});
+
+test("the filing guide questions are unique, answered in plain text and carry no broken link", () => {
+  assert.equal(filingFaqs.length, 15);
+  assert.equal(new Set(filingFaqs.map((faq) => faq.q)).size, filingFaqs.length);
+  for (const faq of filingFaqs) {
+    assert.ok(faq.q.endsWith("?"), faq.q);
+    // The same text goes into the FAQPage structured data, so no markup.
+    assert.doesNotMatch(faq.a, /[<>]/, faq.q);
+    assert.ok(faq.a.length > 30, faq.q);
+    if (faq.more) assert.match(faq.more.href, /^(\/|#)/, faq.q);
   }
 });

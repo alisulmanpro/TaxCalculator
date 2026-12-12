@@ -195,3 +195,78 @@ export const generalTaxFaqs: Faq[] = [
     a: "No. FindTaxCalculator is an independent website. It is not part of the FBR and does not file returns, give tax advice or hold your tax records. Its results are estimates, so check anything important with the FBR or a qualified adviser.",
   },
 ];
+
+/** Questions of the filing guide (/tax-guides/filing-your-tax-return). */
+export const filingFaqs: Faq[] = [
+  {
+    q: "How can I file my income tax return online in Pakistan?",
+    a: "Log in to FBR IRIS, open the return for your tax year, enter your income and tax deducted, complete the wealth statement, pay any balance and submit.",
+    more: { href: "#complete", label: "See the filing steps" },
+  },
+  {
+    q: "Can I file my FBR tax return without hiring a tax consultant?",
+    a: "Yes. Many people with simple salary income do it themselves. Get expert help if you have a business, foreign income or property sales.",
+  },
+  {
+    q: "What documents are required for income tax return filing?",
+    a: "Your CNIC, salary certificate, bank details, tax deduction certificates, records of other income, and details of assets and loans.",
+    more: { href: "#documents", label: "Open the documents checklist" },
+  },
+  {
+    q: "How can I register on the FBR IRIS portal?",
+    a: "Open iris.fbr.gov.pk, choose new registration, enter your details, verify your phone and email, and set a password.",
+    more: { href: "#register", label: "See the registration steps" },
+  },
+  {
+    q: "How can I get my NTN number using CNIC?",
+    a: "For individuals, the CNIC itself works as the NTN once you register on IRIS.",
+  },
+  {
+    q: "Who is required to file an income tax return in Pakistan?",
+    a: "Anyone with taxable income above the limit, plus people who meet other conditions, such as owning certain property or a vehicle above 1,000cc.",
+    more: { href: "#do-you-file", label: "See the full list" },
+  },
+  {
+    q: "What is the difference between a filer and a non-filer?",
+    a: "A filer is on the Active Taxpayers List and usually pays lower withholding tax. A non-filer is not on the list and pays more.",
+    more: { href: "#filer-status", label: "Compare filer and non-filer" },
+  },
+  {
+    q: "How can I check my filer status using CNIC?",
+    a: "Send \"ATL\", a space and your 13-digit CNIC to 9966.",
+    more: { href: "#filer-status", label: "Other ways to check" },
+  },
+  {
+    q: "What is a wealth statement and why is it required?",
+    a: "It lists your assets and debts. It helps show that your income and spending match the change in your wealth.",
+    more: { href: "#wealth", label: "How the wealth statement works" },
+  },
+  {
+    q: "Can a salaried person file an income tax return independently?",
+    a: "Yes. With a salary certificate and your bank details, you can do it on your own.",
+    more: { href: "/", label: "Estimate your salary tax" },
+  },
+  {
+    q: "Do freelancers need to file income tax returns in Pakistan?",
+    a: "Yes, in most cases, even if tax was already deducted from their receipts.",
+    more: { href: "#your-case", label: "Read the freelancer note" },
+  },
+  {
+    q: "Can I file a nil income tax return?",
+    a: "Yes. If you have no income to report, select No Income and still complete your wealth details.",
+  },
+  {
+    q: "What happens if I miss the income tax return deadline?",
+    a: "You can still file, but a late filing penalty can apply. To get on the ATL, you must pay a surcharge or use Form ATL-U.",
+    more: { href: "#late", label: "Read the late filing rules" },
+  },
+  {
+    q: "Can I revise my income tax return after submission?",
+    a: "Yes, within five years. After the first 60 days, you generally need the Commissioner's approval.",
+    more: { href: "#after", label: "What to do after submitting" },
+  },
+  {
+    q: "How can I check whether my tax return has been submitted successfully?",
+    a: "Look in your completed tasks on IRIS and download the acknowledgement.",
+  },
+];
