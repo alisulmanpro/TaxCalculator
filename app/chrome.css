@@ -442,11 +442,41 @@
   background: rgb(0 0 0 / 0.2);
   color: var(--on-dark);
 }
+/* Hover and keyboard focus: the tile takes the network's own colour, which rises from the bottom. */
+.fx-social a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.fx-social a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--brand, var(--green));
+  transform: translateY(102%);
+}
+.fx-social a[data-brand="linkedin"] {
+  --brand: #0a66c2;
+}
+.fx-social a[data-brand="facebook"] {
+  --brand: #1877f2;
+}
+.fx-social a[data-brand="instagram"] {
+  --brand: linear-gradient(45deg, #f58529 0%, #dd2a7b 50%, #8134af 80%, #515bd4 100%);
+}
+.fx-social a[data-brand="youtube"] {
+  --brand: #e60000;
+}
 .fx-footer .fx-social a:hover,
 .fx-footer .fx-social a:focus-visible {
-  border-color: #fff;
-  background: #fff;
-  color: var(--green);
+  border-color: rgb(255 255 255 / 0.7);
+  color: #fff;
+  box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
+}
+.fx-social a:hover::before,
+.fx-social a:focus-visible::before {
+  transform: translateY(0);
 }
 .fx-footer h2 {
   position: relative;
@@ -523,11 +553,6 @@
   color: var(--on-dark-muted);
   font-size: 14px;
 }
-.fx-footer-sep {
-  width: 1px;
-  height: 14px;
-  background: #4f8270;
-}
 .fx-footer-steps {
   display: flex;
   align-items: flex-end;
@@ -579,12 +604,6 @@
     --gutter: 16px;
   }
 }
-@media (max-width: 600px) {
-  /* The two footer lines stack here, so the divider between them goes. */
-  .fx-footer-sep {
-    display: none;
-  }
-}
 @media (max-width: 540px) {
   .site-header-inner {
     padding-block: 8px;
@@ -597,8 +616,28 @@
   .fx-footer a {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
-  .fx-footer .fx-social a:hover {
-    transform: translateY(-3px);
+  .fx-footer .fx-social a {
+    transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease,
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fx-social a::before {
+    transition: transform 0.3s ease;
+  }
+  .fx-footer .fx-social a:hover,
+  .fx-footer .fx-social a:focus-visible {
+    transform: translateY(-5px) scale(1.08);
+  }
+  .fx-social a:hover svg,
+  .fx-social a:focus-visible svg {
+    animation: fx-social-pop 0.5s ease;
+  }
+  @keyframes fx-social-pop {
+    35% {
+      transform: rotate(-12deg) scale(1.22);
+    }
+    65% {
+      transform: rotate(8deg) scale(1.08);
+    }
   }
 }
 @media print {

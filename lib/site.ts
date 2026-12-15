@@ -36,11 +36,10 @@ export const pageDates = {
  * exists: the icon then becomes a link and the address is added to the Organization structured data.
  */
 export const socialLinks = [
-  { id: "facebook", name: "Facebook", url: "" },
-  { id: "instagram", name: "Instagram", url: "" },
-  { id: "x", name: "X (Twitter)", url: "" },
-  { id: "youtube", name: "YouTube", url: "" },
-  { id: "whatsapp", name: "WhatsApp", url: "" },
+  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/company/find-tax-calculator-pakistan/" },
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597224077308" },
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/findtaxcalculator/" },
+  { id: "youtube", name: "YouTube", url: "https://www.youtube.com/@findtaxcalculaor" },
 ] as const satisfies readonly { id: string; name: string; url: string }[];
 
 export type SocialId = (typeof socialLinks)[number]["id"];
