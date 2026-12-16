@@ -14,7 +14,7 @@ test("calculator pages use the agreed titles and descriptions exactly", () => {
   assert.equal(fullTitle(pages.multiYear), "Multi-Year Salary Tax Calculator Pakistan – Compare Tax Years");
   assert.equal(
     pages.multiYear.description,
-    "Calculate and compare Pakistan salary tax across multiple financial years. Account for salary increases, job changes and different salary periods using FBR tax slabs.",
+    "Compare your salary tax across multiple tax years in Pakistan. Use our free multi-year income tax calculator to compare historical FBR salary tax slabs and annual tax estimates.",
   );
 });
 
@@ -24,8 +24,8 @@ test("titles and descriptions are unique and short enough", () => {
   assert.equal(new Set(all.map((p) => p.description)).size, all.length);
   for (const page of all) {
     assert.ok(fullTitle(page).length <= 61, `${page.path} title: ${fullTitle(page).length}`);
-    // The multi-year description is the owner's own wording and runs slightly longer.
-    const limit = page === pages.multiYear ? 170 : 160;
+    // The multi-year description is the owner's own wording and runs longer.
+    const limit = page === pages.multiYear ? 180 : 160;
     assert.ok(page.description.length <= limit, `${page.path} description: ${page.description.length}`);
   }
 });

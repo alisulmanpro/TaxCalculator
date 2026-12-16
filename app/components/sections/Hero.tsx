@@ -16,7 +16,7 @@ export default function Hero({
   children,
 }: {
   h1?: string;
-  lead?: string;
+  lead?: string | string[];
   intro?: ReactNode;
   children: ReactNode;
 }) {
@@ -27,7 +27,11 @@ export default function Hero({
           <div className="fx-wrap fx-hero-grid">
             <div>
               <h1 id="page-title">{h1}</h1>
-              <p className="fx-hero-lead">{lead}</p>
+              {[lead].flat().map((paragraph) => (
+                <p className="fx-hero-lead" key={paragraph}>
+                  {paragraph}
+                </p>
+              ))}
               <ul className="fx-home-points fx-calc-points">
                 <li>
                   <span className="fx-point-icon">

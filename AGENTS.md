@@ -147,23 +147,21 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
 
 ## Multi-Year Calculator Page Content Sections Architecture
 - **Placement:** Multi-Year Calculator page (`app/multi-year-calculator/page.tsx`) beneath `Hero` / `MultiYearCalculator`.
-- **Flow & Order:**
-  1. `<Hero><MultiYearCalculator /></Hero>`, then `<YearComparisonSection />` and `<SalaryScenariosSection />` (figures from `lib/examples.ts`)
-  2. `<CalculationMethodSection />`
-  3. `<FaqSection badge="COMMON QUESTIONS" ... />`
-  4. `<ResourcesSection tagline="OFFICIAL TAX REFERENCES" ... />`
-  5. `<QuranReflection tagline="A REFLECTION" ... />`
+- **Flow & Order (owner's order):**
+  1. `<Hero><MultiYearCalculator /></Hero>` (two-paragraph introduction from `page.tsx`), `<MultiYearCompareSection />`, the "On this page" links
+  2. `<YearComparisonSection />` and `<SalaryScenariosSection />` (figures from `lib/examples.ts`)
+  3. `<CalculationMethodSection />`, `<WhyTaxChangesSection />`, `<TaxYearsSection />` (the last two and the compare text are in `MultiYearContent.tsx`)
+  4. `<ExploreCalculatorsSection />`, `<FaqSection initialCount={5} />`
+  5. `<MethodologySection title="Official FBR Sources and Calculation Methodology" />`, `<LearnMoreSection />`, `<ResourcesSection />`, `<QuranReflection />`
+- **Copy and the tool:** the calculator has no "select a tax year" control. Text must describe adding a salary period with dates for each year, and monthly salary only.
 - **Section 1: Calculation Method (`CalculationMethodSection.tsx`):**
   - Eyebrow pill: `"CALCULATION METHOD"` with calculator icon.
-  - Heading (H2): `"How salary tax is calculated across multiple fiscal years"`.
-  - 3 educational cards with step numbers `01`, `02`, `03`:
-    - `01`: Split Each Period at 30 June (Pakistan fiscal-year boundary).
-    - `02`: Count the Days Worked (actual calendar days and prorated daily rates for mid-month changes).
-    - `03`: Calculate Tax for Each Fiscal Year (aggregation of annual taxable income and applying respective year's progressive tax slabs).
+  - Heading (H2): `"How Does the Multi-Year Salary Tax Calculator Work?"`.
+  - 4 cards `01`–`04`: Enter Your Salary, Select the Tax Years, Apply the Relevant FBR Tax Slabs, Review the Comparison (two columns from 640px, four from 1040px).
 - **Section 2: Multi-Year FAQ (`FaqSection.tsx`):**
   - Eyebrow badge: `"COMMON QUESTIONS"`.
   - Heading (H2): `"Frequently Asked Questions About Multi-Year Salary Tax"`.
-  - Content: the multi-year specific FAQs (`multiYearFaqs` in `lib/faqs.ts`) feeding both accordion UI and `FAQPage` JSON-LD schema.
+  - Content: the multi-year specific FAQs (`multiYearFaqs` in `lib/faqs.ts`), the owner's eight first; five show until "Show more questions". All feed the `FAQPage` JSON-LD.
 - **Section 3: Official Resources (`ResourcesSection.tsx`):**
   - Eyebrow: `"OFFICIAL TAX REFERENCES"`.
   - Heading (H2): `"Official Pakistan Tax Resources"`.

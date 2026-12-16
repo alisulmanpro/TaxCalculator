@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/app/components/info/icons";
 import SectionHeader from "./SectionHeader";
 import { methodologySources } from "@/lib/official-sources";
@@ -6,16 +7,9 @@ import { site } from "@/lib/site";
 /** One icon for each entry of methodologySources, in the same order. */
 const sourceIcons: IconName[] = ["table", "scale", "book", "globe"];
 
-/** Home: how the estimate is made and the FBR pages it rests on. */
-export default function MethodologySection() {
+function HomeText() {
   return (
-    <section className="fx-section" id="official-sources" aria-labelledby="official-sources-title">
-      <div className="fx-wrap method-split scroll-reveal">
-        <div className="method-text">
-          <SectionHeader
-            title="Official Sources and Salary Tax Calculation Methodology"
-            titleId="official-sources-title"
-          />
+    <>
           <p className="fx-lead">
             Find Tax Calculator uses published Pakistani income tax provisions and applicable salaried individual tax
             slabs to estimate salary income tax.
@@ -33,6 +27,27 @@ export default function MethodologySection() {
             (FBR). Its results are intended for general informational purposes and should not replace professional tax
             advice.
           </p>
+    </>
+  );
+}
+
+/** How the estimate is made and the FBR pages it rests on. The multi-year page passes its own title and text. */
+export default function MethodologySection({
+  title = "Official Sources and Salary Tax Calculation Methodology",
+  children,
+}: {
+  title?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="fx-section" id="official-sources" aria-labelledby="official-sources-title">
+      <div className="fx-wrap method-split scroll-reveal">
+        <div className="method-text">
+          <SectionHeader
+            title={title}
+            titleId="official-sources-title"
+          />
+          {children ?? <HomeText />}
         </div>
 
         <div className="method-example sources-card">

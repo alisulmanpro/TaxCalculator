@@ -4,18 +4,23 @@ import SectionHeader from "./SectionHeader";
 export const calculationSteps = [
   {
     step: "01",
-    title: "Split Each Period at 30 June",
-    text: "Pakistan's statutory tax year runs from 1 July to 30 June. If an employment period crosses 30 June, the calculator automatically divides it at the boundary so that income belonging to different fiscal years is taxed strictly under that year's separate tax schedule.",
+    title: "Enter Your Salary",
+    text: "Enter your monthly salary. Use the same income amount when comparing different tax years to make the comparison meaningful.",
   },
   {
     step: "02",
-    title: "Count the Days Worked",
-    text: "If you started a new job, resigned, or received an increment part-way through a month, the calculator counts the exact calendar days worked. It prorates your salary and monthly bonuses using exact daily fractions rather than flat monthly estimates.",
+    title: "Select the Tax Years",
+    text: "Set each period's start and end dates to the fiscal years you want to compare, such as FY 2024-25, FY 2025-26 and FY 2026-27.",
   },
   {
     step: "03",
-    title: "Calculate Tax for Each Fiscal Year",
-    text: "All salary periods and bonuses belonging to the same fiscal year are aggregated to determine your total annual taxable income. The progressive tax slabs, rates, and any applicable high-income surcharges for that specific fiscal year are then applied.",
+    title: "Apply the Relevant FBR Tax Slabs",
+    text: "The calculator uses the salary income tax rates applicable to each selected tax year rather than applying today's rates to every historical year.",
+  },
+  {
+    step: "04",
+    title: "Review the Comparison",
+    text: "Compare the calculated tax amounts and other results displayed by the calculator to understand how your estimated salary tax changes between years.",
   },
 ];
 
@@ -26,7 +31,7 @@ export default function CalculationMethodSection() {
         <SectionHeader
           eyebrow="CALCULATION METHOD"
           icon={<Icon name="calculator" size={16} />}
-          title="How salary tax is calculated across multiple fiscal years"
+          title="How Does the Multi-Year Salary Tax Calculator Work?"
           titleId="calc-method-title"
           lead={
             <>
@@ -37,7 +42,7 @@ export default function CalculationMethodSection() {
           }
         />
 
-        <div className="calc-method-grid">
+        <div className="calc-method-grid is-four">
           {calculationSteps.map((item) => (
             <div className="calc-method-card" key={item.step}>
               <div>

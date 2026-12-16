@@ -166,7 +166,7 @@ export const pages: Record<PageKey, PageSeo> = {
     title: "Multi-Year Salary Tax Calculator Pakistan – Compare Tax Years",
     absoluteTitle: true,
     description:
-      "Calculate and compare Pakistan salary tax across multiple financial years. Account for salary increases, job changes and different salary periods using FBR tax slabs.",
+      "Compare your salary tax across multiple tax years in Pakistan. Use our free multi-year income tax calculator to compare historical FBR salary tax slabs and annual tax estimates.",
     h1: "Multi-Year Salary Tax Calculator Pakistan",
     lead: "Compare tax for FY 2024–25 to 2026–27 (Tax Years 2025–2027), including salary increases, job changes and part-year salary.",
     socialImageText: "Compare salary tax across financial years",
@@ -178,7 +178,7 @@ export const pages: Record<PageKey, PageSeo> = {
       "salary increment tax calculator Pakistan",
       "salary tax after changing jobs Pakistan",
     ],
-    sitemap: { priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-08" },
+    sitemap: { priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-16" },
     navLabel: "Multi-year",
     appDescription:
       "Calculates Pakistan salary income tax across several salary periods, splitting each period by fiscal year and adding up gross, tax and net income.",
