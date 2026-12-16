@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Project Architecture & Tech Stack
 - Framework: Next.js 16.4.6 (App Router, Turbopack; Cache Components is off because Cloudflare/OpenNext does not support it yet), React 19.3.0, TypeScript.
 - Styling: hand-written CSS (`tailwindcss` is installed and imported, but no loader is configured: utility classes do not work) using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages), `app/components/info/*.css` (Privacy, Terms, About).
-- Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the older placeholder pages and the sitemap only; Amiri (400 on the home page, 700 on the multi-year page) for the Quran verse.
+- Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the older placeholder pages and the sitemap only; Amiri (400, both calculator pages) for the Quran verse.
 - Charts: Recharts (`app/components/calculator/charts.tsx`). PDF: `@react-pdf/renderer`, loaded with `import()` only when "Download PDF" is clicked (`calculator/pdf/reports.tsx`).
 - Calculations: standalone TypeScript modules in `lib/` (`tax.ts`, `salary-history.ts`). **Do not change tax logic without tests.**
 - Design reference: the two calculator pages follow "Calculator Pages Design" below. Privacy, Terms and About follow "Information Pages". Other pages follow `design-ref/` (read `design-ref/README.md`).
@@ -68,6 +68,7 @@ tests/
 - **Headings:** black (`#111111`) on the light surfaces of both calculator pages; text on dark green stays white.
 - **Hero surface:** `.hero-surface` in `app/globals.css` (dark green gradient with a CSS grid pattern) is the background of every hero: home, multi-year and `PageHero`.
 - **Home hero (`HomeHeroIntro.tsx`, `HeroArt.tsx`):** the hero surface, white text, the "Last updated" line (`site.taxRatesLastUpdated`), year accent `#FFC47D`. The illustration is original inline SVG (no image request, no real logos or emblems) and never sits behind text: beside the year card below 860px and from 1060px, hidden between the two. The H1 words come from `lib/site.ts` unchanged.
+- **Link icon (owner's request):** the text links of every page are followed by the external-link icon (CSS mask in `app/globals.css`; add a selector there for a new kind of text link). Navigation, buttons and link cards have none. No share icon after links.
 - **Icons:** one set, Lucide, through `Icon` in `app/components/info/icons.tsx`, which draws the shapes of the data-only `lucide` package as plain SVG. Use it in Server Components. Do not switch to `lucide-react`: its base icon is a client component and it was sent to the browser. Card icons sit in a light green tile.
 - **Hover and focus:** cards that are links fill green with white text (keyboard focus too); cards that only inform fill just the icon or step number; official resource cards stay white (the logos need it) with a green top line and filled link. Movement only inside `prefers-reduced-motion: no-preference`.
 - **No `content-visibility: auto` on whole home sections:** it made the jump links land hundreds of pixels off. (The Quran section keeps it.)
@@ -116,7 +117,7 @@ The cookie notice (`CookieNotice.tsx`, in the layout) sits at the bottom of the 
 Hero + calculator, How to use, "On this page" links, Common salaries (with salary examples), How to calculate (with the Rs. 150,000 example), Tax slabs, What the calculation includes, Compare tax years, Explore calculators, FAQ, Official sources and methodology (`methodologySources` in `lib/official-sources.ts`), Official resources, Learn more, Who we are, Quran reflection, Need help, footer (owner's order).
 - **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
 - **Need help (`HelpSection.tsx`):** a link to `/contact`. No form here.
-- The warm Ayah card, these two sections and the extra space under the jump links are home only (`.fx-home`).
+- These two sections and the extra space under the jump links are home only (`.fx-home`). The warm Ayah card is on both calculator pages.
 
 ## Section A & B: Tax on Common Salaries & Income Tax Slabs Sections
 - **Placement:** Homepage (`app/page.tsx`) directly below the Hero / SingleYearCalculator and before `FaqSection`.
@@ -152,7 +153,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
   2. `<YearComparisonSection />` and `<SalaryScenariosSection />` (figures from `lib/examples.ts`)
   3. `<CalculationMethodSection />`, `<WhyTaxChangesSection />`, `<TaxYearsSection />` (the last two and the compare text are in `MultiYearContent.tsx`)
   4. `<ExploreCalculatorsSection />`, `<FaqSection initialCount={5} />`
-  5. `<MethodologySection title="Official FBR Sources and Calculation Methodology" />`, `<LearnMoreSection />`, `<ResourcesSection />`, `<QuranReflection />`
+  5. `<MethodologySection title="Official FBR Sources and Calculation Methodology" logos />` (the source boxes show the FBR emblem and IRIS logo in the 44px icon tile; the home page keeps icons), `<LearnMoreSection />`, `<ResourcesSection />`, `<QuranReflection />`
 - **Copy and the tool:** the calculator has no "select a tax year" control. Text must describe adding a salary period with dates for each year, and monthly salary only.
 - **Section 1: Calculation Method (`CalculationMethodSection.tsx`):**
   - Eyebrow pill: `"CALCULATION METHOD"` with calculator icon.
@@ -168,7 +169,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
   - Lead: `"Access official government resources and FBR publications to verify tax slabs, income tax rules, and relevant tax information."`.
   - Shows the `"Last reviewed: [site.officialResourcesLastReviewed]"` indicator.
 - **Section 4: Quranic Ayah (`QuranReflection.tsx`):**
-  - Eyebrow pill: `"A REFLECTION"`.
+  - Same design as the home page (`variant="warm"`, no eyebrow).
   - Ayah: Surah Al-Ma'idah (5:1) in Arabic (`يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ`).
   - English translation: `"O you who have believed, fulfill all contracts and obligations."`.
   - Citation: `"Surah Al-Ma'idah • 5:1"`. Theme of financial integrity, contracts, and fulfilling civic/employment obligations.
@@ -176,7 +177,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
 ## Quran Reflection Section Architecture
 - **Placement:** Homepage (`app/page.tsx`) below `ResourcesSection` and above `HelpSection`.
 - **Content:** Surah Ibrahim (14:7) in Arabic (`لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ`) with `dir="rtl"` and `lang="ar"`, English translation ("If you are grateful, I will surely increase you."), and attribution badge (`Surah Ibrahim • 14:7`).
-- **Typography & Styling:** home uses `variant="warm"` (card `#FFF8ED`, border `#F0D7B0`, Arabic `#111111` at weight 400, translation `#36443D`; side by side from 860px, stacked below). The multi-year page keeps the dark green card. Arabic uses self-hosted Amiri (`app/fonts/`, OFL licence beside it) through `next/font/local` with `preload: false`, with local Arabic fallbacks; bold, generous line-height for diacritics.
+- **Typography & Styling:** home uses `variant="warm"` (card `#FFF8ED`, border `#F0D7B0`, Arabic `#111111` at weight 400, translation `#36443D`; side by side from 860px, stacked below). The multi-year page uses the same card with its own verse. Arabic uses self-hosted Amiri (`app/fonts/`, OFL licence beside it) through `next/font/local` with `preload: false`, with local Arabic fallbacks; bold, generous line-height for diacritics.
 
 ## Section Spacing & Visual Rhythm
 - Calculator pages: set by `.fx-section` in `app/calculator-theme.css` (smaller padding from 760px down). Adjacent sections alternate between the soft background and the light green surface.

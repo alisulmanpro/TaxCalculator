@@ -64,7 +64,7 @@ export default function MultiYearPage() {
         faqs={multiYearFaqs}
         initialCount={5}
       />
-      <MethodologySection title="Official FBR Sources and Calculation Methodology">
+      <MethodologySection title="Official FBR Sources and Calculation Methodology" logos>
         <p className="fx-lead">
           Find Tax Calculator uses the applicable Pakistani salary income tax rates and tax slabs for each supported
           financial year.
@@ -90,7 +90,7 @@ export default function MultiYearPage() {
         lead="Access official government resources and FBR publications to verify tax slabs, income tax rules, and relevant tax information."
       />
       <QuranReflection
-        tagline="A REFLECTION"
+        variant="warm"
         arabic="يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ"
         translation="O you who have believed, fulfill all contracts and obligations."
         surah="Surah Al-Ma'idah"
