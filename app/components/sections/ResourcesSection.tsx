@@ -1,3 +1,4 @@
+import { Icon } from "@/app/components/info/icons";
 import { site } from "@/lib/site";
 import { sourceLogo, type OfficialSourceId } from "@/lib/official-sources";
 import SectionHeader from "./SectionHeader";
@@ -70,9 +71,7 @@ export default function ResourcesSection({
               <p>{resource.text}</p>
               <span className="resource-link">
                 {resource.label}
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
-                  <path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Icon name="external" size={16} />
                 <span className="sr-only"> (opens in a new tab)</span>
               </span>
             </a>

@@ -93,8 +93,38 @@ export const singleYearFaqs: Faq[] = [
 
 export const multiYearFaqs: Faq[] = [
   {
-    q: "What is a Multi-Year Income Tax Calculator?",
-    a: "It is a specialized tax calculator for salaried individuals in Pakistan that computes income tax and take-home pay across multiple fiscal years. Rather than assuming a single flat salary, it tracks changing compensation, promotions, and multiple employment periods across official July–June fiscal boundaries.",
+    q: "What is a multi-year salary tax calculator?",
+    a: "A multi-year salary tax calculator is an online tool that compares salary income tax across different financial years. It applies the relevant tax slabs for each selected year to help users understand changes in their salary tax liability.",
+  },
+  {
+    q: "How can I compare salary tax across different years in Pakistan?",
+    a: "Add a salary period for each tax year in the multi-year calculator, enter your monthly salary and review the calculated results. The calculator uses the applicable FBR salary tax slabs for each selected year.",
+  },
+  {
+    q: "Why does income tax on the same salary change every year?",
+    a: "Income tax can change because the government may revise salary tax slabs, rates and other tax provisions through annual Finance Acts. Therefore, the same salary can produce different tax amounts in different years.",
+  },
+  {
+    q: "What is the difference between a single-year and multi-year salary tax calculator?",
+    a: "A single-year salary tax calculator estimates income tax for one selected fiscal year. A multi-year salary tax calculator allows users to compare salary tax calculations across multiple available fiscal years.",
+  },
+  {
+    q: "What is the financial year for income tax in Pakistan?",
+    a: "Pakistan's normal income tax year ends on 30 June and covers the 12 months leading up to that date. For example, FY 2026-27 runs from 1 July 2026 to 30 June 2027.",
+  },
+  {
+    q: "Can I calculate my salary tax for previous years?",
+    a: "Yes. You can use the calculator to compare your salary tax for the historical tax years supported by the tool. Set the period dates to the relevant year, and the tax rules applicable to that period are used.",
+    more: { href: "/", label: "Single-year calculator for years back to FY 2020–21" },
+  },
+  {
+    q: "Are historical salary tax rates the same as current FBR rates?",
+    a: "No. Salary tax slabs and rates can differ between tax years. Historical calculations should use the relevant rates for the selected year, not automatically apply the latest tax slabs.",
+    more: { href: "/income-tax-slabs#what-changed", label: "See how the slabs changed" },
+  },
+  {
+    q: "Is a multi-year salary tax calculator an official FBR tool?",
+    a: "No. Find Tax Calculator is an independent online calculator, not an official FBR service. It provides estimates using the applicable tax rules and rates implemented for the supported years.",
   },
   {
     q: "When should I use a Multi-Year Salary Tax Calculator?",
@@ -125,17 +155,8 @@ export const multiYearFaqs: Faq[] = [
     a: "Each fiscal year has its own slabs set by that year's Finance Act. The calculator applies the FY 2024–25, FY 2025–26 or FY 2026–27 slabs to the income of that year. A surcharge on tax also applies to income above Rs. 10 million in FY 2024–25 (10%) and FY 2025–26 (9%), but not in FY 2026–27.",
   },
   {
-    q: "Can I calculate tax for previous financial years?",
-    a: "Yes, from FY 2024–25 onwards. You can enter salary periods anywhere between 1 July 2024 and 30 June 2027, and the calculator gives a year-by-year summary of gross income, tax and take-home pay. For a single older year, back to FY 2020–21, use the single-year calculator.",
-    more: { href: "/", label: "Open the single-year calculator" },
-  },
-  {
     q: "How is the final tax liability determined?",
     a: "Within each fiscal year, salary and regular bonuses are added up to give annual taxable income, and that year's progressive rates are applied to it. Monthly deductions are then subtracted, together with the tax, to estimate your take-home pay; they do not reduce the taxable income.",
-  },
-  {
-    q: "How do I compare income tax for 2025-26 and 2026-27?",
-    a: "Add one salary period from 1 July 2025 to 30 June 2026 and another from 1 July 2026 to 30 June 2027, then calculate. The results show the gross income, tax and take-home pay of each fiscal year separately.",
   },
   {
     q: "Is tax on a partial-year salary calculated differently?",

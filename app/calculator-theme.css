@@ -2248,19 +2248,6 @@ body:has(> main.fx-theme) {
   max-width: 460px;
 }
 
-/* ───────────────────────── Share icon after the text links of the home page ───────────────────────── */
-.fx-home :is(.fx-text-link, .tax-table-footnote a, .learn-all a)::after {
-  content: "";
-  display: inline-block;
-  width: 17px;
-  height: 17px;
-  margin-left: 6px;
-  vertical-align: -3px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
 /* ───────────────────────── FAQ "Show more" ───────────────────────── */
 .faq-item[hidden] {
   display: none;
@@ -2319,6 +2306,24 @@ body:has(> main.fx-theme) {
 .source-row:focus-within .source-icon {
   background: var(--green);
   color: #fff;
+}
+/* Logo tiles (multi-year): same 44px box, white so the logo colours stay readable, also on hover. */
+.source-row .source-logo,
+.source-row:hover .source-logo,
+.source-row:focus-within .source-logo {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.source-logo img {
+  width: 40px;
+  height: auto;
+}
+/* The full FBR wordmark is unreadable at this size: show its emblem, the left 173px of the 532px file. */
+.source-logo[data-source="fbr"] img {
+  height: 18px;
+  object-fit: cover;
+  object-position: left;
 }
 .source-text {
   display: flex;
@@ -2384,4 +2389,33 @@ body:has(> main.fx-theme) {
 }
 .fx-theme .result .rtable-single tbody tr.is-total > td {
   color: #8f6500;
+}
+
+/* Multi-year page: four steps in the same card design, the second hero paragraph and the tax-year box. */
+.fx-theme .fx-calc-hero .fx-hero-lead {
+  max-width: 36em;
+  font-size: clamp(15px, 1.25vw, 16.5px);
+  line-height: 1.6;
+}
+.fx-theme .fx-calc-hero .fx-hero-lead + .fx-hero-lead {
+  margin-top: 10px;
+}
+@media (min-width: 640px) {
+  .fx-theme .calc-method-grid.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .fx-theme .calc-method-grid.is-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.fx-theme .tax-years-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
 }
