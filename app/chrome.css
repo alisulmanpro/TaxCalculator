@@ -442,7 +442,7 @@
   background: rgb(0 0 0 / 0.2);
   color: var(--on-dark);
 }
-/* Hover and keyboard focus: the tile takes the network's own colour, which rises from the bottom. */
+/* Hover and keyboard focus: the tile takes the network's own colour. With motion allowed it rises from the bottom. */
 .fx-social a {
   position: relative;
   isolation: isolate;
@@ -454,7 +454,7 @@
   inset: -1px;
   z-index: -1;
   background: var(--brand, var(--green));
-  transform: translateY(102%);
+  opacity: 0;
 }
 .fx-social a[data-brand="linkedin"] {
   --brand: #0a66c2;
@@ -476,7 +476,7 @@
 }
 .fx-social a:hover::before,
 .fx-social a:focus-visible::before {
-  transform: translateY(0);
+  opacity: 1;
 }
 .fx-footer h2 {
   position: relative;
@@ -621,7 +621,13 @@
       transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .fx-social a::before {
+    opacity: 1;
+    transform: translateY(102%);
     transition: transform 0.3s ease;
+  }
+  .fx-social a:hover::before,
+  .fx-social a:focus-visible::before {
+    transform: translateY(0);
   }
   .fx-footer .fx-social a:hover,
   .fx-footer .fx-social a:focus-visible {
