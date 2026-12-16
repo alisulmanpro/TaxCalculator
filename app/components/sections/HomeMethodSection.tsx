@@ -1,21 +1,27 @@
 import Link from "next/link";
+import LevelLegend from "./LevelLegend";
 import SectionHeader from "./SectionHeader";
 import { salaryExamples } from "@/lib/examples";
 import { currency } from "@/lib/tax";
+import { shareLevel, slabLevel } from "@/lib/tax-level";
 
 // The figures come from the calculator's own code (lib/examples.ts), so the text cannot drift from it.
 const example = salaryExamples.find((item) => item.monthly === 150_000)!;
 
-const rows: { label: string; value: number; total?: boolean }[] = [
-  { label: "Monthly gross salary", value: example.monthly },
-  { label: "Annual salary", value: example.monthly * 12 },
+// Salary amounts are blue; tax amounts are coloured by how heavy the tax is.
+const taxLevel = shareLevel(example.effectiveRate);
+
+const rows: { label: string; value: number; tone: string; total?: boolean }[] = [
+  { label: "Monthly gross salary", value: example.monthly, tone: "info" },
+  { label: "Annual salary", value: example.monthly * 12, tone: "info" },
   ...example.slabs.map((slab, index) => ({
     label: `${index === 0 ? "First" : index === example.slabs.length - 1 ? "Remaining" : "Next"} ${currency(slab.income)} at ${slab.rate}%`,
     value: slab.tax,
+    tone: slabLevel(slab.rate),
   })),
-  { label: "Total annual income tax", value: example.taxYearly, total: true },
-  { label: "Average monthly income tax", value: example.taxMonthly },
-  { label: "Monthly take-home salary", value: example.takeHomeMonthly, total: true },
+  { label: "Total annual income tax", value: example.taxYearly, tone: taxLevel, total: true },
+  { label: "Average monthly income tax", value: example.taxMonthly, tone: taxLevel },
+  { label: "Monthly take-home salary", value: example.takeHomeMonthly, tone: "info", total: true },
 ];
 
 /** Home: how salary tax is worked out, with one example. */
@@ -68,11 +74,14 @@ export default function HomeMethodSection() {
               {rows.map((row) => (
                 <tr key={row.label} className={row.total ? "is-total" : undefined}>
                   <th scope="row">{row.label}</th>
-                  <td>{currency(row.value)}</td>
+                  <td>
+                    <span className={`lvl lvl-${row.tone}`}>{currency(row.value)}</span>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <LevelLegend />
         </div>
       </div>
     </section>

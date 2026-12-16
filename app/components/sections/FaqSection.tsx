@@ -10,6 +10,8 @@ export interface FaqSectionProps {
   title?: string;
   lead?: string;
   faqs: Faq[];
+  /** Show only this many questions until "Show more" is pressed. The rest stay in the page for search engines. */
+  initialCount?: number;
 }
 
 /**
@@ -22,7 +24,10 @@ export default function FaqSection({
   title = "Frequently Asked Questions",
   lead = "Clear answers about Pakistan income tax and how the calculator works.",
   faqs,
+  initialCount = faqs.length,
 }: FaqSectionProps) {
+  const [showAll, setShowAll] = useState(false);
+  const hiddenCount = Math.max(0, faqs.length - initialCount);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleFaq = (index: number) => {
@@ -44,6 +49,7 @@ export default function FaqSection({
               <div
                 className={`faq-item ${isOpen ? "faq-item-open" : ""}`}
                 key={faq.q}
+                hidden={!showAll && index >= initialCount}
               >
                 <h3 className="faq-question-heading">
                   <button
@@ -106,6 +112,11 @@ export default function FaqSection({
               </div>
             );
           })}
+          {hiddenCount > 0 && (
+            <button type="button" className="faq-more" aria-expanded={showAll} onClick={() => setShowAll((all) => !all)}>
+              {showAll ? "Show fewer questions" : `Show more questions (${hiddenCount})`}
+            </button>
+          )}
         </div>
       </div>
     </section>

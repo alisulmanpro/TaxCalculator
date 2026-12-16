@@ -1,6 +1,10 @@
+import { Icon, type IconName } from "@/app/components/info/icons";
 import SectionHeader from "./SectionHeader";
 import { methodologySources } from "@/lib/official-sources";
 import { site } from "@/lib/site";
+
+/** One icon for each entry of methodologySources, in the same order. */
+const sourceIcons: IconName[] = ["table", "scale", "book", "globe"];
 
 /** Home: how the estimate is made and the FBR pages it rests on. */
 export default function MethodologySection() {
@@ -32,27 +36,26 @@ export default function MethodologySection() {
         </div>
 
         <div className="method-example sources-card">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Official source</th>
-                <th scope="col">Use</th>
-              </tr>
-            </thead>
-            <tbody>
-              {methodologySources.map((source) => (
-                <tr key={source.href}>
-                  <th scope="row">
-                    <a className="fx-text-link" href={source.href} target="_blank" rel="noreferrer noopener">
-                      {source.name}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </th>
-                  <td>{source.use}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="source-list">
+            {methodologySources.map((source, index) => (
+              <li className="source-row" key={source.href}>
+                <span className="source-icon">
+                  <Icon name={sourceIcons[index]} size={22} />
+                </span>
+                <span className="source-text">
+                  {/* The link covers the whole row (see .source-link::after). */}
+                  <a className="source-link" href={source.href} target="_blank" rel="noreferrer noopener">
+                    {source.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <span className="source-use">{source.use}</span>
+                </span>
+                <span className="source-share">
+                  <Icon name="share" size={18} />
+                </span>
+              </li>
+            ))}
+          </ul>
           <p>Tax rates last updated: {site.taxRatesLastUpdated}</p>
         </div>
       </div>

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { financeAct2026Url, methodologySources } from "@/lib/official-sources";
+import { slabLevel } from "@/lib/tax-level";
 import { FISCAL_YEARS, fiscalLabel, type FiscalYear, TAX_RULES } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
+import LevelLegend from "./LevelLegend";
 
 function formatSlabCurrency(num: number): string {
   // The non-breaking space keeps "Rs." on the same line as its amount.
@@ -14,6 +16,8 @@ function formatSlabCurrency(num: number): string {
 export interface SlabRow {
   range: string;
   tax: string;
+  /** The slab's rate in percent, for its colour. */
+  percent: number;
 }
 
 /** "2026" → "FY 2026–27" */
@@ -54,8 +58,21 @@ export function getSlabsForYear(year: FiscalYear): SlabRow[] {
     }
     lower = upper;
 
-    return { range: rangeStr, tax: taxStr };
+    return { range: rangeStr, tax: taxStr, percent: pct };
   });
+}
+
+/** The slab's words, with the rate (or "Tax free") marked in its colour. */
+function SlabTax({ slab }: { slab: SlabRow }) {
+  const mark = slab.percent === 0 ? "Tax free" : `${slab.percent}%`;
+  const [before, after] = slab.tax.split(mark);
+  return (
+    <>
+      {before}
+      <span className={`lvl lvl-${slabLevel(slab.percent)}`}>{mark}</span>
+      {after}
+    </>
+  );
 }
 
 /**
@@ -132,7 +149,12 @@ export default function TaxSlabsSection() {
               data-many={ratePercents.length > 8 ? "" : undefined}
             >
               {TAX_RULES[selectedYear].rates.map((rate, index) => (
-                <span key={index} style={{ "--rate": rate } as CSSProperties} aria-hidden="true">
+                <span
+                  key={index}
+                  className={`lvl-bar-${slabLevel(rate * 100)}`}
+                  style={{ "--rate": rate } as CSSProperties}
+                  aria-hidden="true"
+                >
                   {ratePercents[index]}
                 </span>
               ))}
@@ -154,7 +176,9 @@ export default function TaxSlabsSection() {
                 {slabs.map((slab) => (
                   <tr key={slab.range} className="fx-rise">
                     <td className="cell-num">{slab.range}</td>
-                    <td>{slab.tax}</td>
+                    <td>
+                      <SlabTax slab={slab} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -167,6 +191,7 @@ export default function TaxSlabsSection() {
               ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
             Review official FBR guidance for your individual circumstances.
           </p>
+          <LevelLegend slabs />
           <p className="tax-table-footnote">
             Official references:{" "}
             <a href={methodologySources[0].href} target="_blank" rel="noreferrer noopener">
