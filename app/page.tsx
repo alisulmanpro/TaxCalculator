@@ -6,6 +6,9 @@ import CommonSalariesSection from "@/app/components/sections/CommonSalariesSecti
 import TaxSlabsSection from "@/app/components/sections/TaxSlabsSection";
 import HomeMethodSection from "@/app/components/sections/HomeMethodSection";
 import HowToUseSection from "@/app/components/sections/HowToUseSection";
+import CalculationIncludesSection from "@/app/components/sections/CalculationIncludesSection";
+import CompareYearsSection from "@/app/components/sections/CompareYearsSection";
+import MethodologySection from "@/app/components/sections/MethodologySection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
 import LearnMoreSection from "@/app/components/sections/LearnMoreSection";
@@ -35,20 +38,23 @@ export default function Home() {
           { href: "#common-salaries", label: "Common salaries" },
           { href: "#how-to-calculate", label: "How to calculate" },
           { href: "#tax-slabs", label: "Tax slabs" },
-          { href: "#faqs", label: "FAQs" },
           { href: "#explore-calculators", label: "Calculators" },
-          { href: "#learn-more", label: "Guides" },
+          { href: "#faqs", label: "FAQs" },
           { href: "#resources", label: "Official resources" },
+          { href: "#learn-more", label: "Guides" },
         ]}
       />
       <CommonSalariesSection />
       <HomeMethodSection />
       <TaxSlabsSection />
-      <FaqSection faqs={singleYearFaqs} />
+      <CalculationIncludesSection />
+      <CompareYearsSection />
       <ExploreCalculatorsSection />
+      <FaqSection faqs={singleYearFaqs} />
+      <MethodologySection />
+      <ResourcesSection />
       <LearnMoreSection />
       <WhoWeAreSection />
-      <ResourcesSection />
       <QuranReflection variant="warm" />
       <HelpSection />
       <RiseOnScroll />

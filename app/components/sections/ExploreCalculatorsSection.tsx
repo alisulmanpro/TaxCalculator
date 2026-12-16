@@ -23,7 +23,7 @@ interface ExploreCalculatorsSectionProps {
 
 /**
  * Reusable Explore Calculators Section.
- * Placed immediately after the FAQ section on both Single-Year and Multi-Year calculator pages.
+ * Placed before the FAQ section on the Single-Year page and after it on the Multi-Year page.
  * Category grouping with wallet icon and a card for each available calculator.
  */
 export default function ExploreCalculatorsSection({

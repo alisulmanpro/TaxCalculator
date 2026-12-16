@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
+import { financeAct2026Url, methodologySources } from "@/lib/official-sources";
 import { FISCAL_YEARS, fiscalLabel, type FiscalYear, TAX_RULES } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
 
@@ -165,6 +166,20 @@ export default function TaxSlabsSection() {
             {surcharge > 0 &&
               ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
             Review official FBR guidance for your individual circumstances.
+          </p>
+          <p className="tax-table-footnote">
+            Official references:{" "}
+            <a href={methodologySources[0].href} target="_blank" rel="noreferrer noopener">
+              FBR Tax Rate Cards
+            </a>
+            {selectedYear === "2026" && (
+              <>
+                {" · "}
+                <a href={financeAct2026Url} target="_blank" rel="noreferrer noopener">
+                  Finance Act 2026 (PDF)
+                </a>
+              </>
+            )}
           </p>
           <p className="tax-table-footnote">
             Annual salary up to {formatSlabCurrency(TAX_RULES[selectedYear].limits[0])} is tax free in {tabLabel(selectedYear)}.{" "}

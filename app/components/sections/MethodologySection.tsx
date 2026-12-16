@@ -1,0 +1,61 @@
+import SectionHeader from "./SectionHeader";
+import { methodologySources } from "@/lib/official-sources";
+import { site } from "@/lib/site";
+
+/** Home: how the estimate is made and the FBR pages it rests on. */
+export default function MethodologySection() {
+  return (
+    <section className="fx-section" id="official-sources" aria-labelledby="official-sources-title">
+      <div className="fx-wrap method-split scroll-reveal">
+        <div className="method-text">
+          <SectionHeader
+            title="Official Sources and Salary Tax Calculation Methodology"
+            titleId="official-sources-title"
+          />
+          <p className="fx-lead">
+            Find Tax Calculator uses published Pakistani income tax provisions and applicable salaried individual tax
+            slabs to estimate salary income tax.
+          </p>
+          <p className="fx-lead">
+            Our salary tax calculations are based on the selected fiscal year. The calculation considers annual taxable
+            salary, applicable slab rates and the additional inputs supported by the calculator.
+          </p>
+          <p className="fx-lead">
+            Tax laws and income tax rates can change through new Finance Acts and official amendments. We review the
+            calculation methodology and update the applicable rates when relevant official changes take effect.
+          </p>
+          <p className="fx-lead">
+            This calculator is an independent estimation tool and is not affiliated with the Federal Board of Revenue
+            (FBR). Its results are intended for general informational purposes and should not replace professional tax
+            advice.
+          </p>
+        </div>
+
+        <div className="method-example sources-card">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Official source</th>
+                <th scope="col">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {methodologySources.map((source) => (
+                <tr key={source.href}>
+                  <th scope="row">
+                    <a className="fx-text-link" href={source.href} target="_blank" rel="noreferrer noopener">
+                      {source.name}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </th>
+                  <td>{source.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Tax rates last updated: {site.taxRatesLastUpdated}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

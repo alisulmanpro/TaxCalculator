@@ -1473,7 +1473,7 @@ body:has(> main.fx-theme) {
   .tax-data-table td:last-child {
     padding-right: 14px;
   }
-  /* All four salary columns share the screen: no side scrolling. */
+  /* All five salary columns share the screen: no side scrolling. */
   .tax-data-table-common {
     table-layout: fixed;
     font-size: 12.5px;
@@ -1853,6 +1853,20 @@ body:has(> main.fx-theme) {
     padding-inline: 4px;
     white-space: nowrap;
   }
+  /* Five columns: a smaller size so the figures still fit. */
+  .fx-theme .fx-panel .tax-data-table-common :is(th, td) {
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  .fx-theme .fx-panel .tax-data-table-common thead th {
+    font-size: 10px;
+  }
+}
+/* The narrowest phones have no room for a fifth column: the effective rate is left out there. */
+@media (max-width: 359.98px) {
+  .fx-theme .fx-panel .tax-data-table-common :is(th, td):nth-child(5) {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fx-ladder span {
@@ -2013,6 +2027,22 @@ body:has(> main.fx-theme) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+.includes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .includes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.compare-years {
+  gap: 14px;
+}
 .method-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2082,4 +2112,14 @@ body:has(> main.fx-theme) {
 }
 .method-example tbody tr:last-child :is(th, td) {
   border-bottom: 0;
+}
+.sources-card table {
+  margin-top: 0;
+}
+.sources-card td {
+  color: var(--muted);
+  white-space: normal;
+}
+.sources-card > p {
+  margin-top: 12px;
 }

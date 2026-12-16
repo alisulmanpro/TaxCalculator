@@ -113,7 +113,7 @@ tests/
 
 ## Home Page Section Order
 The cookie notice (`CookieNotice.tsx`, in the layout) sits at the bottom of the screen on every page until the visitor presses Accept; it stores only that it was accepted. Ads or analytics need a consent tool instead, not this notice.
-Hero + calculator, How to use, "On this page" links, Common salaries (with salary examples), How to calculate (with the Rs. 150,000 example), Tax slabs, FAQ, Explore calculators, Who we are, Official resources, Quran reflection, Need help, footer.
+Hero + calculator, How to use, "On this page" links, Common salaries (with salary examples), How to calculate (with the Rs. 150,000 example), Tax slabs, What the calculation includes, Compare tax years, Explore calculators, FAQ, Official sources and methodology (`methodologySources` in `lib/official-sources.ts`), Official resources, Learn more, Who we are, Quran reflection, Need help, footer (owner's order).
 - **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
 - **Need help (`HelpSection.tsx`):** a link to `/contact`. No form here.
 - The warm Ayah card, these two sections and the extra space under the jump links are home only (`.fx-home`).
