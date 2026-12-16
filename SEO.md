@@ -10,7 +10,7 @@ Everything an SEO person normally needs is in **one file: [`lib/site.ts`](lib/si
 | Page `<title>`, meta description, H1, intro line, keywords | `pages.*` in `lib/site.ts` |
 | Text printed on the social share image | `socialImageText` in `lib/site.ts` |
 | Site name, domain, language, locale, theme colour | `site` in `lib/site.ts` |
-| Social profile URLs (go into the Organization schema) | `site.sameAs` |
+| Social profile URLs (footer icons and Organization schema) | `socialLinks` in `lib/site.ts` |
 | Twitter/X handle | `site.twitterHandle` |
 | FAQ questions and answers (page **and** FAQ rich result) | `lib/faqs.ts` |
 | Sitemap priority / change frequency / last modified | `pages.*.sitemap` in `lib/site.ts` |

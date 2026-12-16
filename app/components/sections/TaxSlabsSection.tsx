@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
+import { financeAct2026Url, methodologySources } from "@/lib/official-sources";
 import { FISCAL_YEARS, fiscalLabel, type FiscalYear, TAX_RULES } from "@/lib/tax";
 import DataSectionHeader from "./DataSectionHeader";
 
@@ -78,7 +79,18 @@ export default function TaxSlabsSection() {
                 eyebrow="Understand your tax"
                 title="Income tax slabs in Pakistan"
                 titleId="tax-slabs-title"
-                lead="Your salary is taxed progressively. Only the income within each band is charged at that band’s rate."
+                lead={
+                  <>
+                    Pakistan uses progressive income tax slabs for salaried individuals, with tax rates determined by
+                    annual taxable income and the applicable tax year. The following table shows the FBR salary income
+                    tax slabs for {tabLabel(selectedYear)} (Tax Year {Number(selectedYear) + 1}).
+                    <span className="fx-lead-more">
+                      Each tax rate applies only to the portion of taxable income within its respective slab. Select a
+                      different fiscal year in the calculator above to estimate your salary tax under the relevant
+                      year&apos;s rates.
+                    </span>
+                  </>
+                }
               />
 
               <div className="fx-year-tabs fx-rise" role="group" aria-label="Fiscal year">
@@ -154,6 +166,20 @@ export default function TaxSlabsSection() {
             {surcharge > 0 &&
               ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
             Review official FBR guidance for your individual circumstances.
+          </p>
+          <p className="tax-table-footnote">
+            Official references:{" "}
+            <a href={methodologySources[0].href} target="_blank" rel="noreferrer noopener">
+              FBR Tax Rate Cards
+            </a>
+            {selectedYear === "2026" && (
+              <>
+                {" · "}
+                <a href={financeAct2026Url} target="_blank" rel="noreferrer noopener">
+                  Finance Act 2026 (PDF)
+                </a>
+              </>
+            )}
           </p>
           <p className="tax-table-footnote">
             Annual salary up to {formatSlabCurrency(TAX_RULES[selectedYear].limits[0])} is tax free in {tabLabel(selectedYear)}.{" "}

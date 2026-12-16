@@ -35,8 +35,47 @@ export const singleYearFaqs: Faq[] = [
     a: `For FY 2025–2026 (1 July 2025 – 30 June 2026), the salaried-person slabs are: ${slabAnswer("2025")} Select FY 2025–26 in the calculator to see your tax under these rates.`,
   },
   {
-    q: "How do I calculate income tax on my salary in Pakistan?",
-    a: "Enter your monthly gross salary and pick the fiscal year. The calculator multiplies the salary by 12, adds any annual bonus, and applies that year's salaried-person slabs. It shows monthly and annual tax, net income, and your effective and marginal tax rates.",
+    q: "How is income tax calculated on salary in Pakistan?",
+    a: "Income tax on salary in Pakistan is calculated using the progressive FBR tax slabs applicable to the selected tax year. Your annual taxable salary is divided into relevant income brackets, and each tax rate applies only to the income within its respective bracket.",
+  },
+  {
+    q: "How much tax is deducted on a Rs. 100,000 monthly salary in Pakistan?",
+    a: "For FY 2026–27, a monthly salary of Rs. 100,000 equals an annual salary of Rs. 1,200,000. Based on the applicable salaried tax slabs, the estimated annual income tax is Rs. 6,000, or Rs. 500 per month, before other applicable adjustments.",
+  },
+  {
+    q: "What is the tax-free salary limit in Pakistan for 2026-27?",
+    a: "For FY 2026–27, annual taxable salary income up to Rs. 600,000 is exempt from income tax under the applicable salaried slabs. This is equivalent to Rs. 50,000 per month when salary is received evenly throughout the year.",
+    more: { href: "/income-tax-slabs", label: "See all FBR salary tax slabs" },
+  },
+  {
+    q: "Is the entire salary taxed at the highest tax slab?",
+    a: "No. Pakistan uses a progressive tax system. Only the portion of annual taxable income falling within a particular tax slab is taxed at that slab's rate. Your entire salary is not taxed at the highest rate simply because you enter a higher income bracket.",
+  },
+  {
+    q: "Does the salary tax calculator include annual bonuses?",
+    a: "The calculator provides an optional annual bonus field. You can enter an applicable taxable salary bonus to estimate its effect on your annual salary tax. Actual employer withholding may differ depending on payroll adjustments and applicable rules.",
+  },
+  {
+    q: "Why is my employer deducting more tax than the salary tax calculator shows?",
+    a: "Your employer may include annual bonuses, taxable allowances, salary increases or adjustments for earlier months when estimating your yearly tax. These factors can make actual monthly withholding different from a simplified calculator estimate.",
+  },
+  {
+    q: "Is this an official FBR salary tax calculator?",
+    a: "No. Find Tax Calculator is an independent online calculator that estimates salary income tax using the applicable published FBR tax slabs. It is not an official Federal Board of Revenue website or government service.",
+  },
+  {
+    q: "Can I calculate salary tax for previous financial years?",
+    a: "Yes. Select an available historical fiscal year in the calculator to estimate salary tax using the applicable rates for that year. You can also use the Multi-Year Income Tax Calculator to compare tax estimates across supported years.",
+    more: { href: "/multi-year-calculator", label: "Open the Multi-Year Calculator" },
+  },
+  {
+    q: "What is the difference between gross salary and take-home salary?",
+    a: "Gross salary is your salary before applicable deductions. Take-home salary is the amount remaining after income tax and other deductions included in the calculation are subtracted.",
+  },
+  {
+    q: "Is my salary information stored when I use this calculator?",
+    a: "The calculator performs calculations privately in your browser. Your salary inputs are processed locally rather than being submitted to a calculator server.",
+    more: { href: "/privacy-policy#calculator-inputs", label: "How share links and your figures are handled" },
   },
   {
     q: "How much tax will I pay on my salary in Pakistan?",
@@ -49,15 +88,6 @@ export const singleYearFaqs: Faq[] = [
   {
     q: "Can I compare income tax across multiple years in Pakistan?",
     a: "Yes. In the single-year calculator, choose a second fiscal year under “Compare with”. For salary changes across several years, open the Multi-Year Calculator at /multi-year-calculator.",
-  },
-  {
-    q: "How much salary is tax free in Pakistan?",
-    a: `For salaried persons in FY 2026–27, annual taxable salary up to Rs. ${amount(TAX_RULES["2026"].limits[0])} (Rs. ${amount(TAX_RULES["2026"].limits[0] / 12)} a month) is taxed at 0%.`,
-    more: { href: "/income-tax-slabs", label: "See all FBR salary tax slabs" },
-  },
-  {
-    q: "Is this an official FBR tax calculator for salaried employees?",
-    a: "No. FindTaxCalculator is an independent website and is not part of the FBR. The calculator applies the salaried-person slabs for the fiscal year you choose and gives an estimate, so confirm anything important with the FBR or a tax adviser.",
   },
 ];
 

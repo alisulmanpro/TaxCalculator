@@ -1473,7 +1473,7 @@ body:has(> main.fx-theme) {
   .tax-data-table td:last-child {
     padding-right: 14px;
   }
-  /* All four salary columns share the screen: no side scrolling. */
+  /* All five salary columns share the screen: no side scrolling. */
   .tax-data-table-common {
     table-layout: fixed;
     font-size: 12.5px;
@@ -1853,6 +1853,20 @@ body:has(> main.fx-theme) {
     padding-inline: 4px;
     white-space: nowrap;
   }
+  /* Five columns: a smaller size so the figures still fit. */
+  .fx-theme .fx-panel .tax-data-table-common :is(th, td) {
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  .fx-theme .fx-panel .tax-data-table-common thead th {
+    font-size: 10px;
+  }
+}
+/* The narrowest phones have no room for a fifth column: the effective rate is left out there. */
+@media (max-width: 359.98px) {
+  .fx-theme .fx-panel .tax-data-table-common :is(th, td):nth-child(5) {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fx-ladder span {
@@ -1980,4 +1994,132 @@ body:has(> main.fx-theme) {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ───────────────────────── Home: longer intro, how to use, calculation example ───────────────────────── */
+.fx-theme .fx-home-hero .fx-hero-lead {
+  max-width: 36em;
+  font-size: clamp(15px, 1.25vw, 16.5px);
+  line-height: 1.6;
+}
+.fx-lead-more {
+  display: block;
+  margin-top: 10px;
+}
+.fx-theme > .fx-howto {
+  padding-block: 40px;
+}
+.howto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .howto-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .howto-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.includes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .includes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.compare-years {
+  gap: 14px;
+}
+.method-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.method-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 1000px) {
+  .method-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+  }
+}
+.method-example {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+.method-example h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.method-example > p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.method-example table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.method-example :is(th, td) {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.method-example tbody th {
+  padding-right: 12px;
+  font-weight: 500;
+}
+.method-example td,
+.method-example thead th:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.method-example thead th {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.method-example tr.is-total :is(th, td) {
+  color: var(--green);
+  font-weight: 750;
+}
+.method-example tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.sources-card table {
+  margin-top: 0;
+}
+.sources-card td {
+  color: var(--muted);
+  white-space: normal;
+}
+.sources-card > p {
+  margin-top: 12px;
 }

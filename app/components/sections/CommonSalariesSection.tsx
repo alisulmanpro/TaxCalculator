@@ -49,7 +49,7 @@ export default function CommonSalariesSection() {
             eyebrowInTitle
             title="What does your salary look like after tax?"
             titleId="common-salaries-title"
-            lead="Compare monthly tax and take-home pay for common salaries in Pakistan. FY 2026–27."
+            lead="Find out how much income tax you may pay on different monthly salary amounts in Pakistan for FY 2026–27. The table below shows estimated monthly income tax, annual tax liability and take-home salary for common salary ranges. These examples make it easier to understand how FBR salary tax slabs affect your earnings."
           />
 
           <div className="tax-table-wrap">
@@ -62,6 +62,7 @@ export default function CommonSalariesSection() {
                     Monthly take-home
                   </th>
                   <th scope="col">Annual income tax</th>
+                  <th scope="col">Effective tax rate</th>
                 </tr>
               </thead>
               <tbody>
@@ -71,6 +72,7 @@ export default function CommonSalariesSection() {
                     <td>{currency(row.taxMonthly)}</td>
                     <td className="cell-takehome-amt">{currency(row.takeHomeMonthly)}</td>
                     <td>{currency(row.taxYearly)}</td>
+                    <td>{((row.taxYearly / (row.monthly * 12)) * 100).toFixed(2)}%</td>
                   </tr>
                 ))}
               </tbody>
@@ -79,7 +81,7 @@ export default function CommonSalariesSection() {
 
           <p className="tax-table-footnote fx-rise">
             Figures use the full salary with no deductions. Monthly tax is annual tax divided by 12, rounded
-            to the nearest rupee.
+            to the nearest rupee. Effective tax rate is annual tax as a share of annual salary.
           </p>
         </div>
 

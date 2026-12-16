@@ -19,6 +19,27 @@ export const filingLinks = {
   pakistanCode: "https://pakistancode.gov.pk/",
 } as const;
 
+/** The table under "Official Sources and Salary Tax Calculation Methodology" on the home page. */
+export const methodologySources: { name: string; use: string; href: string }[] = [
+  {
+    name: "FBR Tax Rate Cards",
+    use: "Current and historical rates",
+    href: "https://www.fbr.gov.pk/withholding-tax-rate-card/174298/174301",
+  },
+  {
+    name: "FBR Finance Act 2026",
+    use: "Current legislation",
+    href: "https://fbr.gov.pk/Budget2026-27/FinanceAct.html",
+  },
+  {
+    name: "Income Tax Ordinance 2001",
+    // Amended up to 30 June 2026. Newer editions are listed at filingLinks.ordinance.
+    use: "Applicable legal provisions",
+    href: "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf",
+  },
+  { name: "FBR IRIS Portal", use: "Official tax filing", href: filingLinks.iris },
+];
+
 export type OfficialSourceId = "fbr" | "iris" | "pakistan-code";
 
 export const officialSources: {

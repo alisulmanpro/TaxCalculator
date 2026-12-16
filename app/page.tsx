@@ -5,6 +5,10 @@ import HomeHeroIntro from "@/app/components/sections/HomeHeroIntro";
 import CommonSalariesSection from "@/app/components/sections/CommonSalariesSection";
 import TaxSlabsSection from "@/app/components/sections/TaxSlabsSection";
 import HomeMethodSection from "@/app/components/sections/HomeMethodSection";
+import HowToUseSection from "@/app/components/sections/HowToUseSection";
+import CalculationIncludesSection from "@/app/components/sections/CalculationIncludesSection";
+import CompareYearsSection from "@/app/components/sections/CompareYearsSection";
+import MethodologySection from "@/app/components/sections/MethodologySection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
 import LearnMoreSection from "@/app/components/sections/LearnMoreSection";
@@ -28,25 +32,29 @@ export default function Home() {
       <Hero intro={<HomeHeroIntro />}>
         <SingleYearCalculator />
       </Hero>
+      <HowToUseSection />
       <SectionNav
         links={[
           { href: "#common-salaries", label: "Common salaries" },
-          { href: "#tax-slabs", label: "Tax slabs" },
           { href: "#how-to-calculate", label: "How to calculate" },
-          { href: "#faqs", label: "FAQs" },
+          { href: "#tax-slabs", label: "Tax slabs" },
           { href: "#explore-calculators", label: "Calculators" },
-          { href: "#learn-more", label: "Guides" },
+          { href: "#faqs", label: "FAQs" },
           { href: "#resources", label: "Official resources" },
+          { href: "#learn-more", label: "Guides" },
         ]}
       />
       <CommonSalariesSection />
-      <TaxSlabsSection />
       <HomeMethodSection />
-      <FaqSection faqs={singleYearFaqs} />
+      <TaxSlabsSection />
+      <CalculationIncludesSection />
+      <CompareYearsSection />
       <ExploreCalculatorsSection />
+      <FaqSection faqs={singleYearFaqs} />
+      <MethodologySection />
+      <ResourcesSection />
       <LearnMoreSection />
       <WhoWeAreSection />
-      <ResourcesSection />
       <QuranReflection variant="warm" />
       <HelpSection />
       <RiseOnScroll />
