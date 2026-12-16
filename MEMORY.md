@@ -58,7 +58,7 @@ The two homepage tax sections on `var(--forest)` background are intentionally di
   2. **Column 2 (Tax Guides):** Green circular bullets preceding links: Income Tax Slabs & System (`/tax-guides/income-tax-slabs`), Tax Deductions & Credits (`/tax-guides/tax-deductions-and-credits`), Filing Your Tax Return (`/tax-guides/filing-your-tax-return`), FBR Website (`https://www.fbr.gov.pk/`), IRIS Portal (`https://iris.fbr.gov.pk/`).
   3. **Column 3 (Useful Links):** Green circular bullets preceding links: About Us (`/about`), Contact Us (`/contact`), FAQs (`/#faqs`), Blog (`/blog`), Terms of Use (`/terms-of-use`), Privacy Policy (`/privacy-policy`), Income Tax Slabs (`/#tax-slabs`).
   4. **Column 4 (Contact Us):** Green labels with clean values: Location (Pakistan), Email (`contact@findtaxcalculator.com`, mailto link), Service Area (All Pakistan Provinces), Support (Online Contact Form `/contact`).
-- **Bottom Bar:** Subtle horizontal divider, dynamic copyright year (`© {new Date().getFullYear()} FindTaxCalculator.com. All rights reserved.`), and `"Designed with ❤️ in Pakistan"`.
+- **Bottom Bar:** Subtle horizontal divider, dynamic copyright year (`© {new Date().getFullYear()} FindTaxCalculator.com. All rights reserved.`).
 - **All Routes:** Functional, accessible, and statically prerendered with 0 broken links.
 
 ## Motion & Accessibility Rules

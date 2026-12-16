@@ -13,6 +13,7 @@ The calculators run in the visitor's browser and need no account. They apply the
 
 - [Income Tax Slabs](https://findtaxcalculator.com/income-tax-slabs): the slab rates and income bands the calculators apply, for each fiscal year, the tax-free limit and what changed in 2026–27.
 - [Tax News](https://findtaxcalculator.com/tax-news): short summaries of FBR and salary tax updates, each with its source.
+- [Tax Guides](https://findtaxcalculator.com/tax-guides): the three guides below as a reading path, with FY 2026–27 facts at a glance and official links.
 - [Income Tax Slabs and System Explained](https://findtaxcalculator.com/tax-guides/income-tax-slabs): how progressive slabs turn a salary into a tax figure, with a worked example.
 - [Tax Deductions and Credits](https://findtaxcalculator.com/tax-guides/tax-deductions-and-credits): how deductions, credits and exemptions differ.
 - [How to File an Income Tax Return in Pakistan](https://findtaxcalculator.com/tax-guides/filing-your-tax-return): who must file, documents, IRIS registration, the return and wealth statement step by step, payment through PSID, filer status (ATL), the 30 September due date, the Tax Year 2026 extension to 31 October 2026 and what late filers can do.
@@ -21,10 +22,18 @@ The calculators run in the visitor's browser and need no account. They apply the
 ## About the site
 
 - [About, methodology and corrections](https://findtaxcalculator.com/about#accuracy): how the tax is calculated, where the rates come from, how pages are updated and how errors are corrected.
+- [Founder](https://findtaxcalculator.com/about#author): FindTaxCalculator.com was founded by Mohsin Raza, a full-stack web developer and SEO specialist in Pakistan. No qualified tax professional reviews the pages.
 - [Contact](https://findtaxcalculator.com/contact): contact@findtaxcalculator.com
 - [Privacy Policy](https://findtaxcalculator.com/privacy-policy)
 - [Terms of Use](https://findtaxcalculator.com/terms-of-use)
 - [Sitemap](https://findtaxcalculator.com/sitemap.xml)
+
+## Social profiles
+
+- [LinkedIn](https://www.linkedin.com/company/find-tax-calculator-pakistan/)
+- [Facebook](https://www.facebook.com/profile.php?id=61597224077308)
+- [Instagram](https://www.instagram.com/findtaxcalculator/)
+- [YouTube](https://www.youtube.com/@findtaxcalculaor)
 
 ## Official sources
 

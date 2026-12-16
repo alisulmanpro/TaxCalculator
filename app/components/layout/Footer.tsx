@@ -97,8 +97,6 @@ export default function Footer() {
           <p>
             © <CurrentYear buildYear={new Date().getFullYear()} /> {site.name}. All rights reserved.
           </p>
-          <span className="fx-footer-sep" aria-hidden="true" />
-          <p>Designed with ❤️ in Pakistan</p>
           {/* Rising steps, like tax slabs: decoration only. */}
           <span className="fx-footer-steps" aria-hidden="true">
             <i />

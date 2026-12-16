@@ -20,8 +20,8 @@
   --orange-line: #f3d3ab;
   --orange-on-dark: #ffe6c2;
   /* Surfaces */
-  --page: #f4f7f5;
-  --soft: #f4f7f5;
+  --page: #faf6ee;
+  --soft: #faf6ee;
   --tint: #eaf3ee;
   --card: #ffffff;
   --line: #dce7e0;
@@ -36,7 +36,7 @@
   /* Older token names used by shared rules */
   --mint: #dcede3;
   --mint-soft: #eaf3ee;
-  --mint-wash: #f4f7f5;
+  --mint-wash: #faf6ee;
   /* Type and shape */
   --font-display: var(--font-body);
   --radius-card: 18px;
@@ -49,7 +49,7 @@
 }
 
 body:has(> main.fx-theme) {
-  background: #f4f7f5;
+  background: #faf6ee;
 }
 
 .fx-theme {
