@@ -9,7 +9,7 @@ test("calculator pages use the agreed titles and descriptions exactly", () => {
   assert.equal(fullTitle(pages.home), "Salary Tax Calculator Pakistan 2026-27 – FBR Income Tax");
   assert.equal(
     pages.home.description,
-    "Calculate your Pakistan salary tax online using the latest FBR tax slabs for 2026-27. Check monthly tax, yearly income tax and take-home salary instantly.",
+    "Calculate salary tax in Pakistan for FY 2026-27. Use our free income tax calculator to see monthly tax, annual tax and take-home salary under FBR slabs.",
   );
   assert.equal(fullTitle(pages.multiYear), "Multi-Year Salary Tax Calculator Pakistan – Compare Tax Years");
   assert.equal(
