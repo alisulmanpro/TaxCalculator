@@ -78,7 +78,18 @@ export default function TaxSlabsSection() {
                 eyebrow="Understand your tax"
                 title="Income tax slabs in Pakistan"
                 titleId="tax-slabs-title"
-                lead="Your salary is taxed progressively. Only the income within each band is charged at that band’s rate."
+                lead={
+                  <>
+                    Pakistan uses progressive income tax slabs for salaried individuals, with tax rates determined by
+                    annual taxable income and the applicable tax year. The following table shows the FBR salary income
+                    tax slabs for {tabLabel(selectedYear)} (Tax Year {Number(selectedYear) + 1}).
+                    <span className="fx-lead-more">
+                      Each tax rate applies only to the portion of taxable income within its respective slab. Select a
+                      different fiscal year in the calculator above to estimate your salary tax under the relevant
+                      year&apos;s rates.
+                    </span>
+                  </>
+                }
               />
 
               <div className="fx-year-tabs fx-rise" role="group" aria-label="Fiscal year">

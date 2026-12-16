@@ -18,7 +18,7 @@
  */
 export const pageDates = {
   about: "2026-12-10",
-  privacy: "2026-12-10",
+  privacy: "2026-12-16",
   terms: "2026-12-10",
   contact: "2026-12-09",
   faqs: "2026-12-10",
@@ -146,7 +146,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Calculate your Pakistan salary tax online using the latest FBR tax slabs for 2026-27. Check monthly tax, yearly income tax and take-home salary instantly.",
     h1: "Salary Tax Calculator Pakistan 2026-27",
-    lead: "Calculate your monthly and yearly salary tax and take-home pay with the FBR salaried slabs for FY 2026–27 (Tax Year 2027).",
+    lead: "Use this free Pakistan Salary Tax Calculator to estimate your income tax for FY 2026–27 (Tax Year 2027). Enter your gross monthly salary to calculate your monthly income tax, annual tax liability and take-home salary using the applicable FBR salaried tax slabs. You can also include an annual bonus, monthly deductions and tax already withheld to get a more complete estimate.",
     socialImageText: "Monthly tax, yearly tax and take-home salary",
     keywords: [
       "salary tax calculator Pakistan",

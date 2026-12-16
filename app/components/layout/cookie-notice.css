@@ -1,0 +1,53 @@
+.cookie-notice {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 12px 12px 12px 18px;
+  border: 1px solid #dce7e0;
+  border-top: 3px solid #f28c28;
+  border-radius: 14px;
+  background: #fff;
+  color: #24352e;
+  box-shadow: 0 14px 34px -12px rgb(10 63 48 / 0.35);
+}
+.cookie-notice p {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cookie-notice a {
+  color: #0f5c45;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.cookie-notice button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #0f5c45;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cookie-notice button:hover {
+  background: #0a3f30;
+}
+.cookie-notice :focus-visible {
+  outline: 3px solid #f28c28;
+  outline-offset: 2px;
+}
+@media print {
+  .cookie-notice {
+    display: none;
+  }
+}

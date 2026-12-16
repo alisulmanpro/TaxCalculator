@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
+import CookieNotice from "@/app/components/layout/CookieNotice";
 import OfflineSupport from "@/app/components/layout/OfflineSupport";
 import ScrollObserver from "@/app/components/layout/ScrollObserver";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <CookieNotice />
         <OfflineSupport />
         <ScrollObserver />
       </body>

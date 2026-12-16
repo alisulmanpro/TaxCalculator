@@ -160,8 +160,9 @@ const sections: DocSection[] = [
     body: (
       <>
         <p>
-          The website’s own code does not set cookies and does not use your browser’s local storage or session
-          storage. Our hosting and security provider, Cloudflare, may set a cookie that is strictly necessary to
+          The website’s own code does not set cookies and does not use session storage. It uses your browser’s local
+          storage for one thing only: to remember that you accepted the cookie notice, so it is not shown again. Our
+          hosting and security provider, Cloudflare, may set a cookie that is strictly necessary to
           protect the website, for example when one of its bot-protection features is active.
         </p>
         <h3 id="offline-copies">Offline copies on your device</h3>
