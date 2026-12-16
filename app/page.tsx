@@ -50,7 +50,7 @@ export default function Home() {
       <CalculationIncludesSection />
       <CompareYearsSection />
       <ExploreCalculatorsSection />
-      <FaqSection faqs={singleYearFaqs} />
+      <FaqSection faqs={singleYearFaqs} initialCount={7} />
       <MethodologySection />
       <ResourcesSection />
       <LearnMoreSection />

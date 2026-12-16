@@ -11,10 +11,10 @@
   --ft-soft: #faf6ee;
   --ft-tint: #eaf3ee;
   --ft-text: #24352e;
-  --ft-muted: #3d4e46;
+  --ft-muted: #384840;
   --ft-line: #dce7e0;
   --ft-heading: #111111;
-  background: var(--ft-soft);
+  background: var(--page);
   color: var(--ft-text);
   font-family: var(--font-body);
 }
@@ -50,10 +50,10 @@
   padding: 36px 0;
 }
 .ft-band[data-tone="soft"] {
-  background: var(--ft-soft);
+  background: transparent;
 }
 .ft-band[data-tone="tint"] {
-  background: var(--ft-tint);
+  background: transparent;
 }
 .ft-band-head {
   max-width: 62ch;

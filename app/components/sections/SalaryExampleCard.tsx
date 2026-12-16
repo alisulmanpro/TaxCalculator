@@ -1,5 +1,6 @@
 import type { salaryExamples } from "@/lib/examples";
 import { currency } from "@/lib/tax";
+import { shareLevel, slabLevel } from "@/lib/tax-level";
 
 const rupees = (value: number) => currency(Math.round(value));
 
@@ -15,6 +16,8 @@ export default function SalaryExampleCard({
   title: string;
 }) {
   const rate = `${example.effectiveRate.toFixed(2)}%`;
+  const level = shareLevel(example.effectiveRate);
+  const tone = `lvl lvl-${level}`;
   return (
     <article className="fx-pay-card fx-rise">
       <h3>{title}</h3>
@@ -26,22 +29,28 @@ export default function SalaryExampleCard({
         </div>
         <div>
           <dt>Effective tax rate</dt>
-          <dd>{rate}</dd>
+          <dd>
+            <span className={tone}>{rate}</span>
+          </dd>
         </div>
       </dl>
       {/* The tax share of the salary, drawn to scale. The percentage above says the same in words. */}
       <div className="fx-pay-bar" aria-hidden="true">
-        <span style={{ width: `${example.effectiveRate}%` }} />
+        <span className={`lvl-bar-${level}`} style={{ width: `${example.effectiveRate}%` }} />
       </div>
 
       <dl className="fx-pay-totals">
         <div>
           <dt>Tax a month</dt>
-          <dd>{rupees(example.taxMonthly)}</dd>
+          <dd>
+            <span className={tone}>{rupees(example.taxMonthly)}</span>
+          </dd>
         </div>
         <div>
           <dt>Tax for the year</dt>
-          <dd>{rupees(example.taxYearly)}</dd>
+          <dd>
+            <span className={tone}>{rupees(example.taxYearly)}</span>
+          </dd>
         </div>
       </dl>
 
@@ -49,11 +58,13 @@ export default function SalaryExampleCard({
       <ul className="fx-pay-slabs">
         {example.slabs.map((slab, index) => (
           <li key={slab.rate}>
-            <span className="fx-pay-rate">{slab.rate}%</span>
+            <span className={`fx-pay-rate lvl-${slabLevel(slab.rate)}`}>{slab.rate}%</span>
             <span>
               {index === 0 ? "First" : "Next"} {rupees(slab.income)}
             </span>
-            <strong>{rupees(slab.tax)}</strong>
+            <strong>
+              <span className={`lvl lvl-${slabLevel(slab.rate)}`}>{rupees(slab.tax)}</span>
+            </strong>
           </li>
         ))}
       </ul>

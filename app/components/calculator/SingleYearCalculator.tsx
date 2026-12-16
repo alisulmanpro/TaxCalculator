@@ -9,6 +9,7 @@ import {
   fiscalLabel,
   type FiscalYear,
 } from "@/lib/tax";
+import { shareLevel } from "@/lib/tax-level";
 import { cleanNumber, formatWithCommas } from "@/lib/format";
 import {
   buildShareUrl,
@@ -428,7 +429,9 @@ export default function SingleYearCalculator() {
             <>
               <div className="hero-figure" aria-live="polite">
                 <p className="lbl">Annual tax due · FY {fiscalLabel(year)}</p>
-                <p className="num">{currency(annualTax)}</p>
+                <p className="num">
+                  <span className={`lvl lvl-${shareLevel(effectiveRate)}`}>{currency(annualTax)}</span>
+                </p>
                 <p className="sub">
                   Effective rate {pct(effectiveRate)} · Marginal rate {pct(marginalRate)}
                 </p>
@@ -452,8 +455,16 @@ export default function SingleYearCalculator() {
                     </tr>
                     <tr>
                       <th scope="row">Tax</th>
-                      <td className="is-tax">{Math.round(monthlyTax).toLocaleString("en-US")}</td>
-                      <td className="is-tax">{Math.round(annualTax).toLocaleString("en-US")}</td>
+                      <td className="is-tax">
+                        <span className={`lvl lvl-${shareLevel(effectiveRate)}`}>
+                          {Math.round(monthlyTax).toLocaleString("en-US")}
+                        </span>
+                      </td>
+                      <td className="is-tax">
+                        <span className={`lvl lvl-${shareLevel(effectiveRate)}`}>
+                          {Math.round(annualTax).toLocaleString("en-US")}
+                        </span>
+                      </td>
                     </tr>
                     {monthlyDeductions > 0 && (
                       <tr>
@@ -514,7 +525,9 @@ export default function SingleYearCalculator() {
                 </div>
                 <div className="mini-stat is-due">
                   <dt>Tax still due</dt>
-                  <dd>{currency(taxStillDue)}</dd>
+                  <dd>
+                    <span className={`lvl lvl-${shareLevel(effectiveRate)}`}>{currency(taxStillDue)}</span>
+                  </dd>
                 </div>
               </dl>
 

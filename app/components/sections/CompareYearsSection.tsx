@@ -6,7 +6,7 @@ import { pages } from "@/lib/site";
 export default function CompareYearsSection() {
   return (
     <section className="fx-section" id="compare-years" aria-labelledby="compare-years-title">
-      <div className="fx-wrap fx-stack compare-years scroll-reveal">
+      <div className="fx-wrap compare-years scroll-reveal">
         <SectionHeader title="Compare Salary Tax Across Different Tax Years" titleId="compare-years-title" />
         <p className="fx-lead">
           Income tax rates and salary tax slabs can change from one fiscal year to another. A salary that results in a

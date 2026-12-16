@@ -1,6 +1,8 @@
 import { salaryExamples } from "@/lib/examples";
 import { currency } from "@/lib/tax";
+import { shareLevel } from "@/lib/tax-level";
 import DataSectionHeader from "./DataSectionHeader";
+import LevelLegend from "./LevelLegend";
 import SalaryExampleCard from "./SalaryExampleCard";
 
 /** Headings worded the way people search for each salary. */
@@ -66,15 +68,25 @@ export default function CommonSalariesSection() {
                 </tr>
               </thead>
               <tbody>
-                {commonSalariesData.map((row) => (
+                {commonSalariesData.map((row) => {
+                  const rate = (row.taxYearly / (row.monthly * 12)) * 100;
+                  const tone = `lvl lvl-${shareLevel(rate)}`;
+                  return (
                   <tr key={row.monthly} className="fx-rise">
                     <td className="cell-num">{currency(row.monthly)}</td>
-                    <td>{currency(row.taxMonthly)}</td>
+                    <td>
+                      <span className={tone}>{currency(row.taxMonthly)}</span>
+                    </td>
                     <td className="cell-takehome-amt">{currency(row.takeHomeMonthly)}</td>
-                    <td>{currency(row.taxYearly)}</td>
-                    <td>{((row.taxYearly / (row.monthly * 12)) * 100).toFixed(2)}%</td>
+                    <td>
+                      <span className={tone}>{currency(row.taxYearly)}</span>
+                    </td>
+                    <td>
+                      <span className={tone}>{rate.toFixed(2)}%</span>
+                    </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -83,6 +95,7 @@ export default function CommonSalariesSection() {
             Figures use the full salary with no deductions. Monthly tax is annual tax divided by 12, rounded
             to the nearest rupee. Effective tax rate is annual tax as a share of annual salary.
           </p>
+          <LevelLegend />
         </div>
 
         <div className="fx-examples">
