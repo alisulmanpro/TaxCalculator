@@ -2376,28 +2376,12 @@ body:has(> main.fx-theme) {
   }
 }
 
-/* Calculator result: the number alone is coloured, with no background (owner's request). */
-.fx-theme .result .lvl {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-}
-.fx-theme .result .lvl-low {
-  color: #0a5a31;
-}
-.fx-theme .result .lvl-mid {
-  color: #8a6100;
-}
-.fx-theme .result .lvl-high {
+/* Single-year result (owner's colours): tax red, net income yellow, shown on the numbers only.
+   The yellow is a deep shade so it can be read on the light row. */
+.fx-theme .result .rtable-single tbody tr > .is-tax,
+.fx-theme .result .mini-stat.is-due dd {
   color: #b81c12;
 }
-/* The annual figure sits on dark green, so it takes lighter shades of the same three colours. */
-.fx-theme .result .hero-figure .lvl-low {
-  color: #8ef0b4;
-}
-.fx-theme .result .hero-figure .lvl-mid {
-  color: #ffd84d;
-}
-.fx-theme .result .hero-figure .lvl-high {
-  color: #ff9d94;
+.fx-theme .result .rtable-single tbody tr.is-total > td {
+  color: #8f6500;
 }
