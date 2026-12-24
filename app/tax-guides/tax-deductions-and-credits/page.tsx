@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { PrintButton, ShareButton } from "@/app/components/info/GuideActions";
-import { Icon } from "@/app/components/info/icons";
+import { Icon, type IconName } from "@/app/components/info/icons";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
 import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
@@ -12,7 +12,7 @@ import { deductionFaqs } from "@/lib/faqs";
 import { filingLinks, financeAct2026Url } from "@/lib/official-sources";
 import { articleJsonLd, infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, longDate, pageDates, pages } from "@/lib/site";
-import { calculateTax, currency, type FiscalYear } from "@/lib/tax";
+import { calculateTax, currency, TAX_RULES, type FiscalYear } from "@/lib/tax";
 // The guide design (.fr- classes) is shared with the filing guide.
 import "../filing-your-tax-return/filing-guide.css";
 
@@ -22,8 +22,7 @@ import "../filing-your-tax-return/filing-guide.css";
  * Every limit below was checked against the Income Tax Ordinance, 2001 amended up to 30 June 2026
  * (sections 60, 60D, 61, 63, 63A, 149 and the Second Schedule). Re-check them after each Finance Act.
  * The examples are computed by the calculator's own engine.
- * When the wording changes, update `pageDates.guideDeductions` in lib/site.ts (shown in the hero) and re-check
- * READ_MINUTES.
+ * When the wording changes, update `pageDates.guideDeductions` in lib/site.ts (shown in the hero).
  */
 
 export const metadata: Metadata = pageMetadata("guideDeductions");
@@ -51,9 +50,6 @@ const CHILDREN = 2;
 const feeAllowance = Math.min(FEES * 0.05, FEE_INCOME * 0.25, 60_000 * CHILDREN);
 const feeSaving = taxOn(FEE_INCOME) - taxOn(FEE_INCOME - feeAllowance);
 
-/** About 200 words a minute over the article and its questions. */
-const READ_MINUTES = 9;
-
 const DOCUMENTS = [
   "Salary certificate showing tax deducted",
   "Zakat certificate",
@@ -73,32 +69,135 @@ const SIDE_LINKS = [
   { href: RECORDS, name: "Record keeping" },
 ];
 
-function Table({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) {
+/** The reliefs as cards: what each one is and its main limit. */
+const RELIEFS: { name: string; section: string; type: string; limit: string; icon: IconName }[] = [
+  { name: "Zakat", section: "Section 60", type: "Deduction", limit: "Zakat paid under the Zakat and Ushr Ordinance, 1980", icon: "wallet" },
+  { name: "Tuition fees", section: "Section 60D", type: "Deduction", limit: "Only with taxable income below Rs. 1.5 million", icon: "book" },
+  { name: "Donations", section: "Section 61", type: "Tax credit", limit: "Up to 30% of taxable income", icon: "gift" },
+  { name: "Pension fund", section: "Section 63", type: "Tax credit", limit: "Up to 20% of taxable income", icon: "database" },
+  { name: "Home loan interest", section: "Section 63A", type: "Tax credit", limit: "Up to 30% of taxable income", icon: "home" },
+  { name: "Medical allowance", section: "Second Schedule", type: "Exemption", limit: "Up to 10% of basic salary", icon: "shield" },
+];
+
+/** The path from reading to claiming. */
+const FLOW: { href: string; label: string; icon: IconName }[] = [
+  { href: "#quick-answer", label: "Find your reliefs", icon: "eye" },
+  { href: "#records", label: "Collect proof", icon: "document" },
+  { href: "#claiming", label: "Tell your employer", icon: "briefcase" },
+  { href: "#adjustable-tax", label: "Add tax already paid", icon: "receipt" },
+  { href: "#claiming", label: "Claim in IRIS", icon: "send" },
+];
+
+type Term = { label: string; icon: IconName; sign?: { symbol: string; word: string } };
+
+const INCOME_FORMULA: Term[] = [
+  { label: "Salary", icon: "wallet" },
+  { label: "Exempt amounts", icon: "shield", sign: { symbol: "−", word: "minus" } },
+  { label: "Deductions", icon: "receipt", sign: { symbol: "−", word: "minus" } },
+  { label: "Taxable income", icon: "scale", sign: { symbol: "=", word: "equals" } },
+];
+
+const TAX_FORMULA: Term[] = [
+  { label: "Tax from the slabs", icon: "calculator" },
+  { label: "Tax credits", icon: "gift", sign: { symbol: "−", word: "minus" } },
+  { label: "Tax already paid", icon: "receipt", sign: { symbol: "−", word: "minus" } },
+  { label: "Tax still to pay", icon: "target", sign: { symbol: "=", word: "equals" } },
+];
+
+function Formula({ terms }: { terms: Term[] }) {
   return (
-    <div className="ft-table-wrap">
-      <table>
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            {head.map((cell) => (
-              <th scope="col" key={cell}>
-                {cell}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([first, ...rest]) => (
-            <tr key={first}>
-              <th scope="row">{first}</th>
-              {rest.map((cell, index) => (
-                <td key={index}>{cell}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ol className="fr-formula">
+      {terms.map((term) => (
+        <li key={term.label}>
+          {term.sign ? (
+            <>
+              <span className="fr-op" aria-hidden="true">
+                {term.sign.symbol}
+              </span>
+              <span className="sr-only">{term.sign.word}</span>
+            </>
+          ) : null}
+          <span className="fr-term">
+            <Icon name={term.icon} size={20} />
+            {term.label}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Labelled bars. `share` is the filled part of the track, from 0 to 100. */
+function Bars({ caption, bars }: { caption: string; bars: { label: string; value: string; share: number }[] }) {
+  return (
+    <figure className="fr-example">
+      <figcaption>{caption}</figcaption>
+      <ul>
+        {bars.map((bar) => (
+          <li key={bar.label}>
+            <p>
+              <span>{bar.label}</span>
+              <strong>{bar.value}</strong>
+            </p>
+            <span className="fr-track" aria-hidden="true">
+              <span style={{ width: `${bar.share}%` }} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+/** The three tuition fee amounts for the example; the lowest one is the deduction. */
+const FEE_TESTS = [
+  { label: "5% of the tuition fee paid", value: FEES * 0.05 },
+  { label: "25% of your taxable income", value: FEE_INCOME * 0.25 },
+  { label: "Rs. 60,000 × number of children", value: 60_000 * CHILDREN },
+];
+
+const SAVINGS = [
+  { label: `${currency(PAID)} Zakat (deduction)`, saved: zakatSaving },
+  { label: `${currency(PAID)} approved donation (credit)`, saved: credit(PAID) },
+  { label: `${currency(PENSION)} into a pension fund (credit)`, saved: credit(PENSION) },
+];
+const BIGGEST_SAVING = Math.max(...SAVINGS.map((item) => item.saved));
+
+const PAID_TAXES: { title: string; section: string; proof: string; icon: IconName }[] = [
+  { title: "Mobile and internet", section: "Section 236", proof: "Tax certificate from your telecom or internet company", icon: "globe" },
+  { title: "Vehicle token tax", section: "Section 234", proof: "Paid token tax challan", icon: "receipt" },
+  { title: "Vehicle registration", section: "Section 231B", proof: "Registration payment receipt", icon: "document" },
+  { title: "Buying or selling property", section: "Sections 236K and 236C", proof: "Paid challan (CPR) in your name", icon: "home" },
+];
+
+const ENDED = [
+  "Credit for new shares and life insurance premium (section 62): removed in 2022.",
+  "Credit for health insurance premium (section 62A): removed in 2022.",
+  "Old home loan interest deduction (section 60C): removed in 2022. The newer credit under section 63A has its own conditions.",
+  "The 25% tax reduction for full-time teachers and researchers: it ended after tax year 2025.",
+];
+
+const MISTAKES = [
+  "Claiming a donation as a deduction.",
+  "Paying a cash donation without a crossed cheque.",
+  "Claiming tuition fees with income of Rs. 1.5 million or more.",
+  "Claiming a relief that has ended.",
+];
+
+/** A numbered step of the claim. */
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <span className="fr-num" aria-hidden="true">
+        {n}
+      </span>
+      <div className="fr-step-body">
+        <h3>
+          Step {n}: {title}
+        </h3>
+        {children}
+      </div>
+    </li>
   );
 }
 
@@ -106,27 +205,26 @@ const sections: DocSection[] = [
   {
     id: "quick-answer",
     icon: "zap",
-    title: "How can a salaried person save tax in Pakistan?",
-    navTitle: "Quick answer",
+    title: "Which tax reliefs can a salaried person claim?",
+    navTitle: "All reliefs",
     body: (
       <>
-        <p>
-          You can legally pay less tax on salary by claiming the reliefs the law gives you. The main ones are Zakat,
-          children’s tuition fees, donations to approved organisations, payments into an approved pension fund, interest on a
-          small home loan and, for some people, medical allowance.
-        </p>
-        <Table
-          caption="Main tax reliefs for salaried people in Pakistan"
-          head={["Relief", "Type", "Main limit"]}
-          rows={[
-            ["Zakat (section 60)", "Deduction", "Zakat paid under the Zakat and Ushr Ordinance, 1980"],
-            ["Tuition fees (section 60D)", "Deduction", "Taxable income below Rs. 1.5 million"],
-            ["Donations (section 61)", "Tax credit", "Up to 30% of taxable income"],
-            ["Pension fund (section 63)", "Tax credit", "Up to 20% of taxable income"],
-            ["Home loan interest (section 63A)", "Tax credit", "Up to 30% of taxable income"],
-            ["Medical allowance", "Exemption", "Up to 10% of basic salary"],
-          ]}
-        />
+        <ul className="fr-grid fr-cards">
+          {RELIEFS.map((item) => (
+            <li key={item.name}>
+              <span className="ft-icon">
+                <Icon name={item.icon} size={20} />
+              </span>
+              <h3>{item.name}</h3>
+              <p>
+                <span className="fr-tag">{item.type}</span> {item.section}
+              </p>
+              <p>
+                <strong>{item.limit}</strong>
+              </p>
+            </li>
+          ))}
+        </ul>
         <p>
           New to slabs? First read <Link href={pages.guideSlabs.path}>how income tax slabs work</Link>, or check this year’s{" "}
           <Link href={pages.slabs.path}>income tax slabs</Link>.
@@ -154,10 +252,10 @@ const sections: DocSection[] = [
             <strong>An exemption</strong> keeps a part of your income out of tax from the start.
           </li>
         </ul>
-        <p>
-          In short: taxable income = salary − exempt amounts − deductions. Final tax = slab tax − tax credits. Tax already
-          collected from you is then taken off the final tax.
-        </p>
+        <h3>First, find your taxable income</h3>
+        <Formula terms={INCOME_FORMULA} />
+        <h3>Then, find the tax still to pay</h3>
+        <Formula terms={TAX_FORMULA} />
       </>
     ),
   },
@@ -179,16 +277,23 @@ const sections: DocSection[] = [
           You can claim this only if your taxable income is below Rs. 1.5 million. The deduction is the <strong>lowest</strong>{" "}
           of these three:
         </p>
-        <ul>
-          <li>5% of the tuition fee paid</li>
-          <li>25% of your taxable income</li>
-          <li>Rs. 60,000 multiplied by the number of children</li>
-        </ul>
-        <p>
-          <strong>Example:</strong> taxable income of {currency(FEE_INCOME)} and fees of {currency(FEES)} for {CHILDREN}{" "}
-          children. The deduction is {currency(feeAllowance)}, which saves {currency(feeSaving)} of tax in FY 2026–27. Either
-          parent who pays the fee can claim it. Keep fee receipts and the school’s name or NTN.
-        </p>
+        <Bars
+          caption={`Example: taxable income ${currency(FEE_INCOME)}, fees ${currency(FEES)}, ${CHILDREN} children`}
+          bars={FEE_TESTS.map((test) => ({
+            label: test.label,
+            value: currency(test.value),
+            share: (test.value / (FEE_INCOME * 0.25)) * 100,
+          }))}
+        />
+        <div className="fr-key">
+          <span className="ft-icon">
+            <Icon name="check" size={20} />
+          </span>
+          <p>
+            <strong>The lowest amount wins: {currency(feeAllowance)}.</strong> That saves {currency(feeSaving)} of tax in FY
+            2026–27. Either parent who pays the fee can claim it. Keep fee receipts and the school’s name or NTN.
+          </p>
+        </div>
       </>
     ),
   },
@@ -200,9 +305,23 @@ const sections: DocSection[] = [
     body: (
       <>
         <p>Most tax credits use your average tax rate, not your highest slab rate:</p>
-        <p>
-          <strong>Tax credit = (tax before credits ÷ taxable income) × eligible amount</strong>
-        </p>
+        <div className="fr-key">
+          <span className="ft-icon">
+            <Icon name="calculator" size={20} />
+          </span>
+          <p>
+            <strong>Tax credit = (tax before credits ÷ taxable income) × eligible amount</strong>
+          </p>
+        </div>
+        <Bars
+          caption="Highest eligible amount, as a share of taxable income"
+          bars={[
+            { label: "Donations", value: "30%", share: 30 },
+            { label: "Donations to an associate", value: "15%", share: 15 },
+            { label: "Pension fund", value: "20%", share: 20 },
+            { label: "Home loan interest", value: "30%", share: 30 },
+          ]}
+        />
         <h3>Tax credit on donations (section 61)</h3>
         <ul>
           <li>Give to an approved non-profit organisation or an institution listed in the law.</li>
@@ -241,6 +360,13 @@ const sections: DocSection[] = [
           medical allowance can be tax free. Where your employer provides treatment or repays bills under your job terms, that
           benefit is treated separately.
         </p>
+        <Bars
+          caption="Example: basic salary of Rs. 100,000 a month"
+          bars={[
+            { label: "Basic salary", value: "Rs. 100,000", share: 100 },
+            { label: "Medical allowance that can be tax free", value: "Up to Rs. 10,000", share: 10 },
+          ]}
+        />
         <p>
           Some other receipts, such as certain gratuity, provident fund and pension payments, can also be exempt. The
           conditions are detailed, so check the Ordinance before you rely on them.
@@ -259,20 +385,26 @@ const sections: DocSection[] = [
           Many salaried people miss this. Some tax collected from you outside your salary can be adjusted against your final
           tax. It is not a deduction or a credit: it is tax you have already paid.
         </p>
-        <Table
-          caption="Common adjustable taxes and the proof to keep"
-          head={["Where tax is taken", "Proof to keep"]}
-          rows={[
-            ["Mobile and internet (section 236)", "Tax certificate from your telecom or internet company"],
-            ["Vehicle token tax (section 234)", "Paid token tax challan"],
-            ["Vehicle registration (section 231B)", "Registration payment receipt"],
-            ["Buying or selling property (sections 236K and 236C)", "Paid challan (CPR) in your name"],
-          ]}
-        />
-        <p>
-          Not all tax taken at source can be adjusted. Tax on bank profit, for example, is often final. Current collection
-          rates are on the <ExternalLink href={RATE_CARD}>FBR withholding tax rate card</ExternalLink>.
-        </p>
+        <ul className="fr-grid fr-cards">
+          {PAID_TAXES.map((item) => (
+            <li key={item.title}>
+              <span className="ft-icon">
+                <Icon name={item.icon} size={20} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.section}</p>
+              <p>
+                <strong>Keep:</strong> {item.proof}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <Callout title="Not all tax can be adjusted" tone="warm">
+          <p>
+            Tax on bank profit, for example, is often final. Current collection rates are on the{" "}
+            <ExternalLink href={RATE_CARD}>FBR withholding tax rate card</ExternalLink>.
+          </p>
+        </Callout>
       </>
     ),
   },
@@ -286,19 +418,24 @@ const sections: DocSection[] = [
         <p>
           Take a taxable salary of {currency(INCOME)} in FY 2026–27. Tax before any relief is {currency(TAX)}.
         </p>
-        <Table
+        <Bars
           caption="Tax saved by three kinds of payment"
-          head={["You pay", "How it works", "Tax saved"]}
-          rows={[
-            [`${currency(PAID)} Zakat`, "Deduction", currency(zakatSaving)],
-            [`${currency(PAID)} approved donation`, "Credit at average rate", currency(credit(PAID))],
-            [`${currency(PENSION)} into a pension fund`, "Credit at average rate", currency(credit(PENSION))],
-          ]}
+          bars={SAVINGS.map((item) => ({
+            label: item.label,
+            value: `saves ${currency(item.saved)}`,
+            share: (item.saved / BIGGEST_SAVING) * 100,
+          }))}
         />
         <p>
           The same {currency(PAID)} saves more as a Zakat deduction than as a donation credit. You still spend more than you
-          save, so never pay only to cut tax. Want your own starting figure? Use the{" "}
-          <Link href={pages.home.path}>salary tax calculator</Link>. It shows tax before these reliefs.
+          save, so never pay only to cut tax.
+        </p>
+        <h3>What our calculators include</h3>
+        <p>
+          The <Link href={pages.home.path}>salary tax calculator</Link> and the{" "}
+          <Link href={pages.multiYear.path}>multi-year tax calculator</Link> use the salaried slabs on your salary. They do not
+          apply tax credits, exemptions or adjustable tax, so your final tax may be lower than the estimate. Optional deductions
+          you enter there, such as provident fund or EOBI, lower take-home pay but not taxable income.
         </p>
       </>
     ),
@@ -311,14 +448,13 @@ const sections: DocSection[] = [
     body: (
       <>
         <p>Some old guides still list these. Do not count on them for tax year 2026 or 2027:</p>
-        <ul>
-          <li>Credit for new shares and life insurance premium (section 62): removed in 2022.</li>
-          <li>Credit for health insurance premium (section 62A): removed in 2022.</li>
-          <li>
-            Old home loan interest deduction (section 60C): removed in 2022. The newer credit under section 63A has its own
-            conditions.
-          </li>
-          <li>The 25% tax reduction for full-time teachers and researchers: it ended after tax year 2025.</li>
+        <ul className="fr-grid fr-mistakes">
+          {ENDED.map((text) => (
+            <li key={text}>
+              <Icon name="cross" size={18} />
+              <span>{text}</span>
+            </li>
+          ))}
         </ul>
       </>
     ),
@@ -330,33 +466,31 @@ const sections: DocSection[] = [
     navTitle: "How to claim",
     body: (
       <>
-        <h3>Through your employer</h3>
-        <p>
-          Under section 149, your employer can adjust tax collected from you elsewhere, and credits for donations (section 61)
-          and pension contributions (section 63), when working out monthly salary tax. Give your documents to payroll early.
-        </p>
-        <h3>In your income tax return</h3>
-        <ol className="fr-numbered">
-          <li>
-            <span>
-            Log in to <ExternalLink href={filingLinks.iris}>FBR IRIS</ExternalLink> and open the return for your tax year.
-          </span>
-          </li>
-          <li>
-            <span>Enter your salary and the tax your employer deducted.</span>
-          </li>
-          <li>
-            <span>Add Zakat and tuition fees under deductible allowances.</span>
-          </li>
-          <li>
-            <span>Add donations, pension and home loan amounts under tax credits.</span>
-          </li>
-          <li>
-            <span>Add tax paid on bills and vehicles under adjustable (withholding) tax.</span>
-          </li>
-          <li>
-            <span>Calculate, check the result against your documents, and submit.</span>
-          </li>
+        <ol className="fr-timeline">
+          <Step n={1} title="Give your proof to payroll">
+            <p>
+              Under section 149, your employer can adjust tax collected from you elsewhere, and credits for donations (section
+              61) and pension contributions (section 63), when working out monthly salary tax. Give your documents early.
+            </p>
+          </Step>
+          <Step n={2} title="Open your return">
+            <p>
+              Log in to <ExternalLink href={filingLinks.iris}>FBR IRIS</ExternalLink>, open the return for your tax year, and
+              enter your salary and the tax your employer deducted.
+            </p>
+          </Step>
+          <Step n={3} title="Add deductions and credits">
+            <p>
+              Add Zakat and tuition fees under deductible allowances. Add donations, pension and home loan amounts under tax
+              credits.
+            </p>
+          </Step>
+          <Step n={4} title="Add tax already paid">
+            <p>Add tax paid on bills and vehicles under adjustable (withholding) tax.</p>
+          </Step>
+          <Step n={5} title="Check and submit">
+            <p>Calculate, check the result against your documents, and submit.</p>
+          </Step>
         </ol>
         <p>
           For every screen, follow our guide on <Link href="/tax-guides/filing-your-tax-return">how to file your income tax return</Link>.
@@ -395,28 +529,15 @@ const sections: DocSection[] = [
         <p>
           FBR says to <ExternalLink href={RECORDS}>keep return records for six years</ExternalLink>.
         </p>
-        <Callout title="Avoid these mistakes" tone="warm">
-          <p>
-            Claiming a donation as a deduction, paying a cash donation without a crossed cheque, claiming tuition fees with
-            income of Rs. 1.5 million or more, and claiming an ended relief.
-          </p>
-        </Callout>
-      </>
-    ),
-  },
-  {
-    id: "what-calculators-do",
-    icon: "info",
-    title: "What our calculators do and do not include",
-    navTitle: "Our calculators",
-    body: (
-      <>
-        <p>
-          The <Link href={pages.home.path}>salary tax calculator</Link> and the{" "}
-          <Link href={pages.multiYear.path}>multi-year tax calculator</Link> use the salaried slabs on your salary. They do not
-          apply tax credits, exemptions or adjustable tax, so your final tax may be lower than the estimate. Optional deductions
-          you enter there, such as provident fund or EOBI, lower take-home pay but not taxable income.
-        </p>
+        <h3>Avoid these mistakes</h3>
+        <ul className="fr-grid fr-mistakes">
+          {MISTAKES.map((text) => (
+            <li key={text}>
+              <Icon name="cross" size={18} />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
       </>
     ),
   },
@@ -441,8 +562,7 @@ const sections: DocSection[] = [
           </li>
         </ul>
         <p>
-          This guide is general information, not tax advice. Limits can change with each Finance Act. See{" "}
-          <Link href={pages.news.path}>tax news</Link> for changes, or ask a qualified tax adviser about your case.
+          See <Link href={pages.news.path}>tax news</Link> for changes to the law.
         </p>
       </>
     ),
@@ -476,7 +596,6 @@ export default function TaxDeductionsAndCreditsPage() {
               </>
             ),
           },
-          { id: "read", icon: "clock", label: `${READ_MINUTES} min read` },
           { id: "checked", icon: "shield", label: "Checked against the law as amended to 30 June 2026" },
           {
             id: "author",
@@ -498,8 +617,70 @@ export default function TaxDeductionsAndCreditsPage() {
             <ShareButton className="ph-button ph-button-ghost" title={page.h1} url={absoluteUrl(page.path)} />
           </>
         }
-        features={[{ icon: "info", label: "General information, not tax advice" }]}
+        warning={
+          <>
+            <strong>Disclaimer:</strong> This guide is general information, not tax or legal advice. Limits can change with each
+            Finance Act. FindTaxCalculator is not part of the FBR. Check the official law or ask a qualified tax adviser before
+            you claim.
+          </>
+        }
       />
+
+      <section className="ft-band fr-overview" aria-labelledby="save-tax">
+        <div className="ft-wrap fr-overview-grid">
+          <div className="fr-card fr-answer">
+            <h2 id="save-tax">How can a salaried person save tax in Pakistan?</h2>
+            <p className="fr-answer-lead">
+              Claim the reliefs the law gives you: Zakat, children’s tuition fees, approved donations, pension fund payments,
+              interest on a small home loan and, for some people, medical allowance.
+            </p>
+            <p>Each one has its own limit and needs its own proof. This guide shows both, in simple words.</p>
+          </div>
+
+          <div className="fr-card fr-glance">
+            <h2>FY 2026–27 at a glance</h2>
+            <dl>
+              <div>
+                <dt>Income period</dt>
+                <dd>1 July 2026 to 30 June 2027</dd>
+              </div>
+              <div>
+                <dt>Salary with no tax</dt>
+                <dd>Up to {currency(TAX_RULES[YEAR].limits[0])} a year</dd>
+              </div>
+              <div>
+                <dt>Where to claim</dt>
+                <dd>
+                  Your employer and <ExternalLink href={filingLinks.iris}>FBR IRIS</ExternalLink>
+                </dd>
+              </div>
+              <div>
+                <dt>Keep records</dt>
+                <dd>Six years</dd>
+              </div>
+            </dl>
+          </div>
+
+          <nav className="fr-card fr-journey" aria-labelledby="journey-title">
+            <h2 id="journey-title">Claim your reliefs in 5 steps</h2>
+            <ol className="fr-flow fr-flow-five">
+              {FLOW.map((step, index) => (
+                <li key={step.label}>
+                  <a href={step.href}>
+                    <span className="fr-flow-icon">
+                      <Icon name={step.icon} size={20} />
+                    </span>
+                    <span className="fr-flow-text">
+                      <small>Step {index + 1}</small>
+                      <strong>{step.label}</strong>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </section>
 
       <div className="fr-doc">
         <LegalDocument
@@ -554,6 +735,17 @@ export default function TaxDeductionsAndCreditsPage() {
           </div>
         </div>
       </section>
+
+      <div className="ft-wrap">
+        <p className="fr-disclaimer" role="note">
+          <Icon name="alert" size={20} />
+          <span>
+            <strong>Disclaimer:</strong> This guide is general information, not tax or legal advice. Limits can change with each
+            Finance Act. FindTaxCalculator is independent and is not part of the FBR. Check the official law or ask a qualified
+            tax adviser before you claim.
+          </span>
+        </p>
+      </div>
 
       <RelatedNews path={pages.guideDeductions.path} />
       <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />

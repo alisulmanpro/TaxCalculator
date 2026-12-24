@@ -254,3 +254,28 @@
     border-radius: 18px;
   }
 }
+
+/* The disclaimer box under the buttons of a guide: white on red (contrast above 7:1). */
+.ph .ph-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 720px;
+  margin-top: 18px;
+  padding: 13px 16px;
+  border: 1px solid #ff8a80;
+  border-left-width: 5px;
+  border-radius: 12px;
+  background: #9b1c1c;
+  color: #fff;
+}
+.ph .ph-warning svg {
+  flex: none;
+  margin-top: 2px;
+}
+.ph .ph-warning p {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+}

@@ -19,16 +19,13 @@ import "./filing-guide.css";
  * The filing guide for Tax Year 2026 (return for 1 July 2025 to 30 June 2026).
  *
  * WHEN THE TEXT CHANGES: update `pageDates.guideFiling` in lib/site.ts (shown in the hero and written to the
- * sitemap) and re-check READ_MINUTES below. Keep the section ids: news items and search results link to them.
+ * sitemap). Keep the section ids: news items and search results link to them.
  *
  * TIME-SENSITIVE: the penalty steps in LATE_STEPS and the notice at the top say which dates have passed.
  * They are written by hand: update them after 31 December 2026 and again after 31 January 2027.
  */
 
 export const metadata: Metadata = pageMetadata("guideFiling");
-
-/** About 200 words a minute over the article and its questions. */
-const READ_MINUTES = 15;
 
 /** The return in this guide is for Tax Year 2026: lib/tax.ts names a year by the calendar year it starts in. */
 const YEAR = "2025";
@@ -917,8 +914,7 @@ const sections: DocSection[] = [
           ))}
         </ul>
         <p>
-          This guide is general information, not tax advice. FindTaxCalculator is independent, is not part of the FBR and does not
-          file returns. Read <Link href="/about#accuracy">how we check our information</Link>.
+          Read <Link href="/about#accuracy">how we check our information</Link>.
         </p>
       </>
     ),
@@ -961,7 +957,6 @@ export default function FilingReturnPage() {
               </>
             ),
           },
-          { id: "read", icon: "clock", label: `${READ_MINUTES} min read` },
           { id: "workflow", icon: "check", label: "Official IRIS workflow" },
           {
             id: "author",
@@ -984,10 +979,13 @@ export default function FilingReturnPage() {
             <ShareButton className="ph-button ph-button-ghost" title={page.h1} url={absoluteUrl(page.path)} />
           </>
         }
-        features={[
-          { icon: "info", label: "An overview, not tax advice" },
-          { icon: "shield", label: "FindTaxCalculator does not file returns" },
-        ]}
+        warning={
+          <>
+            <strong>Disclaimer:</strong> This guide is an overview, not tax or legal advice. FindTaxCalculator is not part of the
+            FBR and does not file returns. Rules and dates can change, so check FBR IRIS or ask a qualified tax adviser before
+            you file.
+          </>
+        }
       />
 
       <section className="ft-band fr-overview" aria-labelledby="quick-answer">
@@ -1127,6 +1125,17 @@ export default function FilingReturnPage() {
           </div>
         </div>
       </section>
+
+      <div className="ft-wrap">
+        <p className="fr-disclaimer" role="note">
+          <Icon name="alert" size={20} />
+          <span>
+            <strong>Disclaimer:</strong> This guide is general information, not tax or legal advice. FindTaxCalculator is
+            independent, is not part of the FBR and does not file returns. Check FBR IRIS or ask a qualified tax adviser before
+            you file.
+          </span>
+        </p>
+      </div>
 
       <RelatedNews path={page.path} />
       <RelatedPages keys={["home", "slabs", "guideSlabs", "guideDeductions", "multiYear", "faqs"]} />
