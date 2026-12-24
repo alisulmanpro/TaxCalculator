@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
+import { PrintButton, ShareButton } from "@/app/components/info/GuideActions";
+import { Icon } from "@/app/components/info/icons";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
 import PageHero from "@/app/components/info/PageHero";
 import RelatedPages from "@/app/components/info/RelatedPages";
@@ -9,8 +11,10 @@ import RelatedNews from "@/app/components/news/RelatedNews";
 import { deductionFaqs } from "@/lib/faqs";
 import { filingLinks, financeAct2026Url } from "@/lib/official-sources";
 import { articleJsonLd, infoPageJsonLd, pageMetadata } from "@/lib/seo";
-import { longDate, pageDates, pages } from "@/lib/site";
+import { absoluteUrl, longDate, pageDates, pages } from "@/lib/site";
 import { calculateTax, currency, type FiscalYear } from "@/lib/tax";
+// The guide design (.fr- classes) is shared with the filing guide.
+import "../filing-your-tax-return/filing-guide.css";
 
 /*
  * Guide to deductions, tax credits and exemptions for salaried people.
@@ -18,7 +22,8 @@ import { calculateTax, currency, type FiscalYear } from "@/lib/tax";
  * Every limit below was checked against the Income Tax Ordinance, 2001 amended up to 30 June 2026
  * (sections 60, 60D, 61, 63, 63A, 149 and the Second Schedule). Re-check them after each Finance Act.
  * The examples are computed by the calculator's own engine.
- * When the wording changes, update `pageDates.guideDeductions` in lib/site.ts.
+ * When the wording changes, update `pageDates.guideDeductions` in lib/site.ts (shown in the hero) and re-check
+ * READ_MINUTES.
  */
 
 export const metadata: Metadata = pageMetadata("guideDeductions");
@@ -45,6 +50,28 @@ const FEES = 300_000;
 const CHILDREN = 2;
 const feeAllowance = Math.min(FEES * 0.05, FEE_INCOME * 0.25, 60_000 * CHILDREN);
 const feeSaving = taxOn(FEE_INCOME) - taxOn(FEE_INCOME - feeAllowance);
+
+/** About 200 words a minute over the article and its questions. */
+const READ_MINUTES = 9;
+
+const DOCUMENTS = [
+  "Salary certificate showing tax deducted",
+  "Zakat certificate",
+  "Tuition fee receipts and school details",
+  "Donation receipts, cheque proof and the organisation’s approval",
+  "Pension fund statement",
+  "Bank statement of home loan interest, and property papers",
+  "Tax certificates for phone, internet, vehicle and property",
+];
+
+/** The short list kept beside the text on wide screens. */
+const SIDE_LINKS = [
+  { href: filingLinks.iris, name: "FBR IRIS portal" },
+  { href: ORDINANCE_PDF, name: "Income Tax Ordinance" },
+  { href: financeAct2026Url, name: "Finance Act, 2026" },
+  { href: RATE_CARD, name: "Withholding rate card" },
+  { href: RECORDS, name: "Record keeping" },
+];
 
 function Table({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) {
   return (
@@ -78,6 +105,7 @@ function Table({ caption, head, rows }: { caption: string; head: string[]; rows:
 const sections: DocSection[] = [
   {
     id: "quick-answer",
+    icon: "zap",
     title: "How can a salaried person save tax in Pakistan?",
     navTitle: "Quick answer",
     body: (
@@ -108,6 +136,7 @@ const sections: DocSection[] = [
   },
   {
     id: "three-things",
+    icon: "scale",
     title: "Tax deduction vs tax credit vs exemption",
     navTitle: "Deduction vs credit",
     panel: true,
@@ -134,6 +163,7 @@ const sections: DocSection[] = [
   },
   {
     id: "deductions",
+    icon: "wallet",
     title: "Tax deductions for salaried persons",
     navTitle: "Deductions",
     body: (
@@ -164,6 +194,7 @@ const sections: DocSection[] = [
   },
   {
     id: "tax-credits",
+    icon: "receipt",
     title: "Tax credits in Pakistan",
     navTitle: "Tax credits",
     body: (
@@ -199,6 +230,7 @@ const sections: DocSection[] = [
   },
   {
     id: "exemptions",
+    icon: "shield",
     title: "Medical allowance and other exemptions",
     navTitle: "Exemptions",
     body: (
@@ -218,6 +250,7 @@ const sections: DocSection[] = [
   },
   {
     id: "adjustable-tax",
+    icon: "database",
     title: "Claim tax already taken from your bills and purchases",
     navTitle: "Tax on bills",
     body: (
@@ -245,6 +278,7 @@ const sections: DocSection[] = [
   },
   {
     id: "example",
+    icon: "calculator",
     title: "Which saves more: Zakat, donation or pension fund?",
     navTitle: "Worked example",
     body: (
@@ -271,6 +305,7 @@ const sections: DocSection[] = [
   },
   {
     id: "ended",
+    icon: "alert",
     title: "Tax reliefs that no longer apply",
     navTitle: "Ended reliefs",
     body: (
@@ -290,6 +325,7 @@ const sections: DocSection[] = [
   },
   {
     id: "claiming",
+    icon: "login",
     title: "How to claim tax credits and deductions in FBR IRIS",
     navTitle: "How to claim",
     body: (
@@ -300,15 +336,27 @@ const sections: DocSection[] = [
           and pension contributions (section 63), when working out monthly salary tax. Give your documents to payroll early.
         </p>
         <h3>In your income tax return</h3>
-        <ol>
+        <ol className="fr-numbered">
           <li>
+            <span>
             Log in to <ExternalLink href={filingLinks.iris}>FBR IRIS</ExternalLink> and open the return for your tax year.
+          </span>
           </li>
-          <li>Enter your salary and the tax your employer deducted.</li>
-          <li>Add Zakat and tuition fees under deductible allowances.</li>
-          <li>Add donations, pension and home loan amounts under tax credits.</li>
-          <li>Add tax paid on bills and vehicles under adjustable (withholding) tax.</li>
-          <li>Calculate, check the result against your documents, and submit.</li>
+          <li>
+            <span>Enter your salary and the tax your employer deducted.</span>
+          </li>
+          <li>
+            <span>Add Zakat and tuition fees under deductible allowances.</span>
+          </li>
+          <li>
+            <span>Add donations, pension and home loan amounts under tax credits.</span>
+          </li>
+          <li>
+            <span>Add tax paid on bills and vehicles under adjustable (withholding) tax.</span>
+          </li>
+          <li>
+            <span>Calculate, check the result against your documents, and submit.</span>
+          </li>
         </ol>
         <p>
           For every screen, follow our guide on <Link href="/tax-guides/filing-your-tax-return">how to file your income tax return</Link>.
@@ -319,19 +367,31 @@ const sections: DocSection[] = [
   },
   {
     id: "records",
+    icon: "document",
     title: "Documents checklist and common mistakes",
     navTitle: "Documents",
     body: (
       <>
-        <ul>
-          <li>Salary certificate showing tax deducted</li>
-          <li>Zakat certificate</li>
-          <li>Tuition fee receipts and school details</li>
-          <li>Donation receipts, cheque proof and the organisation’s approval</li>
-          <li>Pension fund statement</li>
-          <li>Bank statement of home loan interest, and property papers</li>
-          <li>Tax certificates for phone, internet, vehicle and property</li>
-        </ul>
+        <p>Collect these before you claim anything. Tick each one as you get it.</p>
+        <div className="fr-print">
+          <p className="fr-print-only fr-print-title">Documents for tax deductions and credits</p>
+          <ul className="fr-checklist">
+            {DOCUMENTS.map((text) => (
+              <li key={text}>
+                <label>
+                  <input type="checkbox" />
+                  <span>{text}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <p className="fr-progress" data-total={DOCUMENTS.length} />
+          <p className="fr-print-only">{absoluteUrl(pages.guideDeductions.path)}</p>
+        </div>
+        <div className="fr-actions">
+          <PrintButton className="fr-btn" />
+          <span>Your ticks stay on this screen only. Nothing is saved.</span>
+        </div>
         <p>
           FBR says to <ExternalLink href={RECORDS}>keep return records for six years</ExternalLink>.
         </p>
@@ -346,6 +406,7 @@ const sections: DocSection[] = [
   },
   {
     id: "what-calculators-do",
+    icon: "info",
     title: "What our calculators do and do not include",
     navTitle: "Our calculators",
     body: (
@@ -360,24 +421,8 @@ const sections: DocSection[] = [
     ),
   },
   {
-    id: "faqs",
-    title: "Tax deductions and credits: FAQs",
-    navTitle: "FAQs",
-    body: (
-      <div className="ft-faq-group">
-        <div className="ft-faq-list">
-          {deductionFaqs.map((faq) => (
-            <details key={faq.q}>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  {
     id: "sources",
+    icon: "fileCheck",
     title: "Official sources",
     body: (
       <>
@@ -408,7 +453,7 @@ export default function TaxDeductionsAndCreditsPage() {
   const page = pages.guideDeductions;
   const updated = pageDates.guideDeductions;
   return (
-    <main id="main" className="ft-page">
+    <main id="main" className="ft-page fr-guide">
       <JsonLd data={infoPageJsonLd("guideDeductions", "Home", deductionFaqs, "guides")} />
       <JsonLd data={articleJsonLd("guideDeductions", [ORDINANCE_PDF, financeAct2026Url, RATE_CARD, RECORDS])} />
       <PageHero
@@ -431,9 +476,85 @@ export default function TaxDeductionsAndCreditsPage() {
               </>
             ),
           },
+          { id: "read", icon: "clock", label: `${READ_MINUTES} min read` },
+          { id: "checked", icon: "shield", label: "Checked against the law as amended to 30 June 2026" },
+          {
+            id: "author",
+            icon: "user",
+            label: (
+              <>
+                By <Link href={pages.about.path}>FindTaxCalculator</Link>
+              </>
+            ),
+          },
         ]}
+        actions={
+          <>
+            <Link className="ph-button" href={pages.home.path}>
+              <Icon name="calculator" size={17} />
+              Calculate your tax
+            </Link>
+            <PrintButton className="ph-button ph-button-ghost" />
+            <ShareButton className="ph-button ph-button-ghost" title={page.h1} url={absoluteUrl(page.path)} />
+          </>
+        }
+        features={[{ icon: "info", label: "General information, not tax advice" }]}
       />
-      <LegalDocument sections={sections} label="Tax deductions and credits" />
+
+      <div className="fr-doc">
+        <LegalDocument
+          label="Tax deductions and credits"
+          sections={sections}
+          numbered={false}
+          icons
+          tocExtra={[{ href: "#faqs", title: "FAQs", icon: "help" }]}
+          aside={
+            <div className="fr-official">
+              <p>Official links</p>
+              <ul>
+                {SIDE_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <ExternalLink href={link.href}>
+                      <Icon name="external" size={15} />
+                      {link.name}
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          }
+        />
+      </div>
+
+      <section className="ft-band fr-faq-band" data-tone="tint" id="faqs" aria-labelledby="faqs-title">
+        <div className="ft-wrap fr-faq">
+          <div className="fr-faq-head">
+            <h2 id="faqs-title">Tax deductions and credits: FAQs</h2>
+            <p>Short answers about saving tax on salary in Pakistan.</p>
+            <ul>
+              <li>
+                <Link href={pages.faqs.path}>More income tax FAQs</Link>
+              </li>
+              <li>
+                <Link href={pages.contact.path}>Ask us a question</Link>
+              </li>
+            </ul>
+          </div>
+          <div className="ft-faq-group">
+            <ol className="ft-faq-list ft-faq-numbered">
+              {deductionFaqs.map((faq) => (
+                <li key={faq.q}>
+                  <details>
+                    <summary>{faq.q}</summary>
+                    <p>{faq.a}</p>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <RelatedNews path={pages.guideDeductions.path} />
       <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />
       <CtaBand title="Start with your tax estimate" text="See the tax on your salary first, then check which reliefs you can claim.">
