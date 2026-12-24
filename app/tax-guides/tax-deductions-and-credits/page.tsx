@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
+import GuideDisclaimer from "@/app/components/info/GuideDisclaimer";
 import { PrintButton, ShareButton } from "@/app/components/info/GuideActions";
 import { Icon, type IconName } from "@/app/components/info/icons";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
@@ -617,13 +618,6 @@ export default function TaxDeductionsAndCreditsPage() {
             <ShareButton className="ph-button ph-button-ghost" title={page.h1} url={absoluteUrl(page.path)} />
           </>
         }
-        warning={
-          <>
-            <strong>Disclaimer:</strong> This guide is general information, not tax or legal advice. Limits can change with each
-            Finance Act. FindTaxCalculator is not part of the FBR. Check the official law or ask a qualified tax adviser before
-            you claim.
-          </>
-        }
       />
 
       <section className="ft-band fr-overview" aria-labelledby="save-tax">
@@ -707,6 +701,8 @@ export default function TaxDeductionsAndCreditsPage() {
         />
       </div>
 
+      <GuideDisclaimer />
+
       <section className="ft-band fr-faq-band" data-tone="tint" id="faqs" aria-labelledby="faqs-title">
         <div className="ft-wrap fr-faq">
           <div className="fr-faq-head">
@@ -735,17 +731,6 @@ export default function TaxDeductionsAndCreditsPage() {
           </div>
         </div>
       </section>
-
-      <div className="ft-wrap">
-        <p className="fr-disclaimer" role="note">
-          <Icon name="alert" size={20} />
-          <span>
-            <strong>Disclaimer:</strong> This guide is general information, not tax or legal advice. Limits can change with each
-            Finance Act. FindTaxCalculator is independent and is not part of the FBR. Check the official law or ask a qualified
-            tax adviser before you claim.
-          </span>
-        </p>
-      </div>
 
       <RelatedNews path={pages.guideDeductions.path} />
       <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />

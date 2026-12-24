@@ -22,8 +22,6 @@ export type PageHeroProps = {
   breadcrumbs?: Crumb[];
   /** Buttons or links under the description. Use the classes "ph-button" and "ph-button ph-button-ghost". */
   actions?: ReactNode;
-  /** A disclaimer in a red box under the buttons (used by the filing and deductions guides). */
-  warning?: ReactNode;
   /** Short facts listed under the description. */
   features?: { icon: IconName; label: string }[];
   /** The page's own illustration (PageArt.tsx), shown beside the text. */
@@ -34,7 +32,7 @@ export type PageHeroProps = {
  * The introduction shared by the information pages, in the design of the home page hero: dark green background
  * with a faint grid, white text and the page's own illustration. Server-rendered, CSS and inline SVG only.
  */
-export default function PageHero({ eyebrow, title, description, breadcrumbs, meta, actions, warning, features, art }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, description, breadcrumbs, meta, actions, features, art }: PageHeroProps) {
   return (
     <section className="ph hero-surface" aria-labelledby="page-title">
       <div className="ph-wrap">
@@ -75,13 +73,6 @@ export default function PageHero({ eyebrow, title, description, breadcrumbs, met
             ) : null}
 
             {actions ? <div className="ph-actions">{actions}</div> : null}
-
-            {warning ? (
-              <div className="ph-warning" role="note">
-                <Icon name="alert" size={20} />
-                <p>{warning}</p>
-              </div>
-            ) : null}
 
             {features?.length ? (
               <ul className="ph-facts">

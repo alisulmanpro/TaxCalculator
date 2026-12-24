@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import PageHero from "@/app/components/info/PageHero";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
+import GuideDisclaimer from "@/app/components/info/GuideDisclaimer";
 import { PrintButton, ShareButton } from "@/app/components/info/GuideActions";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import RelatedPages from "@/app/components/info/RelatedPages";
@@ -979,13 +980,6 @@ export default function FilingReturnPage() {
             <ShareButton className="ph-button ph-button-ghost" title={page.h1} url={absoluteUrl(page.path)} />
           </>
         }
-        warning={
-          <>
-            <strong>Disclaimer:</strong> This guide is an overview, not tax or legal advice. FindTaxCalculator is not part of the
-            FBR and does not file returns. Rules and dates can change, so check FBR IRIS or ask a qualified tax adviser before
-            you file.
-          </>
-        }
       />
 
       <section className="ft-band fr-overview" aria-labelledby="quick-answer">
@@ -1092,6 +1086,8 @@ export default function FilingReturnPage() {
         />
       </div>
 
+      <GuideDisclaimer />
+
       <section className="ft-band fr-faq-band" data-tone="tint" id="faqs" aria-labelledby="faqs-title">
         <div className="ft-wrap fr-faq">
           <div className="fr-faq-head">
@@ -1125,17 +1121,6 @@ export default function FilingReturnPage() {
           </div>
         </div>
       </section>
-
-      <div className="ft-wrap">
-        <p className="fr-disclaimer" role="note">
-          <Icon name="alert" size={20} />
-          <span>
-            <strong>Disclaimer:</strong> This guide is general information, not tax or legal advice. FindTaxCalculator is
-            independent, is not part of the FBR and does not file returns. Check FBR IRIS or ask a qualified tax adviser before
-            you file.
-          </span>
-        </p>
-      </div>
 
       <RelatedNews path={page.path} />
       <RelatedPages keys={["home", "slabs", "guideSlabs", "guideDeductions", "multiYear", "faqs"]} />
