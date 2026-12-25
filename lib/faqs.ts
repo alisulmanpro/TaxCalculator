@@ -321,3 +321,39 @@ export const filingFaqs: Faq[] = [
     a: "Look in your completed tasks on IRIS and download the acknowledgement.",
   },
 ];
+
+/** Questions on the deductions and tax credits guide. Figures match the page: re-check after each Finance Act. */
+export const deductionFaqs: Faq[] = [
+  {
+    q: "How can I reduce income tax on my salary legally in Pakistan?",
+    a: "Claim the reliefs you qualify for, such as Zakat, approved donations, pension fund payments and tuition fees, and adjust tax already collected on phone bills or vehicles.",
+  },
+  {
+    q: "Is a donation a tax deduction or a tax credit?",
+    a: "A donation to an approved organisation gives a tax credit under section 61. It lowers your tax, not your taxable income.",
+  },
+  {
+    q: "How much pension fund payment gets a tax credit?",
+    a: "The eligible amount is your contribution or 20% of taxable income, whichever is lower. The credit is worked out at your average tax rate.",
+  },
+  {
+    q: "Can I claim my children’s school fees?",
+    a: "Only the tuition fee, and only if your taxable income is below Rs. 1.5 million. The deduction is the lowest of 5% of the fee, 25% of taxable income or Rs. 60,000 per child.",
+  },
+  {
+    q: "Is medical allowance taxable in Pakistan?",
+    a: "It is exempt up to 10% of basic salary when your job terms give no free treatment or repayment of medical bills. Any amount above that is taxable.",
+  },
+  {
+    q: "Do teachers still get a 25% tax rebate?",
+    a: "No. The 25% reduction for full-time teachers and researchers ended after tax year 2025.",
+  },
+  {
+    q: "Can I adjust tax paid on my mobile bill?",
+    a: "Yes, tax collected on mobile and internet use can generally be adjusted in your return. Keep the tax certificate from your provider.",
+  },
+  {
+    q: "Can life or health insurance premiums save tax?",
+    a: "No. The tax credits for these premiums were removed in 2022.",
+  },
+];

@@ -984,3 +984,61 @@
     color: #000 !important;
   }
 }
+
+/* ────────────────────────────── Shared with the deductions guide ────────────────────────────── */
+/* The closing disclaimer: a light red tint with dark red text (contrast above 7:1). */
+.fr-disclaimer-wrap {
+  padding-block: 20px 24px;
+}
+.fr-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgb(185 28 28 / 0.28);
+  border-left: 5px solid rgb(185 28 28 / 0.75);
+  border-radius: 12px;
+  background: rgb(220 38 38 / 0.08);
+  color: #5f1210;
+}
+.fr-disclaimer svg {
+  flex: none;
+  margin-top: 3px;
+  color: #9b1c1c;
+}
+.ft-page .fr-disclaimer p {
+  margin: 0;
+  color: #5f1210;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.ft-page .fr-disclaimer strong {
+  color: #5f1210;
+}
+.fr-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ft-tint);
+  color: var(--ft-forest);
+  font-size: 13px;
+  font-weight: 700;
+}
+/* A formula inside the dark panel. */
+.ft-page .dk-panel .fr-op {
+  color: #fff;
+}
+.ft-page .dk-panel .fr-formula li:last-child .fr-term {
+  border-color: #ffc47d;
+}
+.ft-page .dk-panel h3 {
+  margin-top: 18px;
+  color: #fff;
+}
+/* Five steps instead of seven. */
+@media (min-width: 960px) {
+  .ft-page .fr-flow.fr-flow-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

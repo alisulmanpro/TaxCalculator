@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import PageHero from "@/app/components/info/PageHero";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
+import GuideDisclaimer from "@/app/components/info/GuideDisclaimer";
 import { PrintButton, ShareButton } from "@/app/components/info/GuideActions";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import RelatedPages from "@/app/components/info/RelatedPages";
@@ -19,16 +20,13 @@ import "./filing-guide.css";
  * The filing guide for Tax Year 2026 (return for 1 July 2025 to 30 June 2026).
  *
  * WHEN THE TEXT CHANGES: update `pageDates.guideFiling` in lib/site.ts (shown in the hero and written to the
- * sitemap) and re-check READ_MINUTES below. Keep the section ids: news items and search results link to them.
+ * sitemap). Keep the section ids: news items and search results link to them.
  *
  * TIME-SENSITIVE: the penalty steps in LATE_STEPS and the notice at the top say which dates have passed.
  * They are written by hand: update them after 31 December 2026 and again after 31 January 2027.
  */
 
 export const metadata: Metadata = pageMetadata("guideFiling");
-
-/** About 200 words a minute over the article and its questions. */
-const READ_MINUTES = 15;
 
 /** The return in this guide is for Tax Year 2026: lib/tax.ts names a year by the calendar year it starts in. */
 const YEAR = "2025";
@@ -917,8 +915,7 @@ const sections: DocSection[] = [
           ))}
         </ul>
         <p>
-          This guide is general information, not tax advice. FindTaxCalculator is independent, is not part of the FBR and does not
-          file returns. Read <Link href="/about#accuracy">how we check our information</Link>.
+          Read <Link href="/about#accuracy">how we check our information</Link>.
         </p>
       </>
     ),
@@ -961,7 +958,6 @@ export default function FilingReturnPage() {
               </>
             ),
           },
-          { id: "read", icon: "clock", label: `${READ_MINUTES} min read` },
           { id: "workflow", icon: "check", label: "Official IRIS workflow" },
           {
             id: "author",
@@ -984,10 +980,6 @@ export default function FilingReturnPage() {
             <ShareButton className="ph-button ph-button-ghost" title={page.h1} url={absoluteUrl(page.path)} />
           </>
         }
-        features={[
-          { icon: "info", label: "An overview, not tax advice" },
-          { icon: "shield", label: "FindTaxCalculator does not file returns" },
-        ]}
       />
 
       <section className="ft-band fr-overview" aria-labelledby="quick-answer">
@@ -1093,6 +1085,8 @@ export default function FilingReturnPage() {
           }
         />
       </div>
+
+      <GuideDisclaimer />
 
       <section className="ft-band fr-faq-band" data-tone="tint" id="faqs" aria-labelledby="faqs-title">
         <div className="ft-wrap fr-faq">

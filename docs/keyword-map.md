@@ -15,6 +15,7 @@ list's own, not measured data.
 | `/faqs` | General tax questions | Pakistan income tax FAQ |
 | `/tax-guides/income-tax-slabs` | Understand how progressive slabs work | how income tax slabs work in Pakistan |
 | `/tax-guides/filing-your-tax-return` | File a return on FBR IRIS | how to file income tax return in Pakistan |
+| `/tax-guides/tax-deductions-and-credits` | Learn which reliefs cut salary tax | tax deductions in Pakistan |
 
 ## `/` (single-year calculator)
 
@@ -62,6 +63,25 @@ calculator), so the slab page owns them. The home page keeps its slab table and 
 | Deadline | income tax return last date 2026 · late filing penalty Pakistan | Last date section, late filing section |
 
 What changed about the deadline is news and stays on `/tax-news`; the guide links to those items.
+
+## `/tax-guides/tax-deductions-and-credits`
+
+Main keyword: **tax deductions in Pakistan**. Volume and difficulty are **not measured** (no Ahrefs or Semrush access on
+25 Dec 2026). "Long-tail" keywords are expected to be easier; confirm in Search Console or a keyword tool.
+
+| Cluster | Keywords | Intent | Section |
+|---|---|---|---|
+| Save tax | how to save tax on salary in Pakistan · how to reduce income tax legally in Pakistan | Informational | `#quick-answer`, FAQ |
+| Basics | tax deductions in Pakistan · tax credit for salaried person · deduction vs tax credit | Informational | `#three-things` |
+| Zakat and fees (long-tail) | zakat deduction from income tax Pakistan · school fee tax deduction Pakistan · section 60D | Informational | `#deductions` |
+| Credits (long-tail) | tax credit on donation Pakistan · section 61 · pension fund tax credit · section 63 · home loan tax credit section 63A | Informational | `#tax-credits` |
+| Exemptions (long-tail) | medical allowance tax exemption Pakistan · teacher tax rebate Pakistan 2026 | Informational | `#exemptions`, `#ended` |
+| Adjustable tax (long-tail) | adjust mobile tax in income tax return · vehicle token tax adjustment | Informational | `#adjustable-tax` |
+| Comparing options | pension fund vs donation tax saving · best way to save tax on salary | Commercial | `#example` |
+| Action | how to claim tax credit in IRIS · claim zakat in tax return · calculate salary tax | Transactional | `#claiming`, calculator link |
+| Site and portal | FBR IRIS login · FindTaxCalculator salary tax calculator | Navigational | `#claiming`, internal links |
+
+Calculator keywords stay with `/` and filing keywords with the filing guide; this page links to them.
 
 ## Other pages
 
