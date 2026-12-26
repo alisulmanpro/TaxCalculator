@@ -357,3 +357,55 @@ export const deductionFaqs: Faq[] = [
     a: "No. The tax credits for these premiums were removed in 2022.",
   },
 ];
+
+/** Questions of the tax system guide (/tax-guides/understanding-tax-system). */
+export const systemFaqs: Faq[] = [
+  {
+    q: "How does the tax system in Pakistan work?",
+    a: "The FBR collects federal taxes, including income tax on non-farm income, and provinces collect others, such as agricultural income tax and sales tax on services. Much income tax is taken at source and then adjusted in your yearly return.",
+  },
+  {
+    q: "Which authority collects income tax in Pakistan?",
+    a: "The Federal Board of Revenue (FBR) collects income tax under the Income Tax Ordinance, 2001. Tax on agricultural income is collected by the provinces.",
+  },
+  {
+    q: "What is the tax year in Pakistan?",
+    a: "It normally runs from 1 July to 30 June and is named after the year in which it ends. So 1 July 2026 to 30 June 2027 is tax year 2027.",
+  },
+  {
+    q: "Who is a tax resident of Pakistan?",
+    a: "An individual who is in Pakistan for 183 days or more in the tax year is a resident. Section 82 of the Ordinance also covers some other cases, such as government employees posted abroad.",
+  },
+  {
+    q: "What are the five heads of income?",
+    a: "Salary, income from property, income from business, capital gains and income from other sources.",
+  },
+  {
+    q: "What is tax deducted at source?",
+    a: "Tax that is taken before or when you get or pay money. An employer deducts it from salary. It is also collected on some bills, bank profit, vehicles and property deals.",
+  },
+  {
+    q: "If my employer deducts tax, do I still need to file a return?",
+    a: "Deduction of tax is not the same as filing. If you fall under section 114, for example your taxable income is above the tax-free limit, you need to file a return.",
+  },
+  {
+    q: "What is the difference between direct and indirect tax?",
+    a: "A direct tax is charged on you or what you own, such as income tax on your salary. An indirect tax is included in a price, such as sales tax on goods.",
+  },
+  {
+    q: "How can I check if I am a filer?",
+    a: "Send ATL, a space and your 13-digit CNIC without dashes by SMS to 9966, or check the Active Taxpayers List on the FBR website.",
+  },
+  {
+    q: "Do freelancers pay income tax in Pakistan?",
+    a: "Freelance earnings are generally business income and belong in your tax return. A bank may deduct tax on payments from abroad. How it is treated depends on the type of work and how you are paid.",
+  },
+  {
+    q: "Do I need a tax consultant to file a return?",
+    a: "No law requires one for a simple return. You can file yourself on IRIS. Advice helps with business income, foreign income, property sales or an FBR notice.",
+  },
+  {
+    q: "Is my CNIC my NTN?",
+    a: "For individuals, the FBR uses the CNIC number as the registration number. You still need to register on IRIS before you can file.",
+  },
+];

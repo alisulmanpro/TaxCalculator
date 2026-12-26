@@ -12,6 +12,7 @@ const icons: Record<PageKey, IconName> = {
   multiYear: "calendarRange",
   slabs: "table",
   guides: "book",
+  guideSystem: "globe",
   guideSlabs: "chart",
   guideDeductions: "receipt",
   guideFiling: "fileCheck",

@@ -202,7 +202,7 @@ export default function IncomeTaxSlabsPage() {
       />
       <LegalDocument sections={sections} label="Income tax slabs" numbered={false} />
       <RelatedNews path={pages.slabs.path} />
-      <RelatedPages keys={["home", "multiYear", "news", "guideSlabs", "faqs"]} sources />
+      <RelatedPages keys={["home", "multiYear", "news", "guideSystem", "guideSlabs", "faqs"]} sources />
       <CtaBand
         title="See what these slabs mean for your salary"
         text="Enter your monthly salary and the calculator applies the right slabs for the year you choose."

@@ -228,7 +228,8 @@ const sections: DocSection[] = [
         </ul>
         <p>
           New to slabs? First read <Link href={pages.guideSlabs.path}>how income tax slabs work</Link>, or check this year’s{" "}
-          <Link href={pages.slabs.path}>income tax slabs</Link>.
+          <Link href={pages.slabs.path}>income tax slabs</Link>. For the basics, see{" "}
+          <Link href={pages.guideSystem.path}>how the tax system works</Link>.
         </p>
       </>
     ),
@@ -733,7 +734,7 @@ export default function TaxDeductionsAndCreditsPage() {
       </section>
 
       <RelatedNews path={pages.guideDeductions.path} />
-      <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />
+      <RelatedPages keys={["guideSystem", "guideSlabs", "guideFiling", "home", "faqs"]} sources />
       <CtaBand title="Start with your tax estimate" text="See the tax on your salary first, then check which reliefs you can claim.">
         <Link className="ft-cta-button" href="/">
           Open the calculator

@@ -125,12 +125,12 @@ function Slabs() {
   );
 }
 
-/* ── Tax guides: three guides on a shelf ── */
+/* ── Tax guides: four guides on a shelf ── */
 function Guides() {
   return (
     <>
       <rect x="30" y="186" width="212" height="10" rx="5" fill={edge} />
-      <g>
+      <g transform="translate(-22 0)">
         <rect x="56" y="66" width="44" height="120" rx="8" fill={paper} />
         <rect x="56" y="84" width="44" height="12" fill={green} />
         <Lines x={66} y={112} widths={[24, 18]} gap={13} />
@@ -138,7 +138,7 @@ function Guides() {
           1
         </Label>
       </g>
-      <g>
+      <g transform="translate(-22 0)">
         <rect x="106" y="46" width="46" height="140" rx="8" fill={amber} />
         <rect x="106" y="66" width="46" height="12" fill={brown} />
         <Lines x={116} y={96} widths={[26, 20]} gap={13} fill="#fff1de" />
@@ -146,17 +146,55 @@ function Guides() {
           2
         </Label>
       </g>
-      <g transform="rotate(14 190 186)">
+      <g>
+        <rect x="136" y="58" width="44" height="128" rx="8" fill={green} stroke={edge} strokeWidth="2" />
+        <rect x="136" y="78" width="44" height="12" fill={mint} />
+        <Lines x={146} y={106} widths={[24, 18]} gap={13} fill={edge} />
+        <Label x={158} y={170} size={15}>
+          3
+        </Label>
+      </g>
+      <g transform="translate(20 0) rotate(14 190 186)">
         <rect x="164" y="74" width="42" height="112" rx="8" fill={forest} stroke={edge} strokeWidth="2" />
         <rect x="164" y="92" width="42" height="11" fill={mint} />
         <Lines x={174} y={118} widths={[22, 16]} gap={13} fill={edge} />
         <Label x={185} y={170} size={15}>
-          3
+          4
         </Label>
       </g>
-      <path className="page-art-pop" d="M121 46v44l8-8l8 8V46z" fill={orange} />
+      <path className="page-art-pop" d="M99 46v44l8-8l8 8V46z" fill={orange} />
       <Badge x={212} y={58}>
         <path d="M200 52c6-3 9-2 12 1c3-3 6-4 12-1v15c-6-3-9-2-12 1c-3-3-6-4-12-1zM212 53v15" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" />
+      </Badge>
+    </>
+  );
+}
+
+/* ── The tax system: one authority, the places the money comes from ── */
+function GuideSystem() {
+  return (
+    <>
+      <path d="M135 96v26M55 150v-28h160v28M135 122v28" fill="none" stroke={mint} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M92 44l43-24l43 24z" fill={orange} />
+      <rect x="96" y="48" width="78" height="8" rx="3" fill={paper} />
+      {[104, 122, 140, 158].map((x) => (
+        <rect key={x} x={x} y="59" width="8" height="24" rx="2" fill={paper} />
+      ))}
+      <rect x="92" y="86" width="86" height="8" rx="3" fill={paper} />
+      {[22, 102, 182].map((x) => (
+        <rect key={x} x={x} y="150" width="66" height="52" rx="12" fill={paper} />
+      ))}
+      <rect x="39" y="164" width="32" height="24" rx="5" fill={green} />
+      <rect x="57" y="171" width="18" height="10" rx="3" fill={amber} />
+      <path d="M118 176l17-15l17 15v14h-34z" fill={green} />
+      <circle cx="215" cy="176" r="16" fill={green} />
+      <Label x={215} y={181} size={13}>
+        Rs
+      </Label>
+      <Badge x={216} y={56}>
+        <Label x={216} y={65} size={24}>
+          %
+        </Label>
       </Badge>
     </>
   );
@@ -433,6 +471,7 @@ const drawings = {
   multiYear: MultiYear,
   slabs: Slabs,
   guides: Guides,
+  guideSystem: GuideSystem,
   guideSlabs: GuideSlabs,
   guideDeductions: Deductions,
   guideFiling: Filing,

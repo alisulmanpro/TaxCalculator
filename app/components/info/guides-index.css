@@ -1,99 +1,99 @@
 /* Tax Guides index (/tax-guides): the reading path, the FY panel and the popular questions. */
 
-/* ── Start here: three guides in reading order ── */
-.tg-path {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 18px;
+/* ── Start here: the guides as picture cards, in reading order ── */
+.tg-path-head {
+  margin-bottom: 18px;
 }
 .tg-path-head p {
+  max-width: 65ch;
   margin: 8px 0 0;
   color: var(--ft-muted);
   line-height: 1.65;
 }
-.tg-steps {
+.ft-page .tg-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.ft-page .tg-cards > li {
+  display: grid;
+  margin: 0;
+}
+.ft-page .tg-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid #c9ddd1;
   border-radius: 14px;
   background: #fff;
   overflow: hidden;
-}
-.tg-steps li {
-  position: relative;
-}
-.tg-steps li + li {
-  border-top: 1px solid var(--ft-line);
-}
-/* The line that joins one number to the next. */
-.tg-steps li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 54px;
-  bottom: -16px;
-  left: 31px;
-  border-left: 2px dashed #a9cbb9;
-  pointer-events: none;
-}
-.ft-page .tg-step {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  align-items: start;
-  gap: 8px 14px;
-  padding: 16px;
   color: var(--ft-text);
   text-decoration: none;
 }
-.tg-step-num {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid var(--ft-green);
-  border-radius: 50%;
-  background: #fff;
+.tg-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  background: #0b4533;
+}
+.tg-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+}
+.tg-card-step {
   color: var(--ft-green);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.ft-page .tg-step h3 {
-  margin: 3px 0 4px;
-  font-size: 1.0625rem;
+.ft-page .tg-card h3 {
+  margin: 0;
+  font-size: 1.1875rem;
 }
-.tg-step p {
+.tg-card p {
   margin: 0;
   color: var(--ft-muted);
   font-size: 15px;
   line-height: 1.6;
 }
-.tg-step-go {
-  grid-column: 2;
-  justify-self: start;
-  padding: 6px 12px;
+.tg-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 7px 14px;
   border: 1px solid #c3dccf;
   border-radius: 999px;
   color: var(--ft-green);
   font-size: 14px;
   font-weight: 700;
-  white-space: nowrap;
 }
-/* A row is a link: it fills with green (mouse and keyboard). */
-.ft-page .tg-step:focus-visible {
-  outline-offset: -4px;
+.ft-page .tg-card:focus-visible,
+.ft-page .tg-card:hover {
+  border-color: var(--ft-green);
+}
+.ft-page .tg-card:is(:hover, :focus-visible) .tg-card-go {
   background: var(--ft-green);
-}
-.ft-page .tg-step:focus-visible :is(h3, p, .tg-step-go) {
   color: #fff;
 }
-@media (hover: hover) {
-  .ft-page .tg-step:hover {
-    background: var(--ft-green);
+@media (min-width: 680px) {
+  .ft-page .tg-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
-  .ft-page .tg-step:hover :is(h3, p, .tg-step-go) {
-    color: #fff;
+}
+@media (min-width: 1100px) {
+  .ft-page .tg-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
@@ -274,13 +274,6 @@
     justify-content: space-between;
     gap: 2px 16px;
   }
-  .ft-page .tg-step {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-  }
-  .tg-step-go {
-    grid-column: 3;
-    align-self: center;
-  }
 }
 @media (min-width: 760px) {
   .tg-faq {
@@ -288,10 +281,6 @@
   }
 }
 @media (min-width: 900px) {
-  .tg-path {
-    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
-    gap: 36px;
-  }
   .tg-glance {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 48px;
@@ -316,8 +305,8 @@
 
 /* One short fade when a question opens. Nothing moves on hover. */
 @media (prefers-reduced-motion: no-preference) {
-  .ft-page .tg-step,
-  .tg-step :is(h3, p, .tg-step-go),
+  .ft-page .tg-card,
+  .tg-card-go,
   .tg-faq summary {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   }

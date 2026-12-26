@@ -59,6 +59,10 @@ const sections: DocSection[] = [
           in which it ends, so 1 July 2026 to 30 June 2027 is tax year 2027.
         </p>
         <p>
+          For the bigger picture, such as who collects tax and who must file, read{" "}
+          <Link href="/tax-guides/understanding-tax-system">understanding the tax system in Pakistan</Link>.
+        </p>
+        <p>
           Slabs are set by each year’s Finance Act and can change from one fiscal year to the next. Choose the right
           year before reading a rate or using a calculator.
         </p>
@@ -187,7 +191,7 @@ export default function IncomeTaxSlabsGuidePage() {
       />
       <LegalDocument sections={sections} label="Income tax slabs and system" />
       <RelatedNews path={pages.guideSlabs.path} />
-      <RelatedPages keys={["slabs", "home", "guideDeductions", "guideFiling"]} sources />
+      <RelatedPages keys={["slabs", "home", "guideSystem", "guideDeductions", "guideFiling", "faqs"]} sources />
       <CtaBand title="Try it with your own salary" text="The salary tax calculator shows your tax slab by slab, and your take-home pay.">
         <Link className="ft-cta-button" href="/">
           Open the calculator

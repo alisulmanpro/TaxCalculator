@@ -426,7 +426,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <RelatedPages keys={["guideSlabs", "guideDeductions", "guideFiling", "faqs"]} />
+      <RelatedPages keys={["guideSystem", "guideSlabs", "guideDeductions", "guideFiling", "faqs"]} />
       <CtaBand
         title="Start Understanding Your Income Tax Today"
         text="Choose a calculator that matches your needs and explore your estimated tax and take-home salary."

@@ -10,6 +10,8 @@
 # Logos: browsers may reuse them for a day, then refresh in the background.
 /logo-header.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/guides/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /sources/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

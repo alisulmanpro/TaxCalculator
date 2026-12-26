@@ -4,12 +4,13 @@ import { Icon, type IconName } from "@/app/components/info/icons";
 import { pages, type PageKey } from "@/lib/site";
 
 /*
- * Links from a calculator page to the explanations behind it: the slab tables, the three guides, the tax FAQs and
+ * Links from a calculator page to the explanations behind it: the slab tables, the four guides, the tax FAQs and
  * how the site keeps its information accurate. Names and descriptions come from lib/site.ts.
  */
 
 const links: { key: PageKey; icon: IconName }[] = [
   { key: "slabs", icon: "table" },
+  { key: "guideSystem", icon: "globe" },
   { key: "guideSlabs", icon: "chart" },
   { key: "guideDeductions", icon: "receipt" },
   { key: "guideFiling", icon: "fileCheck" },
