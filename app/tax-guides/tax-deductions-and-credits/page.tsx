@@ -734,7 +734,7 @@ export default function TaxDeductionsAndCreditsPage() {
       </section>
 
       <RelatedNews path={pages.guideDeductions.path} />
-      <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />
+      <RelatedPages keys={["guideSystem", "guideSlabs", "guideFiling", "home", "faqs"]} sources />
       <CtaBand title="Start with your tax estimate" text="See the tax on your salary first, then check which reliefs you can claim.">
         <Link className="ft-cta-button" href="/">
           Open the calculator

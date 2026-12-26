@@ -105,18 +105,24 @@ Calculator keywords stay with `/` and filing keywords with the filing guide; thi
 
 ## `/tax-guides/understanding-tax-system`
 
-Intent: informational (the big picture). Volumes not measured (no keyword tool access).
+The hub for "how tax works". Volumes and difficulty are **not measured** (the Semrush account has no API units, the
+Ahrefs plan does not allow it). "Long-tail" below means a narrow phrase expected to be easier, not a measured score.
 
-| Keyword | Where it is answered |
-| --- | --- |
-| tax system in Pakistan | title, H1, overview answer |
-| how does tax work in Pakistan | "How does the tax system in Pakistan work?" |
-| who collects tax in Pakistan / FBR tax system | #who-collects |
-| direct and indirect taxes in Pakistan | #who-collects |
-| tax year in Pakistan | #tax-year |
-| tax resident in Pakistan / 183 days rule | #residency |
-| heads of income / types of taxable income | #income-heads |
-| withholding tax / tax deducted at source | #at-source |
-| who needs to file a tax return | #who-files (full list stays on the filing guide) |
+| Cluster | Keywords (long-tail in italics) | Intent | Where it is answered |
+| --- | --- | --- | --- |
+| How the system works | tax system in Pakistan, *how does tax work in Pakistan*, FBR tax system | Informational | title, H1, overview, #who-collects |
+| Types of tax | types of taxes in Pakistan, *direct and indirect taxes in Pakistan*, *who collects sales tax on services* | Informational | #tax-types |
+| Year and residency | tax year in Pakistan, *tax year 2027 meaning*, tax resident in Pakistan, *183 days rule Pakistan* | Informational | #tax-year, #residency |
+| Income and deduction | heads of income, types of taxable income, withholding tax in Pakistan | Informational | #income-heads, #at-source |
+| My situation | *tax for freelancers in Pakistan*, *tax for overseas Pakistanis*, *do freelancers pay tax* | Informational | #your-situation, FAQs |
+| Terms | *what is NTN*, *IRIS meaning*, *ATL meaning*, *adjustable vs final tax* | Informational | #terms |
+| Official places | FBR IRIS login, FBR helpline number, Active Taxpayers List | Navigational | #tasks |
+| Doing a task | calculate salary tax, register NTN, file income tax return, *how to check filer status* | Transactional | #tasks, linking to the owner page |
+| Choosing help | tax calculator Pakistan, *do I need a tax consultant*, *file tax return yourself* | Commercial | #get-help, FAQs |
 
-Not owned here: slab tables (`/income-tax-slabs`), how slabs work (`/tax-guides/income-tax-slabs`), filing steps (filing guide).
+Owner pages keep their own keywords: calculator phrases stay with `/`, slab tables with `/income-tax-slabs`, how slabs
+work with `/tax-guides/income-tax-slabs`, and filing steps and filer status with the filing guide. This page links to them.
+
+Competitor comparison (mytaxcalculator.pk, same topic, read 26 Dec 2026): it covers FBR and provinces, tax year,
+residency, income types, rates, an example, who files and due dates. This page covers those and adds types of tax,
+a table by taxpayer type, task links, help options, a word list and FAQs.

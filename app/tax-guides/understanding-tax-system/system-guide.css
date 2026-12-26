@@ -212,3 +212,76 @@
   flex: none;
   margin-right: 0;
 }
+
+.ft-page .sg-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.ft-page .sg-terms > div {
+  padding: 14px 16px;
+  border: 1px solid #cfe3d9;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ft-page .sg-terms dt {
+  margin-bottom: 4px;
+  font-weight: 800;
+  color: #0a3f30;
+}
+
+.ft-page .sg-terms dd {
+  margin: 0;
+}
+
+/* On phones each row becomes a small card, so nothing has to be scrolled sideways. */
+@media (max-width: 600px) {
+  .ft-page .sg-table table,
+  .ft-page .sg-table tbody,
+  .ft-page .sg-table tr,
+  .ft-page .sg-table th[scope="row"],
+  .ft-page .sg-table td {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+
+  .ft-page .sg-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ft-page .sg-table tr + tr {
+    border-top: 2px solid #cfe3d9;
+  }
+
+  .ft-page .sg-table th[scope="row"],
+  .ft-page .sg-table td {
+    border: 0;
+    padding: 6px 14px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .ft-page .sg-table th[scope="row"] {
+    padding-top: 12px;
+  }
+
+  .ft-page .sg-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0a3f30;
+  }
+
+  .ft-page .sg-table tr {
+    padding-bottom: 8px;
+  }
+}

@@ -191,7 +191,7 @@ export default function IncomeTaxSlabsGuidePage() {
       />
       <LegalDocument sections={sections} label="Income tax slabs and system" />
       <RelatedNews path={pages.guideSlabs.path} />
-      <RelatedPages keys={["slabs", "home", "guideDeductions", "guideFiling"]} sources />
+      <RelatedPages keys={["slabs", "home", "guideSystem", "guideDeductions", "guideFiling", "faqs"]} sources />
       <CtaBand title="Try it with your own salary" text="The salary tax calculator shows your tax slab by slab, and your take-home pay.">
         <Link className="ft-cta-button" href="/">
           Open the calculator

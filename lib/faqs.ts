@@ -389,6 +389,22 @@ export const systemFaqs: Faq[] = [
     a: "Deduction of tax is not the same as filing. If you fall under section 114, for example your taxable income is above the tax-free limit, you need to file a return.",
   },
   {
+    q: "What is the difference between direct and indirect tax?",
+    a: "A direct tax is charged on you or what you own, such as income tax on your salary. An indirect tax is included in a price, such as sales tax on goods.",
+  },
+  {
+    q: "How can I check if I am a filer?",
+    a: "Send ATL, a space and your 13-digit CNIC without dashes by SMS to 9966, or check the Active Taxpayers List on the FBR website.",
+  },
+  {
+    q: "Do freelancers pay income tax in Pakistan?",
+    a: "Freelance earnings are generally business income and belong in your tax return. A bank may deduct tax on payments from abroad. How it is treated depends on the type of work and how you are paid.",
+  },
+  {
+    q: "Do I need a tax consultant to file a return?",
+    a: "No law requires one for a simple return. You can file yourself on IRIS. Advice helps with business income, foreign income, property sales or an FBR notice.",
+  },
+  {
     q: "Is my CNIC my NTN?",
     a: "For individuals, the FBR uses the CNIC number as the registration number. You still need to register on IRIS before you can file.",
   },

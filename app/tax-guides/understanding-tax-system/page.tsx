@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import JsonLd from "@/app/components/seo/JsonLd";
 import GuideDisclaimer from "@/app/components/info/GuideDisclaimer";
 import { ShareButton } from "@/app/components/info/GuideActions";
@@ -84,6 +84,59 @@ const WHO_FILES = [
 
 /** Where each stream starts across the drawing (560 wide) and where it lands in the pool. */
 const STREAMS = [56, 168, 280, 392, 504];
+
+const TAX_TYPES = [
+  ["Income tax", "Salary, business and other income", "FBR", "Direct"],
+  ["Agricultural income tax", "Farm income", "Provinces", "Direct"],
+  ["Sales tax on goods", "Goods you buy", "FBR", "Indirect"],
+  ["Sales tax on services", "Services such as restaurants", "Provinces", "Indirect"],
+  ["Customs duty", "Imported goods", "FBR", "Indirect"],
+  ["Federal excise duty", "Selected goods and services", "FBR", "Indirect"],
+  ["Urban property tax", "Buildings and land in cities", "Provinces", "Direct"],
+  ["Motor vehicle tax", "Owning a vehicle", "Provinces", "Direct"],
+];
+
+const TERMS = [
+  ["FBR", "Federal Board of Revenue, the federal tax authority."],
+  ["IRIS", "The FBR’s online portal for registration and returns."],
+  ["NTN", "National Tax Number, your tax registration number."],
+  ["ATL", "Active Taxpayers List. People on it are often called filers."],
+  ["Withholding tax", "Tax taken at source, before the money reaches you or while you pay."],
+  ["Adjustable tax", "Tax already paid that you can subtract from your final bill."],
+  ["Final tax", "Tax that settles the matter for that income."],
+  ["Wealth statement", "A list of your assets and debts, filed with your details of spending."],
+];
+
+function FactTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  return (
+    <div className="ft-table-wrap fr-table sg-table">
+      <table>
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            {head.map((cell) => (
+              <th key={cell} scope="col">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, index) => (
+            <tr key={index}>
+              <th scope="row">{row[0]}</th>
+              {row.slice(1).map((cell, column) => (
+                <td key={column} data-label={head[column + 1]}>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function Streams() {
   return (
@@ -181,11 +234,22 @@ const sections: DocSection[] = [
           The main law for income tax is the Income Tax Ordinance, 2001. The yearly Finance Act changes its rates and rules.
           Farm income is exempt from federal income tax under section 41, because the provinces tax it.
         </p>
-        <h3>Direct and indirect taxes</h3>
+      </>
+    ),
+  },
+  {
+    id: "tax-types",
+    icon: "table",
+    title: "Types of taxes in Pakistan: direct and indirect",
+    navTitle: "Types of tax",
+    body: (
+      <>
         <p>
-          A <strong>direct tax</strong> is charged on you, such as income tax on your salary. An <strong>indirect tax</strong>{" "}
-          is built into a price, such as sales tax on goods you buy.
+          A <strong>direct tax</strong> is charged on you or what you own, such as income tax on your salary. An{" "}
+          <strong>indirect tax</strong> is built into a price, such as sales tax on goods you buy.
         </p>
+        <FactTable caption="Main taxes in Pakistan" head={["Tax", "Charged on", "Collected by", "Type"]} rows={TAX_TYPES} />
+        <p>In Islamabad Capital Territory, the FBR collects the sales tax on services.</p>
       </>
     ),
   },
@@ -322,6 +386,63 @@ const sections: DocSection[] = [
     ),
   },
   {
+    id: "your-situation",
+    icon: "user",
+    title: "Tax for salaried people, freelancers, business owners and overseas Pakistanis",
+    navTitle: "Your situation",
+    body: (
+      <>
+        <p>The same law applies to everyone, but tax reaches you in a different way.</p>
+        <FactTable
+          caption="How tax usually works for different people"
+          head={["You are", "Your income is usually", "How tax is usually collected", "Read next"]}
+          rows={[
+            [
+              "Salaried",
+              "Salary",
+              "Your employer deducts it every month",
+              <Link key="l" href={pages.slabs.path}>
+                Salary tax slabs
+              </Link>,
+            ],
+            [
+              "Freelancer",
+              "Business income",
+              "A bank may deduct tax on payments from abroad; you report the income in your return",
+              <Link key="l" href={`${pages.guideFiling.path}#your-case`}>
+                Filing for freelancers
+              </Link>,
+            ],
+            [
+              "Shop or business owner",
+              "Business income",
+              "Tax at source and advance tax, then the balance with your return",
+              <Link key="l" href={`${pages.guideFiling.path}#your-case`}>
+                Filing for business owners
+              </Link>,
+            ],
+            [
+              "Landlord",
+              "Income from property",
+              "Some tenants deduct it; you report the rent in your return",
+              <Link key="l" href={`${pages.guideDeductions.path}#adjustable-tax`}>
+                Tax you can adjust
+              </Link>,
+            ],
+            [
+              "Overseas Pakistani",
+              "Pakistan-source income",
+              "Often deducted at source; residency decides what else counts",
+              <a key="l" href="#residency">
+                Residency test
+              </a>,
+            ],
+          ]}
+        />
+      </>
+    ),
+  },
+  {
     id: "at-source",
     icon: "receipt",
     title: "What is tax deducted at source?",
@@ -407,6 +528,102 @@ const sections: DocSection[] = [
           </p>
         </Callout>
       </>
+    ),
+  },
+  {
+    id: "tasks",
+    icon: "send",
+    title: "Register, file and check your filer status: where to go",
+    navTitle: "Common tasks",
+    body: (
+      <>
+        <FactTable
+          caption="Common tax tasks and where to do them"
+          head={["What you want to do", "Where to do it"]}
+          rows={[
+            [
+              "Calculate your salary tax",
+              <Link key="l" href={pages.home.path}>
+                Salary tax calculator
+              </Link>,
+            ],
+            [
+              "Compare tax across years",
+              <Link key="l" href={pages.multiYear.path}>
+                Multi-year tax calculator
+              </Link>,
+            ],
+            [
+              "Register on FBR IRIS and get your NTN",
+              <Link key="l" href={`${pages.guideFiling.path}#register`}>
+                IRIS registration steps
+              </Link>,
+            ],
+            [
+              "File your income tax return",
+              <Link key="l" href={`${pages.guideFiling.path}#complete`}>
+                Return filing step by step
+              </Link>,
+            ],
+            [
+              "Check your filer status",
+              <span key="s">
+                SMS <strong>ATL</strong>, a space and your 13-digit CNIC to <strong>9966</strong>, or use the{" "}
+                <ExternalLink href={filingLinks.atl}>FBR Active Taxpayers List</ExternalLink>
+              </span>,
+            ],
+            [
+              "Log in to IRIS",
+              <ExternalLink key="l" href={filingLinks.iris}>
+                Official FBR IRIS portal
+              </ExternalLink>,
+            ],
+            [
+              "Contact the FBR",
+              <span key="s">
+                Helpline <a href="tel:+9251111772772">051 111 772 772</a> or{" "}
+                <a href="mailto:helpline@fbr.gov.pk">helpline@fbr.gov.pk</a>
+              </span>,
+            ],
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: "get-help",
+    icon: "help",
+    title: "Calculator, IRIS or a tax consultant: which do you need?",
+    navTitle: "Which help",
+    body: (
+      <>
+        <FactTable
+          caption="Three ways to deal with your tax"
+          head={["Option", "Good for", "What it does not do"]}
+          rows={[
+            ["A free online tax calculator", "A quick estimate of salary tax and take-home pay", "It does not file a return or give advice"],
+            ["Filing yourself on IRIS", "A simple case, such as one salary and few assets", "Nobody checks your entries before you submit"],
+            ["A tax consultant", "Business income, foreign income, property sales or an FBR notice", "It is a paid service; check their experience first"],
+          ]}
+        />
+        <p>FindTaxCalculator gives free estimates and guides. We do not file returns or sell tax services.</p>
+      </>
+    ),
+  },
+  {
+    id: "terms",
+    icon: "book",
+    title: "Tax words in simple English",
+    navTitle: "Tax words",
+    body: (
+      <dl className="sg-terms">
+        {TERMS.map(([term, meaning]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{meaning}</dd>
+          </div>
+        ))}
+      </dl>
     ),
   },
   {

@@ -56,7 +56,7 @@ export default function FaqsPage() {
         </p>
       </div>
       <RelatedNews path={pages.faqs.path} panel />
-      <RelatedPages keys={["home", "multiYear", "guideSlabs", "guideFiling"]} sources />
+      <RelatedPages keys={["home", "multiYear", "guideSystem", "guideSlabs", "guideDeductions", "guideFiling"]} sources />
       <CtaBand title="Still have a question?" text="Send us an email and tell us which calculator and fiscal year you are using.">
         <Link className="ft-cta-button" href="/contact">
           Contact Us
