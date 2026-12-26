@@ -22,7 +22,12 @@ import "@/app/components/info/guides-index.css";
 export const metadata: Metadata = pageMetadata("guides");
 
 /** In reading order. */
-const guides: PageKey[] = ["guideSlabs", "guideDeductions", "guideFiling"];
+const guides: { key: PageKey; image: string; alt: string }[] = [
+  { key: "guideSystem", image: "/guides/tax-system.svg", alt: "A tax authority building linked to salary, property, business and money income" },
+  { key: "guideSlabs", image: "/guides/tax-slabs.svg", alt: "Rising steps that show income tax slabs" },
+  { key: "guideDeductions", image: "/guides/tax-deductions.svg", alt: "A receipt and a shield with a minus sign for tax deductions" },
+  { key: "guideFiling", image: "/guides/tax-filing.svg", alt: "An online tax return form with ticked steps" },
+];
 
 const percent = (rate: number) => `${Math.round(rate * 100)}%`;
 
@@ -53,30 +58,34 @@ export default function TaxGuidesPage() {
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
         features={[
-          { icon: "book", label: "Three guides" },
+          { icon: "book", label: "Four guides" },
           { icon: "shield", label: "Official sources linked" },
           { icon: "check", label: "Free to use" },
         ]}
       />
 
       <section className="ft-band" aria-labelledby="start-here">
-        <div className="ft-wrap tg-path">
+        <div className="ft-wrap">
           <div className="tg-path-head">
             <h2 id="start-here">Start Here</h2>
-            <p>Three guides for anyone who earns a salary in Pakistan. Read them in this order or pick the one you need.</p>
+            <p>Four guides for anyone who earns a salary in Pakistan. Read them in this order or pick the one you need.</p>
           </div>
-          <ol className="tg-steps">
-            {guides.map((key, index) => (
+          <ol className="tg-cards">
+            {guides.map(({ key, image, alt }, index) => (
               <li key={key}>
-                <Link className="tg-step" href={pages[key].path}>
-                  <span className="tg-step-num" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <div className="tg-step-text">
+                <Link className="tg-card" href={pages[key].path}>
+                  {/* Small SVG files: no image optimiser is needed. The first row is not lazy, it is near the top. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={image} alt={alt} width={640} height={320} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+                  <span className="tg-card-body">
+                    <span className="tg-card-step">Step {index + 1}</span>
                     <h3 id={key}>{pages[key].navLabel}</h3>
                     <p>{pages[key].lead}</p>
-                  </div>
-                  <span className="tg-step-go">Read guide</span>
+                    <span className="tg-card-go">
+                      Read guide
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
                 </Link>
               </li>
             ))}

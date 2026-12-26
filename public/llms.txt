@@ -13,7 +13,8 @@ The calculators run in the visitor's browser and need no account. They apply the
 
 - [Income Tax Slabs](https://findtaxcalculator.com/income-tax-slabs): the slab rates and income bands the calculators apply, for each fiscal year, the tax-free limit and what changed in 2026–27.
 - [Tax News](https://findtaxcalculator.com/tax-news): short summaries of FBR and salary tax updates, each with its source.
-- [Tax Guides](https://findtaxcalculator.com/tax-guides): the three guides below as a reading path, with FY 2026–27 facts at a glance and official links.
+- [Tax Guides](https://findtaxcalculator.com/tax-guides): the four guides below as a reading path, with FY 2026–27 facts at a glance and official links.
+- [Understanding the Tax System in Pakistan](https://findtaxcalculator.com/tax-guides/understanding-tax-system): who collects tax (FBR and provinces), the tax year, residency, the five heads of income, tax deducted at source, who must file and key dates.
 - [Income Tax Slabs and System Explained](https://findtaxcalculator.com/tax-guides/income-tax-slabs): how progressive slabs turn a salary into a tax figure, with a worked example.
 - [Tax Deductions and Credits](https://findtaxcalculator.com/tax-guides/tax-deductions-and-credits): how deductions, credits and exemptions differ.
 - [How to File an Income Tax Return in Pakistan](https://findtaxcalculator.com/tax-guides/filing-your-tax-return): who must file, documents, IRIS registration, the return and wealth statement step by step, payment through PSID, filer status (ATL), the 30 September due date, the Tax Year 2026 extension to 31 October 2026 and what late filers can do.

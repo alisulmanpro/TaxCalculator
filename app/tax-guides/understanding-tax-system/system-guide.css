@@ -1,0 +1,214 @@
+/* Diagrams of the tax system guide (.sg- classes). The rest of its design is filing-guide.css (.fr-). */
+
+/* ── Who collects tax: one country, two levels of government ── */
+.sg-tree {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  margin: 18px 0 0;
+}
+.sg-root {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ft-forest);
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+}
+.sg-fork {
+  display: none;
+  width: 100%;
+  height: 34px;
+}
+.sg-branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+}
+.ft-page .sg-branch {
+  padding: 16px;
+  border: 1px solid #bfdacb;
+  border-top: 5px solid var(--ft-green);
+  border-radius: 14px;
+  background: #fff;
+}
+.ft-page .sg-branch[data-level="province"] {
+  border-color: #ecd2ae;
+  border-top-color: #b35f00;
+}
+.ft-page .sg-branch h3 {
+  margin: 0 0 4px;
+}
+.ft-page .sg-branch p {
+  margin: 0;
+  color: var(--ft-muted);
+  font-size: 15px;
+}
+.ft-page .sg-branch ul {
+  margin: 10px 0 0;
+}
+@media (min-width: 640px) {
+  .sg-fork {
+    display: block;
+  }
+  .sg-branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+}
+
+/* ── Dated steps on a line: the tax year and what follows it ── */
+.ft-page .sg-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .sg-line > li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  margin: 0;
+}
+.ft-page .sg-line > li::before {
+  content: none;
+}
+.sg-dot {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ft-green);
+  color: #fff;
+}
+.sg-line li:last-child .sg-dot {
+  background: #9a4f00;
+}
+.sg-line strong {
+  color: var(--ft-heading);
+}
+.sg-line small {
+  color: var(--ft-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 760px) {
+  .ft-page .sg-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ft-page .sg-line > li {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
+    gap: 6px;
+    text-align: center;
+  }
+  /* The line from one date to the next. */
+  .ft-page .sg-line > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: calc(50% + 30px);
+    width: calc(100% - 46px);
+    border-top: 3px dashed #a9cbb9;
+  }
+  .sg-dot {
+    grid-row: auto;
+  }
+}
+
+/* ── Five heads of income flowing into one figure ── */
+.sg-streams {
+  margin: 18px 0 0;
+}
+.sg-streams svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+.sg-streams figcaption {
+  margin-top: 6px;
+  color: var(--ft-muted);
+  font-size: 14px;
+  text-align: center;
+}
+.ft-page .sg-heads .sg-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--ft-forest);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ── Salaried rates: one bar for each slab ── */
+.sg-ladder {
+  margin: 18px 0 0;
+  padding: 16px 12px 10px;
+  border: 1px solid var(--ft-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.sg-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 180px;
+}
+.sg-bars span {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  /* 28px for the zero rate, then 4px for each point. */
+  height: calc(28px + var(--rate) * 400px);
+  padding-top: 5px;
+  border-radius: 6px 6px 0 0;
+  background: var(--ft-tint);
+  color: var(--ft-heading);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.sg-bars span:last-child {
+  background: var(--ft-forest);
+  color: #fff;
+}
+.sg-ladder figcaption {
+  margin-top: 8px;
+  color: var(--ft-muted);
+  font-size: 14px;
+  text-align: center;
+}
+@media print {
+  .sg-bars span,
+  .sg-root,
+  .sg-dot {
+    print-color-adjust: exact;
+  }
+}
+
+/* The head cards have a number, not an icon: the title takes the whole row. */
+.ft-page .sg-heads h3 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ft-page .sg-heads .sg-num {
+  flex: none;
+  margin-right: 0;
+}

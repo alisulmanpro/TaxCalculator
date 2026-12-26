@@ -228,7 +228,8 @@ const sections: DocSection[] = [
         </ul>
         <p>
           New to slabs? First read <Link href={pages.guideSlabs.path}>how income tax slabs work</Link>, or check this year’s{" "}
-          <Link href={pages.slabs.path}>income tax slabs</Link>.
+          <Link href={pages.slabs.path}>income tax slabs</Link>. For the basics, see{" "}
+          <Link href={pages.guideSystem.path}>how the tax system works</Link>.
         </p>
       </>
     ),

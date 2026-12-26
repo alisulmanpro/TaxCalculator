@@ -14,6 +14,7 @@ list's own, not measured data.
 | `/tax-news` | What changed recently | Pakistan tax news |
 | `/faqs` | General tax questions | Pakistan income tax FAQ |
 | `/tax-guides/income-tax-slabs` | Understand how progressive slabs work | how income tax slabs work in Pakistan |
+| `/tax-guides/understanding-tax-system` | Understand how Pakistan's tax system works | tax system in Pakistan |
 | `/tax-guides/filing-your-tax-return` | File a return on FBR IRIS | how to file income tax return in Pakistan |
 | `/tax-guides/tax-deductions-and-credits` | Learn which reliefs cut salary tax | tax deductions in Pakistan |
 
@@ -101,3 +102,21 @@ Calculator keywords stay with `/` and filing keywords with the filing guide; thi
 - The multi-year calculator accepts dates from **1 July 2024 to 30 June 2027** only. Older years (back to 2020–21) are
   on the single-year calculator and the slab page.
 - Salary periods cannot overlap, so two jobs held at the same time are entered as one combined salary.
+
+## `/tax-guides/understanding-tax-system`
+
+Intent: informational (the big picture). Volumes not measured (no keyword tool access).
+
+| Keyword | Where it is answered |
+| --- | --- |
+| tax system in Pakistan | title, H1, overview answer |
+| how does tax work in Pakistan | "How does the tax system in Pakistan work?" |
+| who collects tax in Pakistan / FBR tax system | #who-collects |
+| direct and indirect taxes in Pakistan | #who-collects |
+| tax year in Pakistan | #tax-year |
+| tax resident in Pakistan / 183 days rule | #residency |
+| heads of income / types of taxable income | #income-heads |
+| withholding tax / tax deducted at source | #at-source |
+| who needs to file a tax return | #who-files (full list stays on the filing guide) |
+
+Not owned here: slab tables (`/income-tax-slabs`), how slabs work (`/tax-guides/income-tax-slabs`), filing steps (filing guide).

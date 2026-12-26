@@ -23,9 +23,10 @@ export const pageDates = {
   contact: "2026-12-09",
   faqs: "2026-12-10",
   slabs: "2026-12-10",
-  guides: "2026-12-09",
-  guideSlabs: "2026-12-10",
-  guideDeductions: "2026-12-25",
+  guides: "2026-12-26",
+  guideSystem: "2026-12-26",
+  guideSlabs: "2026-12-26",
+  guideDeductions: "2026-12-26",
   guideFiling: "2026-12-13",
   news: "2026-12-09",
   sitemap: "2026-12-08",
@@ -98,6 +99,7 @@ export type PageKey =
   | "multiYear"
   | "slabs"
   | "guides"
+  | "guideSystem"
   | "guideSlabs"
   | "guideDeductions"
   | "guideFiling"
@@ -207,13 +209,32 @@ export const pages: Record<PageKey, PageSeo> = {
     title: "Pakistan Tax Guides: Slabs, Deductions and Filing",
     absoluteTitle: true,
     description:
-      "Plain-English income tax guides for salaried people in Pakistan: how slabs work, deductions and credits, and filing your return, with official FBR links.",
+      "Plain-English income tax guides for salaried people in Pakistan: the tax system, how slabs work, deductions and credits, and filing your return.",
     h1: "Pakistan Tax Guides",
     lead: "Practical, plain-English guidance for understanding and filing income tax in Pakistan.",
     socialImageText: "Pakistan tax guides in plain English",
     keywords: ["Pakistan tax guides", "income tax guide Pakistan", "how to file tax return Pakistan", "salaried tax guide"],
     sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.guides },
     navLabel: "Tax Guides",
+  },
+  guideSystem: {
+    path: "/tax-guides/understanding-tax-system",
+    title: "Tax System in Pakistan Explained: 2026-27 Simple Guide",
+    absoluteTitle: true,
+    description:
+      "How the tax system in Pakistan works: FBR and provinces, tax year, residency, five income heads, tax at source and who must file. Simple 2026-27 guide.",
+    h1: "Understanding the Tax System in Pakistan",
+    lead: "Who collects tax, what income is taxed, how it leaves your salary and when to file, in simple words and pictures.",
+    socialImageText: "Pakistan's tax system, explained simply",
+    keywords: [
+      "tax system in Pakistan",
+      "how does tax work in Pakistan",
+      "FBR tax system explained",
+      "types of taxable income Pakistan",
+      "tax resident in Pakistan",
+    ],
+    sitemap: { priority: 0.7, changeFrequency: "monthly", lastModified: pageDates.guideSystem },
+    navLabel: "Understanding the Tax System",
   },
   guideSlabs: {
     path: "/tax-guides/income-tax-slabs",

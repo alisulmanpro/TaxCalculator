@@ -12,6 +12,7 @@ test("pages: calculators, information pages and the sitemap itself are listed wi
       "/multi-year-calculator",
       "/income-tax-slabs",
       "/tax-guides",
+      "/tax-guides/understanding-tax-system",
       "/tax-guides/income-tax-slabs",
       "/tax-guides/tax-deductions-and-credits",
       "/tax-guides/filing-your-tax-return",

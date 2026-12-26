@@ -59,6 +59,10 @@ const sections: DocSection[] = [
           in which it ends, so 1 July 2026 to 30 June 2027 is tax year 2027.
         </p>
         <p>
+          For the bigger picture, such as who collects tax and who must file, read{" "}
+          <Link href="/tax-guides/understanding-tax-system">understanding the tax system in Pakistan</Link>.
+        </p>
+        <p>
           Slabs are set by each year’s Finance Act and can change from one fiscal year to the next. Choose the right
           year before reading a rate or using a calculator.
         </p>

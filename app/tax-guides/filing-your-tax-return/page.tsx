@@ -1123,7 +1123,7 @@ export default function FilingReturnPage() {
       </section>
 
       <RelatedNews path={page.path} />
-      <RelatedPages keys={["home", "slabs", "guideSlabs", "guideDeductions", "multiYear", "faqs"]} />
+      <RelatedPages keys={["home", "slabs", "guideSystem", "guideSlabs", "guideDeductions", "multiYear", "faqs"]} />
       <CtaBand
         title="Know your estimate before you file"
         text="Use the calculator to estimate the tax on your salary, then compare it with your employer’s statement."

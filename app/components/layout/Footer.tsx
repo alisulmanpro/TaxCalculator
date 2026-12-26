@@ -6,6 +6,7 @@ import { pages, site } from "@/lib/site";
 
 const guides = [
   { label: "All Tax Guides", href: pages.guides.path },
+  { label: "Understanding the Tax System", href: "/tax-guides/understanding-tax-system" },
   { label: "Income Tax Slabs & System", href: "/tax-guides/income-tax-slabs" },
   { label: "Tax Deductions & Credits", href: "/tax-guides/tax-deductions-and-credits" },
   { label: "Filing Your Tax Return", href: "/tax-guides/filing-your-tax-return" },
