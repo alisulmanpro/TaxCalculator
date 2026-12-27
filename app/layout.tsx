@@ -5,11 +5,16 @@ import Footer from "@/app/components/layout/Footer";
 import CookieNotice from "@/app/components/layout/CookieNotice";
 import OfflineSupport from "@/app/components/layout/OfflineSupport";
 import ScrollObserver from "@/app/components/layout/ScrollObserver";
+import UrduTranslator from "@/app/components/layout/UrduTranslator";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/seo";
+import { themeScript } from "@/lib/preferences";
 import { fullTitle, pages, site } from "@/lib/site";
 import "./globals.css";
 import "./chrome.css";
+// The dark theme: generated from the other style sheets, then the few fixes written by hand.
+import "./dark.css";
+import "./dark-extra.css";
 
 // Self-hosted variable fonts (app/fonts, SIL Open Font License): no request to Google at runtime.
 const inter = localFont({
@@ -60,7 +65,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.language} className={`${inter.variable} ${grotesk.variable}`}>
+    // suppressHydrationWarning: the theme script and the language buttons change attributes of <html>.
+    <html lang={site.language} className={`${inter.variable} ${grotesk.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to main content
@@ -72,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CookieNotice />
         <OfflineSupport />
         <ScrollObserver />
+        <UrduTranslator />
       </body>
     </html>
   );

@@ -1,0 +1,34 @@
+/*
+ * Dark theme fixes that scripts/dark-theme.mjs cannot derive from the light style sheets: browser controls,
+ * pictures and colours that are set inside components.
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media screen {
+  /* The header logo has dark lettering: give it the white tile the footer logo already has. */
+  html[data-theme="dark"] .site-header .brand-logo img {
+    padding: 4px 8px;
+    border-radius: 10px;
+    background: #fff;
+  }
+}
+/* Chart labels are coloured inside the chart components, not in a style sheet. */
+@media screen {
+  html[data-theme="dark"] .recharts-wrapper text:is([fill="#24352E"], [fill="#55655D"]),
+  html[data-theme="dark"] .recharts-wrapper text:is([fill="#24352E"], [fill="#55655D"]) tspan {
+    fill: #d5e6dd;
+  }
+}
+/* Logos with dark lettering keep a white tile. */
+@media screen {
+  html[data-theme="dark"] .footer-logo,
+  html[data-theme="dark"] :is(.resource-logo, .ft-source-logo) {
+    border-radius: 10px;
+    background: #fff;
+  }
+  html[data-theme="dark"] :is(.resource-logo, .ft-source-logo) {
+    align-self: stretch;
+    padding: 4px 10px;
+  }
+}

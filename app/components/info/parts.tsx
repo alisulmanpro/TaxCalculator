@@ -39,9 +39,9 @@ export function Callout({
 }
 
 /** The closing band with one or two actions. */
-export function CtaBand({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+export function CtaBand({ title, text, children, className }: { title: string; text: string; children: ReactNode; className?: string }) {
   return (
-    <section className="ft-cta" aria-labelledby="cta-title">
+    <section className={className ? `ft-cta ${className}` : "ft-cta"} aria-labelledby="cta-title">
       <div className="ft-wrap ft-cta-inner">
         <div>
           <h2 id="cta-title">{title}</h2>

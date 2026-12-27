@@ -85,7 +85,7 @@ tests/
 - **Calculators dropdown:** "All Tax Calculators" (`/#explore-calculators`), then every category and tool of `lib/tools-directory.ts`.
 - **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/income-tax-slabs`), Terms and Conditions, Privacy Policy. The label opens the `/tax-guides` index page.
 - **FAQ:** the `/faqs` page. (The home and multi-year pages keep their own `#faqs` section.)
-- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). On the menu bar a mouse over an item opens its dropdown and moving away closes it after a short delay; a click on a hover-opened dropdown keeps it open. Also opens on click, tap, Enter, Space or arrow keys (hover does nothing below 920px or for touch); one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
+- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). On the menu bar a mouse over an item opens its dropdown and moving away closes it after a short delay; a click on a hover-opened dropdown keeps it open. Also opens on click, tap, Enter, Space or arrow keys (hover does nothing below 1024px or for touch); one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 1024px it is a toggled panel with expanding groups. All links are in the server HTML.
 - `tests/navigation.test.ts` fails if a menu link has no page or section.
 
 ## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`, `/contact`, `/faqs`, `/income-tax-slabs`, tax guides)
@@ -115,8 +115,13 @@ tests/
 - **States:** `idle`, `submitting`, `success`, `error`. Success clears the fields and shows `SentPopup` (6 s, pauses on hover/focus, close button and Escape). Errors stay on screen with the text kept and an email link.
 - The Privacy Policy names Web3Forms: change the provider or the fields there too. Hidden `botcheck` box = honeypot.
 
+## Dark Theme and Urdu (header buttons, `HeaderTools.tsx`)
+- **Choices:** kept in local storage (`lib/preferences.ts`); the Privacy Policy says so. An inline script in `<head>` applies the theme before the first paint.
+- **Dark theme:** `app/dark.css` is generated from every other style sheet by `scripts/dark-theme.mjs`. After changing a colour run `pnpm theme` (a test fails until you do). Hand fixes go in `app/dark-extra.css`.
+- **Urdu:** `UrduTranslator.tsx` + `lib/urdu/dom.js` swap the text of the page for `public/i18n/ur.json` (keys are the English text with numbers as `{0}`); pages stay English for search engines. New or changed English text needs its Urdu entry, or it shows in English. Text split by a link is several entries. Button names of the IRIS portal and brand names stay in English. The PDF is English only.
+
 ## Home Page Section Order
-The cookie notice (`CookieNotice.tsx`, in the layout) sits at the bottom of the screen on every page until the visitor presses Accept; it stores only that it was accepted. Ads or analytics need a consent tool instead, not this notice.
+The cookie notice (`CookieNotice.tsx`, in the layout) sits at the bottom of the screen on every page until the visitor presses Accept; it stores only that it was accepted. It spans the full width of the screen. Ads or analytics need a consent tool instead, not this notice.
 Hero + calculator, How to use, "On this page" links, Common salaries (with salary examples), How to calculate (with the Rs. 150,000 example), Tax slabs, What the calculation includes, Compare tax years, Explore calculators, FAQ, Official sources and methodology (`methodologySources` in `lib/official-sources.ts`), Official resources, Learn more, Who we are, Quran reflection, Need help, footer (owner's order).
 - **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
 - **Need help (`HelpSection.tsx`):** a link to `/contact`. No form here.

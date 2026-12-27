@@ -1,9 +1,15 @@
-/* Blog page (/blog): tags and search inside the dark hero, the article list below it. Scoped to .bl- classes. */
-.ph .ph-actions:has(> .bl-controls) {
-  display: block;
+/* Blog page (/blog): heading, tag buttons, search and the article cards under the hero. Scoped to .bl- classes. */
+.bl-results {
+  padding: 36px 0 32px;
 }
-.bl-controls {
-  max-width: 560px;
+.bl-wrap {
+  width: min(100% - 32px, 1120px);
+  margin-inline: auto;
+}
+.bl-wrap h2 {
+  margin: 0 0 16px;
+  color: #111111;
+  font-size: clamp(24px, 2.8vw, 30px);
 }
 .bl-tags {
   display: flex;
@@ -14,49 +20,39 @@
   list-style: none;
 }
 .bl-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   min-height: 44px;
-  padding: 6px 8px 6px 16px;
-  border: 1px solid rgb(255 255 255 / 0.4);
+  padding: 6px 20px;
+  border: 1px solid #7fa893;
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.18);
-  color: #fff;
+  background: #fff;
+  color: #24352e;
   font: inherit;
   font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
 }
 .bl-tag:hover {
-  border-color: #fff;
+  border-color: #0f5c45;
 }
 .bl-tag[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: #0a3f30;
-}
-.bl-count {
-  min-width: 26px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
-  font-size: 12.5px;
-}
-.bl-tag[aria-pressed="true"] .bl-count {
-  background: #e3f1e9;
+  border-color: #0f5c45;
+  background: #0f5c45;
+  color: #fff;
 }
 .bl-search {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 6px 6px 14px;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 6px 4px 16px;
+  border: 1px solid #7fa893;
   border-radius: 14px;
   background: #fff;
   color: #384840;
 }
 .bl-search:focus-within {
-  box-shadow: 0 0 0 3px #ffc47d;
+  border-color: #0f5c45;
+  box-shadow: 0 0 0 2px #0f5c45;
 }
 .bl-search > svg {
   flex: none;
@@ -66,7 +62,7 @@
 .bl-search input {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: 48px;
   border: 0;
   background: transparent;
   color: #111111;
@@ -77,143 +73,88 @@
 .bl-search input::-webkit-search-cancel-button {
   display: none;
 }
-.bl-clear,
-.bl-submit {
-  flex: none;
-  min-height: 44px;
-  border: 0;
-  border-radius: 10px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
 .bl-clear {
   width: 44px;
+  min-height: 44px;
+  border: 0;
   background: transparent;
   color: #384840;
   font-size: 22px;
+  cursor: pointer;
 }
-.bl-submit {
-  padding: 0 18px;
-  background: #0f5c45;
-  color: #fff;
-}
-.bl-submit:hover {
-  background: #0a3f30;
-}
-/* The focus ring of the hero is pale: inside the white box it needs to be dark. */
-.ph .bl-search button:focus-visible {
-  outline-color: #0f5c45;
-}
-.bl-hint {
-  margin: 10px 0 0;
-  color: #d9ece2;
-  font-size: 14px;
-}
-
-.bl-results {
-  padding: 34px 0 44px;
-  scroll-margin-top: 16px;
-}
-.bl-wrap {
-  width: min(100% - 32px, 860px);
-  margin-inline: auto;
-}
-.bl-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin-bottom: 16px;
-}
-.bl-head h2 {
-  margin: 0;
-  color: #111111;
-  font-size: clamp(22px, 2.6vw, 28px);
-  overflow-wrap: anywhere;
-}
-.bl-head p {
-  width: 100%;
+.bl-status {
   margin: 0;
   color: #384840;
   font-size: 14.5px;
 }
-.bl-reset {
-  min-height: 44px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  color: #0f5c45;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
+.bl-status:not(:empty) {
+  margin-top: 12px;
 }
-.bl-list {
+
+/* One white box, two columns, a line under every card. */
+.bl-grid,
+.bl-empty {
+  margin: 18px 0 0;
+  border: 1px solid #dce7e0;
+  border-radius: 18px;
+  background: #fff;
+}
+.bl-grid {
   display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 36px;
+  padding: 4px 18px;
   list-style: none;
+}
+.bl-grid > li {
+  border-bottom: 1px solid #e8efeb;
+}
+.bl-grid > li:last-child {
+  border-bottom: 0;
 }
 .bl-results .bl-item {
   display: flex;
+  align-items: flex-start;
   gap: 16px;
-  padding: 16px;
-  border: 1px solid #dce7e0;
-  border-radius: 14px;
-  background: #fff;
+  height: 100%;
+  padding: 14px 0;
   color: #24352e;
   text-decoration: none;
 }
-.bl-results .bl-item:hover,
-.bl-results .bl-item:focus-visible {
-  border-color: #0f5c45;
+.bl-results .bl-item:hover .bl-title {
+  text-decoration: underline;
 }
 .bl-thumb {
-  display: flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
   width: 96px;
-  height: 72px;
+  height: 54px;
   overflow: hidden;
-  border-radius: 10px;
-  background: #eaf3ee;
-  color: #0f5c45;
+  border-radius: 8px;
 }
-.bl-thumb img {
+.bl-thumb img,
+.bl-thumb svg {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.bl-thumb svg {
-  width: 28px;
-  height: 28px;
-}
 .bl-body {
   display: grid;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 }
 .bl-label {
-  color: #7d4300;
+  color: #0f5c45;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 .bl-title {
   color: #111111;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.35;
-}
-.bl-excerpt {
-  color: #384840;
-  font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.4;
 }
 .bl-meta {
   color: #384840;
@@ -222,22 +163,50 @@
 .bl-item mark {
   border-radius: 3px;
   background: #ffe6c2;
-  color: inherit;
+  color: #111111;
+}
+.bl-more {
+  display: block;
+  min-height: 46px;
+  margin: 16px auto 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #0f5c45;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 .bl-empty {
-  margin: 0;
-  padding: 28px 18px;
-  border: 1px dashed #7fa893;
-  border-radius: 14px;
-  background: #fff;
+  padding: 30px 18px;
   color: #384840;
   text-align: center;
 }
-@media (max-width: 520px) {
-  .bl-submit {
-    padding: 0 12px;
+@media (min-width: 760px) {
+  .bl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* The last row has no line, in both columns. */
+  .bl-grid > li:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+}
+@media (max-width: 420px) {
   .bl-thumb {
-    display: none;
+    width: 72px;
+    height: 41px;
   }
+}
+
+/* The closing call to action of this page is a rounded box, not a full-width band. */
+.ft-page .bl-cta.ft-cta {
+  padding: 0 0 40px;
+  background: transparent;
+}
+.ft-page .bl-cta .ft-cta-inner {
+  width: min(100% - 32px, 1120px);
+  padding: 28px clamp(20px, 3vw, 36px);
+  border-radius: 20px;
+  background: var(--ft-green);
 }

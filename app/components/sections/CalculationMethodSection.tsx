@@ -15,7 +15,7 @@ export const calculationSteps = [
   {
     step: "03",
     title: "Apply the Relevant FBR Tax Slabs",
-    text: "The calculator applies each tax year&apos;s own salary income tax rates. It does not use today&apos;s rates for older years.",
+    text: "The calculator applies each tax year's own salary income tax rates. It does not use today's rates for older years.",
   },
   {
     step: "04",

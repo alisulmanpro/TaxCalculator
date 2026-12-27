@@ -319,8 +319,8 @@ export const pages: Record<PageKey, PageSeo> = {
     absoluteTitle: true,
     description:
       "Read articles about salary tax in Pakistan in simple English. Search by title or tag to find the topic you need.",
-    h1: "Salary Tax Articles",
-    lead: "Simple articles about salary tax in Pakistan. Pick a tag or search to find what you need.",
+    h1: "Pakistan Salary Tax, Explained in Plain Words",
+    lead: "Short, simple answers about salary tax, each linked to the calculator that does the maths for you.",
     socialImageText: "Salary tax articles in simple English",
     keywords: ["salary tax blog Pakistan", "salary tax articles Pakistan"],
     sitemap: { priority: 0.6, changeFrequency: "weekly", lastModified: pageDates.blog },
