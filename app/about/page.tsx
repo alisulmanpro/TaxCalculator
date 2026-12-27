@@ -238,7 +238,7 @@ export default function AboutPage() {
           <div className="ft-band-head">
             <h2 id="mission">Our Mission and Approach</h2>
             <p>
-              To make salary income tax easier to understand, with tools that are straightforward to use and honest
+              We want salary income tax to be easy to understand, with tools that are simple to use and honest
               about what they cover.
             </p>
           </div>

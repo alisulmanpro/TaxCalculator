@@ -98,13 +98,11 @@ export default function TaxSlabsSection() {
                 titleId="tax-slabs-title"
                 lead={
                   <>
-                    Pakistan uses progressive income tax slabs for salaried individuals, with tax rates determined by
-                    annual taxable income and the applicable tax year. The following table shows the FBR salary income
-                    tax slabs for {tabLabel(selectedYear)} (Tax Year {Number(selectedYear) + 1}).
+                    Pakistan uses progressive income tax slabs for salaried people. Your rate depends on your
+                    annual taxable income and the tax year. This table shows the FBR salary income tax slabs for {tabLabel(selectedYear)} (Tax Year {Number(selectedYear) + 1}).
                     <span className="fx-lead-more">
-                      Each tax rate applies only to the portion of taxable income within its respective slab. Select a
-                      different fiscal year in the calculator above to estimate your salary tax under the relevant
-                      year&apos;s rates.
+                      Each rate applies only to the part of your taxable income inside that slab. To use another
+                      year&apos;s rates, choose that fiscal year in the calculator above.
                     </span>
                   </>
                 }
@@ -186,10 +184,10 @@ export default function TaxSlabsSection() {
           </div>
 
           <p className="tax-table-footnote fx-rise">
-            Salaried-person rates shown for the selected fiscal year.
+            These are salaried-person rates for the year you chose.
             {surcharge > 0 &&
               ` A surcharge of ${Math.round(surcharge * 100)}% of the tax also applies when annual taxable income is above Rs.\u00a010,000,000.`}{" "}
-            Review official FBR guidance for your individual circumstances.
+            Check official FBR guidance for your own case.
           </p>
           <LevelLegend slabs />
           <p className="tax-table-footnote">

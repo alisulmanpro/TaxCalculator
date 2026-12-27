@@ -3,19 +3,19 @@ import SectionHeader from "./SectionHeader";
 const steps = [
   {
     title: "Select Your Tax Year",
-    text: "Choose the financial year for which you want to calculate your salary income tax. For current calculations, select FY 2026–27 (Tax Year 2027).",
+    text: "Choose the financial year you want to calculate salary income tax for. For this year, select FY 2026–27 (Tax Year 2027).",
   },
   {
     title: "Enter Your Monthly Salary",
-    text: "Enter your gross monthly salary in Pakistani Rupees (PKR). You can also provide your annual bonus, monthly deductions and tax already paid in the optional fields.",
+    text: "Enter your gross monthly salary in Pakistani Rupees (PKR). If you like, add your annual bonus, monthly deductions and tax already paid in the optional fields.",
   },
   {
     title: "Calculate Your Salary Tax",
-    text: "Click Calculate Tax to view your estimated monthly income tax, yearly tax liability and take-home salary after tax.",
+    text: "Click Calculate Tax to see your estimated monthly income tax, yearly tax liability and take-home salary after tax.",
   },
   {
     title: "Review Your Results",
-    text: "Use the results to understand your salary after tax and compare calculations for different fiscal years.",
+    text: "Check your salary after tax, and compare it with other fiscal years.",
   },
 ];
 

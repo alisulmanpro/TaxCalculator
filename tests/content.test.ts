@@ -18,6 +18,7 @@ test("pages: calculators, information pages and the sitemap itself are listed wi
       "/tax-guides/filing-your-tax-return",
       "/faqs",
       "/tax-news",
+      "/blog",
       "/about",
       "/contact",
       "/privacy-policy",
@@ -29,9 +30,8 @@ test("pages: calculators, information pages and the sitemap itself are listed wi
   assert.equal(entries[0].url.endsWith("/"), false); // home is the bare domain
 });
 
-test("every listed page has a page file, and the removed blog has none", () => {
+test("every listed page has a page file", () => {
   for (const { path } of getPageEntries()) {
     assert.ok(existsSync(new URL(`../app${path === "/" ? "" : path}/page.tsx`, import.meta.url)), path);
   }
-  assert.equal(existsSync(new URL("../app/blog/page.tsx", import.meta.url)), false);
 });

@@ -10,19 +10,19 @@ export function MultiYearCompareSection() {
       <div className="fx-wrap compare-years scroll-reveal">
         <SectionHeader title="Compare Salary Tax Across Different Tax Years" titleId="compare-years-title" />
         <p className="fx-lead">
-          Use the multi-year income tax calculator to see how the same salary is affected by Pakistan&apos;s{" "}
+          Use the multi-year income tax calculator to see what Pakistan&apos;s{" "}
           <Link className="fx-text-link" href="/income-tax-slabs">
             salary tax slabs
           </Link>{" "}
-          in different fiscal years.
+          do to the same salary in different fiscal years.
         </p>
         <p className="fx-lead">
-          Tax rates and income brackets can change through annual Finance Acts. By comparing your salary under different
-          tax years, you can understand whether your estimated tax liability increased, decreased or remained unchanged.
+          Each year&apos;s Finance Act can change tax rates and income brackets. Compare your salary under
+          different tax years to see if your estimated tax liability went up, down or stayed the same.
         </p>
         <p className="fx-lead">
-          Add a salary period for each tax year you want to compare and review the results to understand the differences
-          between historical and current salary tax rates.
+          Add a salary period for each tax year you want to compare. The results show how older and current
+          salary tax rates differ.
         </p>
       </div>
     </section>
@@ -40,15 +40,14 @@ export function WhyTaxChangesSection() {
             <Link className="fx-text-link" href="/income-tax-slabs#what-changed">
               income tax slabs
             </Link>
-            , tax rates and applicable provisions through the annual Finance Act.
+            , tax rates and rules in the annual Finance Act.
           </p>
           <p className="fx-lead">
-            This means the same annual salary may result in a different tax liability under different tax years. Changes
-            in income thresholds and tax rates can affect how much tax an individual pays.
+            So the same annual salary may have a different tax liability in different tax years. New income
+            limits and tax rates change how much a person pays.
           </p>
           <p className="fx-lead">
-            A multi-year salary tax comparison helps you understand these changes by calculating the same income under the
-            relevant historical or{" "}
+            A multi-year salary tax comparison shows the change. It works out the same income under older and{" "}
             <Link className="fx-text-link" href="/tax-guides/income-tax-slabs">
               current tax rules
             </Link>
@@ -74,8 +73,8 @@ export function TaxYearsSection() {
             For example, <strong>Tax Year 2027 (FY 2026-27)</strong> covers <strong>1 July 2026 to 30 June 2027</strong>.
           </p>
           <p className="fx-lead">
-            Each tax year has its own applicable income tax rules and salary tax slabs. Therefore, selecting the correct
-            tax year is important when calculating or comparing{" "}
+            Each tax year has its own income tax rules and salary tax slabs. So choose the correct tax year when you
+            calculate or compare{" "}
             <Link className="fx-text-link" href="/">
               historical salary tax
             </Link>{" "}

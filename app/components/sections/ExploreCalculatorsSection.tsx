@@ -30,7 +30,7 @@ export default function ExploreCalculatorsSection({
   categories = toolCategories,
   eyebrow = "EXPLORE OUR TOOLS",
   title = "Explore Our Tax Calculators",
-  description = "Choose the right calculator for your salary and income decisions. Explore our tools to calculate your tax with confidence.",
+  description = "Pick the calculator that fits your salary: one for a single year, one for several years.",
 }: ExploreCalculatorsSectionProps) {
   return (
     <section className="fx-section" id="explore-calculators" aria-labelledby="explore-calculators-title">

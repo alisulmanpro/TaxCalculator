@@ -60,10 +60,10 @@ test("the guides and the slab page list the news that points to them", () => {
   }
 });
 
-test("the old blog address redirects to the news page", () => {
+test("the blog is a real page again: no redirect takes its address", () => {
   const config = readFileSync(new URL("../next.config.ts", import.meta.url), "utf8");
-  assert.ok(config.includes('source: "/blog/:path*"'));
-  assert.ok(config.includes('destination: "/tax-news"'));
+  assert.doesNotMatch(config, /source: "\/blog/);
+  assert.ok(existsSync(new URL("../app/blog/page.tsx", import.meta.url)));
 });
 
 test("the slab-by-slab lines of each salary card add up to its tax and salary", () => {

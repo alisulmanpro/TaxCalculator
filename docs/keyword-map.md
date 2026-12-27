@@ -12,6 +12,7 @@ list's own, not measured data.
 | `/multi-year-calculator` | Compare years; salary that changed over time | multi year salary tax calculator Pakistan |
 | `/income-tax-slabs` | Look up rates and slabs (reference) | Pakistan income tax slabs 2026-27 |
 | `/tax-news` | What changed recently | Pakistan tax news |
+| `/blog` | Browse salary tax articles | salary tax blog Pakistan |
 | `/faqs` | General tax questions | Pakistan income tax FAQ |
 | `/tax-guides/income-tax-slabs` | Understand how progressive slabs work | how income tax slabs work in Pakistan |
 | `/tax-guides/understanding-tax-system` | Understand how Pakistan's tax system works | tax system in Pakistan |

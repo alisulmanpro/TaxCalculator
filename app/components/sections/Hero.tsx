@@ -20,13 +20,20 @@ export default function Hero({
   intro?: ReactNode;
   children: ReactNode;
 }) {
+  // As on the home page, the last word of the H1 is coloured; the heading text itself stays as written in lib/site.ts.
+  const [, heading = h1, accent] = h1?.match(/^(.*) (Pakistan)$/) ?? [];
+
   return (
     <>
       {intro ?? (
         <section className="fx-hero fx-calc-hero hero-surface" aria-labelledby="page-title">
           <div className="fx-wrap fx-hero-grid">
             <div>
-              <h1 id="page-title">{h1}</h1>
+              <p className="fx-home-badge">FY 2024–25 to 2026–27 · Tax Years 2025–2027</p>
+              <h1 id="page-title">
+                {heading}
+                {accent ? <> <span className="fx-hero-accent">{accent}</span></> : null}
+              </h1>
               {[lead].flat().map((paragraph) => (
                 <p className="fx-hero-lead" key={paragraph}>
                   {paragraph}
@@ -41,17 +48,17 @@ export default function Hero({
                 </li>
                 <li>
                   <span className="fx-point-icon">
-                    <Icon name="calendar" size={16} />
-                  </span>
-                  Last updated: {site.taxRatesLastUpdated}
-                </li>
-                <li>
-                  <span className="fx-point-icon">
                     <Icon name="lock" size={16} />
                   </span>
                   Free · Private · Runs in your browser
                 </li>
               </ul>
+              <p className="fx-home-updated">
+                <span className="fx-point-icon">
+                  <Icon name="calendar" size={16} />
+                </span>
+                Last updated: {site.taxRatesLastUpdated}
+              </p>
             </div>
             <PageArt name="multiYear" />
           </div>

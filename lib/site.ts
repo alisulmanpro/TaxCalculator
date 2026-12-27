@@ -17,18 +17,19 @@
  * wording changes: it is shown on the page and written to sitemap.xml.
  */
 export const pageDates = {
-  about: "2026-12-10",
-  privacy: "2026-12-16",
-  terms: "2026-12-10",
+  about: "2026-12-28",
+  privacy: "2026-12-28",
+  terms: "2026-12-28",
   contact: "2026-12-09",
   faqs: "2026-12-10",
   slabs: "2026-12-10",
-  guides: "2026-12-26",
+  guides: "2026-12-28",
   guideSystem: "2026-12-26",
   guideSlabs: "2026-12-26",
   guideDeductions: "2026-12-26",
-  guideFiling: "2026-12-13",
+  guideFiling: "2026-12-28",
   news: "2026-12-09",
+  blog: "2026-12-28",
   sitemap: "2026-12-08",
 } as const;
 
@@ -105,6 +106,7 @@ export type PageKey =
   | "guideFiling"
   | "faqs"
   | "news"
+  | "blog"
   | "about"
   | "contact"
   | "privacy"
@@ -148,7 +150,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Calculate salary tax in Pakistan for FY 2026-27. Use our free income tax calculator to see monthly tax, annual tax and take-home salary under FBR slabs.",
     h1: "Salary Tax Calculator Pakistan 2026-27",
-    lead: "Use this free Pakistan Salary Tax Calculator to estimate your income tax for FY 2026–27 (Tax Year 2027). Enter your gross monthly salary to calculate your monthly income tax, annual tax liability and take-home salary using the applicable FBR salaried tax slabs. You can also include an annual bonus, monthly deductions and tax already withheld to get a more complete estimate.",
+    lead: "Use this free Pakistan Salary Tax Calculator for FY 2026–27 (Tax Year 2027). Enter your gross monthly salary to calculate your monthly income tax, annual tax liability and take-home salary under FBR salaried tax slabs. Add any bonus, deductions or tax already paid.",
     socialImageText: "Monthly tax, yearly tax and take-home salary",
     keywords: [
       "salary tax calculator Pakistan",
@@ -158,7 +160,7 @@ export const pages: Record<PageKey, PageSeo> = {
       "take home salary calculator Pakistan",
       "salary tax 2026-27 Pakistan",
     ],
-    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-12-16" },
+    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-12-28" },
     navLabel: "Salary tax",
     appDescription:
       "Calculates Pakistan salaried-person income tax, monthly and annual take-home pay, tax slabs and year-to-year comparison.",
@@ -180,7 +182,7 @@ export const pages: Record<PageKey, PageSeo> = {
       "salary increment tax calculator Pakistan",
       "salary tax after changing jobs Pakistan",
     ],
-    sitemap: { priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-16" },
+    sitemap: { priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-28" },
     navLabel: "Multi-year",
     appDescription:
       "Calculates Pakistan salary income tax across several salary periods, splitting each period by fiscal year and adding up gross, tax and net income.",
@@ -211,7 +213,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Plain-English income tax guides for salaried people in Pakistan: the tax system, how slabs work, deductions and credits, and filing your return.",
     h1: "Pakistan Tax Guides",
-    lead: "Practical, plain-English guidance for understanding and filing income tax in Pakistan.",
+    lead: "Plain-English guides that help you understand and file income tax in Pakistan.",
     socialImageText: "Pakistan tax guides in plain English",
     keywords: ["Pakistan tax guides", "income tax guide Pakistan", "how to file tax return Pakistan", "salaried tax guide"],
     sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.guides },
@@ -311,6 +313,19 @@ export const pages: Record<PageKey, PageSeo> = {
     sitemap: { priority: 0.7, changeFrequency: "weekly", lastModified: pageDates.news },
     navLabel: "Tax News",
   },
+  blog: {
+    path: "/blog",
+    title: "Salary Tax Blog Pakistan: Articles",
+    absoluteTitle: true,
+    description:
+      "Read articles about salary tax in Pakistan in simple English. Search by title or tag to find the topic you need.",
+    h1: "Pakistan Salary Tax, Explained in Plain Words",
+    lead: "Short, simple answers about salary tax, each linked to the calculator that does the maths for you.",
+    socialImageText: "Salary tax articles in simple English",
+    keywords: ["salary tax blog Pakistan", "salary tax articles Pakistan"],
+    sitemap: { priority: 0.6, changeFrequency: "weekly", lastModified: pageDates.blog },
+    navLabel: "Blog",
+  },
   about: {
     path: "/about",
     title: "About FindTaxCalculator | Pakistan Income Tax Calculators",
@@ -318,7 +333,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Learn about FindTaxCalculator, our mission, Pakistan income tax calculators and our approach to helping users understand salary tax and take-home pay.",
     h1: "Making Pakistan Income Tax Easier to Understand",
-    lead: "Discover our purpose, our approach and how our calculators help you understand salary income tax and take-home pay in Pakistan.",
+    lead: "Why we built this site, how it works and how our calculators help you understand salary income tax and take-home pay in Pakistan.",
     socialTitle: "About FindTaxCalculator",
     socialImageText: "Salary tax and take-home pay, made easier to understand",
     keywords: ["about FindTaxCalculator", "Pakistan income tax calculators", "salary tax Pakistan"],
@@ -343,7 +358,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Read the FindTaxCalculator Privacy Policy to understand how we handle calculator inputs, website information, cookies, analytics and advertising.",
     h1: "Your Privacy Matters to Us",
-    lead: "Understand how FindTaxCalculator handles website usage, calculator inputs, cookies and related information.",
+    lead: "See how FindTaxCalculator handles your visit, calculator inputs, cookies and related information.",
     socialImageText: "How calculator inputs, cookies and website data are handled",
     keywords: ["FindTaxCalculator privacy policy", "calculator privacy", "cookies and advertising"],
     sitemap: { priority: 0.4, changeFrequency: "yearly", lastModified: pageDates.privacy },
@@ -355,7 +370,7 @@ export const pages: Record<PageKey, PageSeo> = {
     description:
       "Review the terms of use for FindTaxCalculator, including calculator estimates, user responsibilities, tax information and website limitations.",
     h1: "Terms of Use",
-    lead: "Please review the terms and conditions governing your use of FindTaxCalculator and its tax calculation tools.",
+    lead: "Read the terms and conditions for using FindTaxCalculator and its tax calculation tools.",
     socialImageText: "Estimates, responsibilities and limits of our calculators",
     keywords: ["FindTaxCalculator terms of use", "tax calculator disclaimer"],
     sitemap: { priority: 0.4, changeFrequency: "yearly", lastModified: pageDates.terms },

@@ -36,45 +36,45 @@ export const singleYearFaqs: Faq[] = [
   },
   {
     q: "How is income tax calculated on salary in Pakistan?",
-    a: "Income tax on salary in Pakistan is calculated using the progressive FBR tax slabs applicable to the selected tax year. Your annual taxable salary is divided into relevant income brackets, and each tax rate applies only to the income within its respective bracket.",
+    a: "Income tax on salary in Pakistan is calculated with the progressive FBR tax slabs of the tax year you choose. Your annual taxable salary is split into income brackets, and each tax rate applies only to the income in its own bracket.",
   },
   {
     q: "How much tax is deducted on a Rs. 100,000 monthly salary in Pakistan?",
-    a: "For FY 2026–27, a monthly salary of Rs. 100,000 equals an annual salary of Rs. 1,200,000. Based on the applicable salaried tax slabs, the estimated annual income tax is Rs. 6,000, or Rs. 500 per month, before other applicable adjustments.",
+    a: "For FY 2026–27, a monthly salary of Rs. 100,000 is an annual salary of Rs. 1,200,000. Under the salaried tax slabs, the estimated annual income tax is Rs. 6,000, or Rs. 500 per month, before any other adjustments.",
   },
   {
     q: "What is the tax-free salary limit in Pakistan for 2026-27?",
-    a: "For FY 2026–27, annual taxable salary income up to Rs. 600,000 is exempt from income tax under the applicable salaried slabs. This is equivalent to Rs. 50,000 per month when salary is received evenly throughout the year.",
+    a: "For FY 2026–27, you pay no income tax on annual taxable salary income up to Rs. 600,000. That is Rs. 50,000 per month if your salary is the same all year.",
     more: { href: "/income-tax-slabs", label: "See all FBR salary tax slabs" },
   },
   {
     q: "Is the entire salary taxed at the highest tax slab?",
-    a: "No. Pakistan uses a progressive tax system. Only the portion of annual taxable income falling within a particular tax slab is taxed at that slab's rate. Your entire salary is not taxed at the highest rate simply because you enter a higher income bracket.",
+    a: "No. Pakistan uses a progressive tax system. Only the part of your annual taxable income inside a tax slab is taxed at that slab's rate. Reaching a higher bracket does not move your whole salary to the higher rate.",
   },
   {
     q: "Does the salary tax calculator include annual bonuses?",
-    a: "The calculator provides an optional annual bonus field. You can enter an applicable taxable salary bonus to estimate its effect on your annual salary tax. Actual employer withholding may differ depending on payroll adjustments and applicable rules.",
+    a: "Yes, there is an optional annual bonus field. Enter your taxable bonus to estimate what it does to your annual salary tax. Your employer may withhold a different amount because of payroll adjustments and rules.",
   },
   {
     q: "Why is my employer deducting more tax than the salary tax calculator shows?",
-    a: "Your employer may include annual bonuses, taxable allowances, salary increases or adjustments for earlier months when estimating your yearly tax. These factors can make actual monthly withholding different from a simplified calculator estimate.",
+    a: "Your employer may count annual bonuses, taxable allowances, salary increases or adjustments for earlier months when working out your yearly tax. So the amount deducted each month can differ from the calculator's simpler estimate.",
   },
   {
     q: "Is this an official FBR salary tax calculator?",
-    a: "No. Find Tax Calculator is an independent online calculator that estimates salary income tax using the applicable published FBR tax slabs. It is not an official Federal Board of Revenue website or government service.",
+    a: "No. Find Tax Calculator is an independent online calculator that estimates salary income tax with the published FBR tax slabs. It is not an official Federal Board of Revenue website or government service.",
   },
   {
     q: "Can I calculate salary tax for previous financial years?",
-    a: "Yes. Select an available historical fiscal year in the calculator to estimate salary tax using the applicable rates for that year. You can also use the Multi-Year Income Tax Calculator to compare tax estimates across supported years.",
+    a: "Yes. Choose an older fiscal year in the calculator to estimate salary tax with that year's rates. You can also use the Multi-Year Income Tax Calculator to compare tax across the years it covers.",
     more: { href: "/multi-year-calculator", label: "Open the Multi-Year Calculator" },
   },
   {
     q: "What is the difference between gross salary and take-home salary?",
-    a: "Gross salary is your salary before applicable deductions. Take-home salary is the amount remaining after income tax and other deductions included in the calculation are subtracted.",
+    a: "Gross salary is your salary before any deductions. Take-home salary is what is left after income tax and the other deductions in the calculation.",
   },
   {
     q: "Is my salary information stored when I use this calculator?",
-    a: "The calculator performs calculations privately in your browser. Your salary inputs are processed locally rather than being submitted to a calculator server.",
+    a: "The calculator works privately in your browser. Your salary is processed on your device and is not sent to a calculator server.",
     more: { href: "/privacy-policy#calculator-inputs", label: "How share links and your figures are handled" },
   },
   {
@@ -94,19 +94,19 @@ export const singleYearFaqs: Faq[] = [
 export const multiYearFaqs: Faq[] = [
   {
     q: "What is a multi-year salary tax calculator?",
-    a: "A multi-year salary tax calculator is an online tool that compares salary income tax across different financial years. It applies the relevant tax slabs for each selected year to help users understand changes in their salary tax liability.",
+    a: "A multi-year salary tax calculator is an online tool that compares salary income tax across different financial years. It applies each year's tax slabs, so you can see how your salary tax liability changes.",
   },
   {
     q: "How can I compare salary tax across different years in Pakistan?",
-    a: "Add a salary period for each tax year in the multi-year calculator, enter your monthly salary and review the calculated results. The calculator uses the applicable FBR salary tax slabs for each selected year.",
+    a: "Add a salary period for each tax year in the multi-year calculator, enter your monthly salary and check the results. The calculator uses the FBR salary tax slabs of each year.",
   },
   {
     q: "Why does income tax on the same salary change every year?",
-    a: "Income tax can change because the government may revise salary tax slabs, rates and other tax provisions through annual Finance Acts. Therefore, the same salary can produce different tax amounts in different years.",
+    a: "The government may revise salary tax slabs, rates and other tax rules in the annual Finance Act. So the same salary can have a different tax amount in different years.",
   },
   {
     q: "What is the difference between a single-year and multi-year salary tax calculator?",
-    a: "A single-year salary tax calculator estimates income tax for one selected fiscal year. A multi-year salary tax calculator allows users to compare salary tax calculations across multiple available fiscal years.",
+    a: "A single-year salary tax calculator estimates income tax for one fiscal year. A multi-year salary tax calculator compares salary tax across several fiscal years.",
   },
   {
     q: "What is the financial year for income tax in Pakistan?",
@@ -114,17 +114,17 @@ export const multiYearFaqs: Faq[] = [
   },
   {
     q: "Can I calculate my salary tax for previous years?",
-    a: "Yes. You can use the calculator to compare your salary tax for the historical tax years supported by the tool. Set the period dates to the relevant year, and the tax rules applicable to that period are used.",
+    a: "Yes. You can compare your salary tax for the older tax years the calculator supports. Set the period dates in that year and that year's tax rules are used.",
     more: { href: "/", label: "Single-year calculator for years back to FY 2020–21" },
   },
   {
     q: "Are historical salary tax rates the same as current FBR rates?",
-    a: "No. Salary tax slabs and rates can differ between tax years. Historical calculations should use the relevant rates for the selected year, not automatically apply the latest tax slabs.",
+    a: "No. Salary tax slabs and rates can differ from one tax year to another. A past year should be worked out with its own rates, not the latest tax slabs.",
     more: { href: "/income-tax-slabs#what-changed", label: "See how the slabs changed" },
   },
   {
     q: "Is a multi-year salary tax calculator an official FBR tool?",
-    a: "No. Find Tax Calculator is an independent online calculator, not an official FBR service. It provides estimates using the applicable tax rules and rates implemented for the supported years.",
+    a: "No. Find Tax Calculator is an independent online calculator, not an official FBR service. It gives estimates using the tax rules and rates of the years it supports.",
   },
   {
     q: "When should I use a Multi-Year Salary Tax Calculator?",
@@ -132,23 +132,23 @@ export const multiYearFaqs: Faq[] = [
   },
   {
     q: "How does Pakistan's 1 July to 30 June fiscal year affect my salary?",
-    a: "In Pakistan, the tax year runs from 1 July to 30 June of the following year. Your income tax is calculated on the aggregate salary received within that specific 12-month period, rather than the calendar year. Earnings from January to June belong to the ending fiscal year, while earnings from July to December belong to the new fiscal year.",
+    a: "In Pakistan, the tax year runs from 1 July to 30 June of the next year. Your income tax is worked out on the total salary you receive in those 12 months, not in the calendar year. Salary from January to June belongs to the fiscal year that is ending, and salary from July to December belongs to the new one.",
   },
   {
     q: "How is salary tax calculated if I change jobs during the year?",
-    a: "You enter each job as an independent salary period with its respective start and end dates. The calculator combines all income earned from both employers within that same 1 July – 30 June fiscal year to determine your cumulative taxable income and apply the appropriate progressive tax bracket.",
+    a: "Enter each job as its own salary period with its start and end dates. The calculator adds up the income from both employers in the same 1 July – 30 June fiscal year to get your total taxable income, then applies the progressive tax slabs.",
   },
   {
     q: "How do I calculate salary tax after a salary increment?",
-    a: "When you receive a salary increment, enter your old salary up to the effective date, and add a new period starting from the date of the raise. The calculator prorates each period based on actual calendar days and aggregates them into that fiscal year's total earnings.",
+    a: "Enter your old salary up to the date of the raise, then add a new period from that date with the new salary. The calculator splits each period by calendar days and adds them into that fiscal year's total.",
   },
   {
     q: "Why does the calculator count exact calendar days?",
-    a: "Jobs often start or end in the middle of a month. Counting the exact calendar days in each salary period, instead of rounding to whole months, prorates your salary, regular bonus and deductions for that month.",
+    a: "Jobs often start or end in the middle of a month. The calculator counts the exact calendar days in each salary period, not whole months, to split your salary, regular bonus and deductions for that month.",
   },
   {
     q: "How is salary divided when it crosses two fiscal years?",
-    a: "If a salary period extends across 30 June (for instance, 1 May to 31 August), the calculator automatically splits the period at the 30 June boundary. Days up to 30 June are allocated to the earlier fiscal year, and days from 1 July onward are allocated to the new fiscal year under its new tax rules.",
+    a: "If a salary period crosses 30 June (for example, 1 May to 31 August), the calculator splits it at 30 June. Days up to 30 June go to the earlier fiscal year. Days from 1 July go to the new fiscal year and its tax rules.",
   },
   {
     q: "Which tax slabs are applied to each fiscal year?",
@@ -156,7 +156,7 @@ export const multiYearFaqs: Faq[] = [
   },
   {
     q: "How is the final tax liability determined?",
-    a: "Within each fiscal year, salary and regular bonuses are added up to give annual taxable income, and that year's progressive rates are applied to it. Monthly deductions are then subtracted, together with the tax, to estimate your take-home pay; they do not reduce the taxable income.",
+    a: "Salary and regular bonuses in each fiscal year are added up to get annual taxable income, and that year's progressive rates are applied. Monthly deductions and the tax are then subtracted to estimate your take-home pay. Deductions do not lower the taxable income.",
   },
   {
     q: "Is tax on a partial-year salary calculated differently?",

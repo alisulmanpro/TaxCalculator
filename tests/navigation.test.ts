@@ -11,10 +11,10 @@ const allLinks = mainNav.flatMap((item) =>
     : [item.href],
 );
 
-test("the menu has exactly the six top-level items, in order", () => {
+test("the menu has exactly the seven top-level items, in order", () => {
   assert.deepEqual(
     mainNav.map((item) => item.label),
-    ["Home", "Calculators", "Tax Guides", "FAQ", "About Us", "Contact Us"],
+    ["Home", "Calculators", "Tax Guides", "Blog", "FAQ", "About Us", "Contact Us"],
   );
 });
 

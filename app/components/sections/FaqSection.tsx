@@ -22,7 +22,7 @@ export interface FaqSectionProps {
 export default function FaqSection({
   badge = "Got questions?",
   title = "Frequently Asked Questions",
-  lead = "Clear answers about Pakistan income tax and how the calculator works.",
+  lead = "Short answers about Pakistan income tax and how the calculator works.",
   faqs,
   initialCount = faqs.length,
 }: FaqSectionProps) {

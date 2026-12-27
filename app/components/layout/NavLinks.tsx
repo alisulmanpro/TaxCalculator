@@ -7,7 +7,7 @@ import { calculatorPaths, mainNav, menuContains, type NavItem } from "@/lib/navi
 import { pages } from "@/lib/site";
 
 /** Same width as the CSS breakpoint in app/chrome.css where the full menu bar appears. */
-const DESKTOP = "(min-width: 920px)";
+const DESKTOP = "(min-width: 1024px)";
 /** How long a dropdown opened by hovering stays after the mouse leaves it, so a short slip does not close it. */
 const HOVER_CLOSE_MS = 180;
 

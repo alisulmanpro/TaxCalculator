@@ -42,7 +42,8 @@ tests/
 ## Routes
 - `/`: Single Year calculator. `/multi-year-calculator`: Multi-Year calculator. The mode tabs are real links.
 - `/about`, `/terms-of-use`, `/privacy-policy`, `/contact`, `/faqs`, `/income-tax-slabs`: information pages (see "Information Pages").
-- `/tax-news`: items from `lib/news.ts`, newest first, each with a category, a source link, a "Read more" link to the page of this site that explains it (`related`) and other pages on the topic (`more`). State only what the source says; never publish placeholder or invented news. A blue notice at the top points to the FBR and says the site is independent; `NewsTopics` groups the guides below the list. `RelatedNews` on the guides, `/income-tax-slabs` and `/faqs` links back to the items that point to that page, so a new item appears there by itself. There is no blog; `/blog` redirects here (`next.config.ts`).
+- `/tax-news`: items from `lib/news.ts`, newest first, each with a category, a source link, a "Read more" link to the page of this site that explains it (`related`) and other pages on the topic (`more`). State only what the source says; never publish placeholder or invented news. A blue notice at the top points to the FBR and says the site is independent; `NewsTopics` groups the guides below the list. `RelatedNews` on the guides, `/income-tax-slabs` and `/faqs` links back to the items that point to that page, so a new item appears there by itself.
+- `/blog`: article list with tag buttons and a search box (owner's request). Data and search: `lib/blog.ts` (no posts yet; add a post there after creating its page). UI: `app/components/blog/`. Search matches title, tag and summary; matches are marked. Never add placeholder or invented posts.
 - **Keyword ownership:** `docs/keyword-map.md` says which page serves which search intent. Check it before changing titles, headings or adding pages.
 - `/income-tax-slabs` shows the rate tables read from `lib/tax.ts`; the guide `/tax-guides/income-tax-slabs` explains how the system works. Keep them different so they do not duplicate each other.
 - `/tax-guides/understanding-tax-system`, `/tax-guides/income-tax-slabs`, `/tax-guides/tax-deductions-and-credits`, `/tax-guides/filing-your-tax-return`: Tax guide pages.
@@ -80,11 +81,11 @@ tests/
 - **Contrast:** text stays at least 7:1, on hover too: darken a hovered area, do not lighten it. Keep the focus ring orange.
 
 ## Main Navigation (`NavLinks.tsx`, `lib/navigation.ts`, styles in `app/chrome.css`)
-- **Items, in order, and no others:** Home, Calculators (dropdown only), Tax Guides (link plus dropdown), FAQ, About Us, Contact Us.
+- **Items, in order, and no others:** Home, Calculators (dropdown only), Tax Guides (link plus dropdown), Blog, FAQ, About Us, Contact Us.
 - **Calculators dropdown:** "All Tax Calculators" (`/#explore-calculators`), then every category and tool of `lib/tools-directory.ts`.
 - **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/income-tax-slabs`), Terms and Conditions, Privacy Policy. The label opens the `/tax-guides` index page.
 - **FAQ:** the `/faqs` page. (The home and multi-year pages keep their own `#faqs` section.)
-- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). On the menu bar a mouse over an item opens its dropdown and moving away closes it after a short delay; a click on a hover-opened dropdown keeps it open. Also opens on click, tap, Enter, Space or arrow keys (hover does nothing below 920px or for touch); one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
+- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). On the menu bar a mouse over an item opens its dropdown and moving away closes it after a short delay; a click on a hover-opened dropdown keeps it open. Also opens on click, tap, Enter, Space or arrow keys (hover does nothing below 1024px or for touch); one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 1024px it is a toggled panel with expanding groups. All links are in the server HTML.
 - `tests/navigation.test.ts` fails if a menu link has no page or section.
 
 ## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`, `/contact`, `/faqs`, `/income-tax-slabs`, tax guides)
@@ -114,8 +115,13 @@ tests/
 - **States:** `idle`, `submitting`, `success`, `error`. Success clears the fields and shows `SentPopup` (6 s, pauses on hover/focus, close button and Escape). Errors stay on screen with the text kept and an email link.
 - The Privacy Policy names Web3Forms: change the provider or the fields there too. Hidden `botcheck` box = honeypot.
 
+## Dark Theme and Urdu (header buttons, `HeaderTools.tsx`)
+- **Choices:** kept in local storage (`lib/preferences.ts`); the Privacy Policy says so. An inline script in `<head>` applies the theme before the first paint.
+- **Dark theme:** `app/dark.css` is generated from every other style sheet by `scripts/dark-theme.mjs`. After changing a colour run `pnpm theme` (a test fails until you do). Hand fixes go in `app/dark-extra.css`.
+- **Urdu:** `UrduTranslator.tsx` + `lib/urdu/dom.js` swap the text of the page for `public/i18n/ur.json` (keys are the English text with numbers as `{0}`); pages stay English for search engines. New or changed English text needs its Urdu entry, or it shows in English. Text split by a link is several entries. Button names of the IRIS portal and brand names stay in English. The PDF is English only.
+
 ## Home Page Section Order
-The cookie notice (`CookieNotice.tsx`, in the layout) sits at the bottom of the screen on every page until the visitor presses Accept; it stores only that it was accepted. Ads or analytics need a consent tool instead, not this notice.
+The cookie notice (`CookieNotice.tsx`, in the layout) sits at the bottom of the screen on every page until the visitor presses Accept; it stores only that it was accepted. It spans the full width of the screen. Ads or analytics need a consent tool instead, not this notice.
 Hero + calculator, How to use, "On this page" links, Common salaries (with salary examples), How to calculate (with the Rs. 150,000 example), Tax slabs, What the calculation includes, Compare tax years, Explore calculators, FAQ, Official sources and methodology (`methodologySources` in `lib/official-sources.ts`), Official resources, Learn more, Who we are, Quran reflection, Need help, footer (owner's order).
 - **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
 - **Need help (`HelpSection.tsx`):** a link to `/contact`. No form here.
@@ -133,7 +139,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
   - `site.taxRatesLastUpdated`: Last verified date for tax calculation rules and rates (e.g. `"14 November 2026"`).
   - `site.officialResourcesLastReviewed`: Last reviewed date for official government links and portals (e.g. `"14 November 2026"`).
 - **Date Accuracy Rule:** Dates must NEVER be automatically generated (no `Date.now()`, no `new Date()`, no build/deployment time auto-stamps). They must reflect actual human/agent verification activity against official FBR sources.
-- **Hero dates:** `Hero.tsx` (multi-year) lists `"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, `"Last updated: [site.taxRatesLastUpdated]"` and the free/private note as points with icons; the home hero shows `"Last updated: [site.taxRatesLastUpdated]"`; `PageHero` shows no date (except the filing and deductions guides, see "Dates").
+- **Hero dates:** `Hero.tsx` (multi-year) has the home hero's design (tagline pill, last word of the H1 in `#FFC47D`, four-line introduction) with two points (`"Updated for FY 2026–2027 (Tax Year 2027) FBR tax slabs"`, the free/private note) and the line `"Last updated: [site.taxRatesLastUpdated]"`; the home hero shows `"Last updated: [site.taxRatesLastUpdated]"`; `PageHero` shows no date (except the filing and deductions guides, see "Dates").
 - **Official Resources Badge (`ResourcesSection.tsx`):**
   - Displays `"Last reviewed: [site.officialResourcesLastReviewed]"` under the section heading.
 
@@ -151,7 +157,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
 ## Multi-Year Calculator Page Content Sections Architecture
 - **Placement:** Multi-Year Calculator page (`app/multi-year-calculator/page.tsx`) beneath `Hero` / `MultiYearCalculator`.
 - **Flow & Order (owner's order):**
-  1. `<Hero><MultiYearCalculator /></Hero>` (two-paragraph introduction from `page.tsx`), `<MultiYearCompareSection />`, the "On this page" links
+  1. `<Hero><MultiYearCalculator /></Hero>` (one short introduction from `page.tsx`, four lines on desktop), `<MultiYearCompareSection />`, the "On this page" links
   2. `<YearComparisonSection />` and `<SalaryScenariosSection />` (figures from `lib/examples.ts`)
   3. `<CalculationMethodSection />`, `<WhyTaxChangesSection />`, `<TaxYearsSection />` (the last two and the compare text are in `MultiYearContent.tsx`)
   4. `<ExploreCalculatorsSection />`, `<FaqSection initialCount={5} />`
@@ -168,7 +174,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
 - **Section 3: Official Resources (`ResourcesSection.tsx`):**
   - Eyebrow: `"OFFICIAL TAX REFERENCES"`.
   - Heading (H2): `"Official Pakistan Tax Resources"`.
-  - Lead: `"Access official government resources and FBR publications to verify tax slabs, income tax rules, and relevant tax information."`.
+  - Lead: `"Use these official government and FBR pages to check tax slabs, income tax rules and other tax information."`.
   - Shows the `"Last reviewed: [site.officialResourcesLastReviewed]"` indicator.
 - **Section 4: Quranic Ayah (`QuranReflection.tsx`):**
   - Same design as the home page (`variant="warm"`, no eyebrow).

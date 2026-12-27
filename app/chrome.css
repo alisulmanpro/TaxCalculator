@@ -55,7 +55,7 @@
 }
 /*
  * Main navigation (components/layout/NavLinks.tsx). Base rules are the small-screen menu:
- * a panel under the header with groups that expand in place. From 920px it becomes a menu bar
+ * a panel under the header with groups that expand in place. From 1024px it becomes a menu bar
  * with floating dropdowns.
  */
 .site-header {
@@ -189,7 +189,119 @@
   font-weight: 650;
   box-shadow: inset 3px 0 0 var(--orange);
 }
-@media (min-width: 920px) {
+/* ── Right end of the header: language buttons and theme button (HeaderTools.tsx) ── */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 2;
+  margin-left: auto;
+}
+.nav-root {
+  order: 3;
+}
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--tint);
+}
+.lang-switch button {
+  min-width: 40px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-align: center;
+}
+.lang-switch button[aria-pressed="true"] {
+  background: #0f5c45;
+  color: #fff;
+}
+.lang-long {
+  display: none;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--green);
+}
+.theme-toggle:hover {
+  background: var(--tint);
+}
+@media (max-width: 479.98px) {
+  .site-header-inner {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .brand-logo img {
+    height: 38px;
+  }
+  .header-tools {
+    gap: 6px;
+  }
+  .lang-switch button {
+    min-width: 34px;
+    padding: 0 6px;
+  }
+  .theme-toggle,
+  .nav-burger {
+    width: 40px;
+  }
+}
+/* The narrowest phones: everything a step smaller, so the header stays on one line. */
+@media (max-width: 359.98px) {
+  .site-header-inner {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .brand-logo img {
+    height: 32px;
+  }
+  .header-tools {
+    gap: 4px;
+  }
+  .lang-switch button {
+    min-width: 30px;
+    padding: 0 4px;
+  }
+  .theme-toggle,
+  .nav-burger {
+    width: 36px;
+  }
+}
+@media (min-width: 640px) {
+  .lang-long {
+    display: inline;
+  }
+  .lang-short {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Logo left, links in the middle of the page, buttons at the right end. */
+  .site-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+  }
+  .header-tools,
+  .nav-root {
+    order: 0;
+  }
+  .header-tools {
+    justify-self: end;
+    margin: 0;
+  }
   .nav-burger {
     display: none;
   }
@@ -207,7 +319,7 @@
   .site-nav .nav-list {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
   }
   .nav-item {
     position: relative;
@@ -354,7 +466,7 @@
   .nav-chevron {
     transition: transform 0.2s ease;
   }
-  @media (min-width: 920px) {
+  @media (min-width: 1024px) {
     /* visibility waits for the fade on closing, and changes at once on opening so focus can move in. */
     .nav-panel {
       transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;

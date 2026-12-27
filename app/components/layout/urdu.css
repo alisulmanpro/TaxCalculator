@@ -1,0 +1,61 @@
+/*
+ * Urdu view (html[lang="ur"]): Nastaliq lettering, right to left. The font files hold Arabic-script letters only,
+ * so Latin words and digits keep the site's usual font, and nothing is downloaded in English.
+ */
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  font-weight: 100 550;
+  font-display: swap;
+  src: url("../../fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  font-weight: 551 900;
+  font-display: swap;
+  src: url("../../fonts/noto-nastaliq-urdu-arabic-700-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+html[lang="ur"] {
+  --font-body: "Noto Nastaliq Urdu", var(--font-inter), system-ui, sans-serif;
+  --font-display: "Noto Nastaliq Urdu", var(--font-grotesk), system-ui, sans-serif;
+}
+html[lang="ur"] body,
+html[lang="ur"] body :is(h1, h2, h3, h4, button, input, textarea, select, text, tspan) {
+  font-family: var(--font-body);
+}
+/* Joined letters break apart with letter spacing, and Nastaliq needs tall lines. */
+html[lang="ur"] body * {
+  letter-spacing: 0 !important;
+}
+html[lang="ur"] body :is(p, li, dt, dd, td, th, a, label, button, summary, figcaption, span, strong, small) {
+  line-height: 2;
+}
+/* "!important": the headings' own rules are more specific, and tight Latin line heights make Urdu lines collide. */
+html[lang="ur"] body :is(h1, h2) {
+  line-height: 1.95 !important;
+}
+html[lang="ur"] body :is(h3, h4) {
+  line-height: 1.85 !important;
+}
+/* Drawings keep their own left-to-right layout. */
+html[lang="ur"] body svg {
+  direction: ltr;
+}
+/* Amounts and dates read left to right inside Urdu text. */
+html[lang="ur"] body input {
+  text-align: right;
+}
+/* The names on the language buttons do not change shape with the view. */
+html[lang="ur"] body .lang-switch button {
+  line-height: 1.5;
+}
+/* Arrows that point "onward" turn round. */
+html[lang="ur"] body .ph-crumbs li + li::before {
+  transform: rotate(-135deg);
+}
+html[lang="ur"] body .fx-theme .fx-hero .fx-hero-lead,
+html[lang="ur"] body .ph .ph-description {
+  line-height: 2.15;
+}

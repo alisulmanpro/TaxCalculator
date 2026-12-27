@@ -22,21 +22,20 @@ function HomeText() {
   return (
     <>
           <p className="fx-lead">
-            Find Tax Calculator uses published Pakistani income tax provisions and applicable salaried individual tax
-            slabs to estimate salary income tax.
+            Find Tax Calculator estimates salary income tax using Pakistan&apos;s published income tax law and
+            the slabs for salaried individuals.
           </p>
           <p className="fx-lead">
-            Our salary tax calculations are based on the selected fiscal year. The calculation considers annual taxable
-            salary, applicable slab rates and the additional inputs supported by the calculator.
+            Our salary tax calculations use the fiscal year you choose, your annual taxable salary, that
+            year&apos;s slab rates and any optional details you add.
           </p>
           <p className="fx-lead">
-            Tax laws and income tax rates can change through new Finance Acts and official amendments. We review the
-            calculation methodology and update the applicable rates when relevant official changes take effect.
+            New Finance Acts and official amendments can change tax laws and income tax rates. When an official
+            change takes effect, we check our calculation method and update the rates.
           </p>
           <p className="fx-lead">
-            This calculator is an independent estimation tool and is not affiliated with the Federal Board of Revenue
-            (FBR). Its results are intended for general informational purposes and should not replace professional tax
-            advice.
+            This calculator is an independent tool and is not affiliated with the Federal Board of Revenue
+            (FBR). Its results are general information only and do not replace professional tax advice.
           </p>
     </>
   );
