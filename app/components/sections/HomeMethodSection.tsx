@@ -36,22 +36,20 @@ export default function HomeMethodSection() {
             titleId="how-to-calculate-title"
           />
           <p className="fx-lead">
-            Income tax on salary in Pakistan is calculated using the applicable annual taxable income slabs for the
-            selected tax year. Instead of applying one tax rate to your entire salary, Pakistan uses a progressive tax
-            system in which different portions of taxable income are taxed at different rates.
+            Income tax on salary in Pakistan is calculated using the annual taxable income slabs of the tax year
+            you choose. Pakistan has a progressive tax system: there is no single rate on your whole salary, and
+            each part of your taxable income has its own rate.
           </p>
           <p className="fx-lead">
-            To estimate your annual salary tax, your monthly salary is converted into annual income. Any applicable
-            taxable salary bonus is also considered. The resulting taxable income is then calculated against the
-            relevant FBR salary tax slabs.
+            To estimate your annual salary tax, we turn your monthly salary into yearly income and add any
+            taxable bonus. Then the FBR salary tax slabs are applied to that taxable income.
           </p>
           <p className="fx-lead">
-            Once your estimated annual tax is determined, the calculator provides an average monthly tax amount and
-            your estimated take-home salary.
+            The calculator then shows your average monthly tax and your estimated take-home salary.
           </p>
           <p className="fx-lead">
-            The actual amount deducted by an employer may differ because of bonuses, salary changes during the year,
-            applicable allowances, previous tax deductions and other adjustments.
+            Your employer may deduct a different amount because of bonuses, salary changes during the year,
+            allowances, tax already deducted and other adjustments.
           </p>
           <p className="fx-lead">
             <Link className="fx-text-link" href="/tax-guides/income-tax-slabs">
@@ -62,7 +60,7 @@ export default function HomeMethodSection() {
 
         <div className="method-example">
           <h3>Example – Tax on Rs. 150,000 Monthly Salary</h3>
-          <p>FY 2026–27. Illustrative salaried-income calculation. Assumes no additional income or other adjustments.</p>
+          <p>FY 2026–27. An example for salary income, with no other income or adjustments.</p>
           <table>
             <thead>
               <tr>

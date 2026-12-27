@@ -6,19 +6,19 @@ const inputs: { icon: IconName; tone: string; title: string; text: string }[] = 
     icon: "gift",
     tone: "bonus",
     title: "Annual Bonus",
-    text: "Include a taxable annual bonus to understand its potential effect on your total yearly salary tax.",
+    text: "Add a taxable annual bonus to see how it changes your yearly salary tax.",
   },
   {
     icon: "receipt",
     tone: "deductions",
     title: "Monthly Deductions",
-    text: "Enter the monthly deductions supported by the calculator to calculate the relevant salary estimate.",
+    text: "Enter monthly deductions, such as provident fund, to see your take-home salary after them.",
   },
   {
     icon: "fileCheck",
     tone: "withheld",
     title: "Tax Already Withheld",
-    text: "Add income tax already deducted or paid during the year to help estimate any remaining tax liability.",
+    text: "Add income tax already deducted or paid this year to see how much is still left to pay.",
   },
 ];
 
@@ -31,14 +31,13 @@ export default function CalculationIncludesSection() {
           <SectionHeader
             title="What Does Your Salary Tax Calculation Include?"
             titleId="calculation-includes-title"
-            lead="A salary tax estimate can involve more than your regular monthly salary. Changes in earnings, bonuses and tax already deducted during the year can affect the final amount of tax payable."
+            lead="Your monthly salary is not the only thing that counts. A pay change, a bonus or tax already deducted during the year can change the tax you still have to pay."
           />
           <p className="fx-lead">
-            Find Tax Calculator provides optional inputs to help you account for additional salary information:
+            Find Tax Calculator has optional fields for these details:
           </p>
           <p className="fx-lead">
-            By considering these additional inputs, you can get a more informative salary tax estimate than a
-            calculation based on monthly gross salary alone.
+            Filling them in gives you a closer salary tax estimate than your gross monthly salary alone.
           </p>
         </div>
         <ul className="includes-list">

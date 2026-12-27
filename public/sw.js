@@ -24,6 +24,7 @@ const PAGES = [
   "/tax-guides/filing-your-tax-return",
   "/faqs",
   "/tax-news",
+  "/blog",
   "/about",
   "/contact",
   "/privacy-policy",

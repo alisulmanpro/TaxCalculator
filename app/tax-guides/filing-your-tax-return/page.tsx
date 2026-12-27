@@ -270,7 +270,7 @@ const sections: DocSection[] = [
     icon: "target",
     body: (
       <>
-        <p>Filing is not just a legal duty. It can save you real money and trouble.</p>
+        <p>Filing is a legal duty, and it can also save you money and trouble.</p>
         <ul className="fr-grid fr-cards">
           {BENEFITS.map((item) => (
             <li key={item.title}>
@@ -292,7 +292,7 @@ const sections: DocSection[] = [
     icon: "document",
     body: (
       <>
-        <p>Collect these before you open IRIS. It will save you a lot of back and forth. Tick each one as you get it.</p>
+        <p>Collect these before you open IRIS. Then you will not have to stop halfway. Tick each one as you get it.</p>
         <div className="fr-print">
           <p className="fr-print-only fr-print-title">Documents for your income tax return (Tax Year 2026)</p>
           <ul className="fr-checklist">
@@ -1002,8 +1002,8 @@ export default function FilingReturnPage() {
               deducted, complete your wealth statement, pay any balance and submit.
             </p>
             <p>
-              Filing is easier than it looks. Maybe this is your first return, or you just want to know what changed in the form:
-              this guide takes you from FBR registration to final submission, one simple step at a time.
+              Is this your first return, or do you want to know what changed in the form? This guide takes you
+              from FBR registration to final submission, step by step.
             </p>
           </div>
 

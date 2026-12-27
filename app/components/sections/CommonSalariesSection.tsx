@@ -51,7 +51,7 @@ export default function CommonSalariesSection() {
             eyebrowInTitle
             title="What does your salary look like after tax?"
             titleId="common-salaries-title"
-            lead="Find out how much income tax you may pay on different monthly salary amounts in Pakistan for FY 2026–27. The table below shows estimated monthly income tax, annual tax liability and take-home salary for common salary ranges. These examples make it easier to understand how FBR salary tax slabs affect your earnings."
+            lead="See how much income tax you may pay on common monthly salaries in Pakistan for FY 2026–27. The table shows estimated monthly income tax, annual tax liability and take-home salary, so you can see what FBR salary tax slabs do to your pay."
           />
 
           <div className="tax-table-wrap">

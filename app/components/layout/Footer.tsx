@@ -21,6 +21,7 @@ const usefulLinks = [
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
   { label: "FAQs", href: pages.faqs.path },
+  { label: pages.blog.navLabel, href: pages.blog.path },
   { label: pages.news.navLabel, href: pages.news.path },
   { label: "Terms of Use", href: "/terms-of-use" },
   { label: "Privacy Policy", href: "/privacy-policy" },

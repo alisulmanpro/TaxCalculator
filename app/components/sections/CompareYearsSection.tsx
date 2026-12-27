@@ -9,16 +9,16 @@ export default function CompareYearsSection() {
       <div className="fx-wrap compare-years scroll-reveal">
         <SectionHeader title="Compare Salary Tax Across Different Tax Years" titleId="compare-years-title" />
         <p className="fx-lead">
-          Income tax rates and salary tax slabs can change from one fiscal year to another. A salary that results in a
-          particular tax liability in one year may have a different tax outcome in another year.
+          Income tax rates and salary tax slabs can change every fiscal year, so the same salary can carry a
+          different tax liability in another year.
         </p>
         <p className="fx-lead">
-          Use our Multi-Year Income Tax Calculator to compare salary tax across available fiscal years. This helps you
-          understand how changes in FBR tax slabs affect your annual tax liability and take-home salary.
+          Use our Multi-Year Income Tax Calculator to compare salary tax across the fiscal years it covers. You will see how changes in FBR tax slabs
+          move your annual tax liability and take-home salary.
         </p>
         <p className="fx-lead">
-          Whether you are reviewing an earlier tax year or comparing your current and previous salary tax estimates,
-          selecting the correct fiscal year is essential for an accurate calculation.
+          Checking an earlier tax year, or comparing it with this one? Choose the right fiscal year, or the
+          result will be wrong.
         </p>
         <p className="fx-lead">
           <Link className="fx-text-link" href={pages.multiYear.path}>

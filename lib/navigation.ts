@@ -55,6 +55,7 @@ export const mainNav: NavItem[] = [
       },
     ],
   },
+  { type: "link", label: "Blog", href: pages.blog.path },
   { type: "link", label: "FAQ", href: pages.faqs.path },
   { type: "link", label: "About Us", href: "/about" },
   { type: "link", label: "Contact Us", href: "/contact" },

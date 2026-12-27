@@ -14,9 +14,9 @@ export const author = {
   linkedinUrl: "https://www.linkedin.com/in/mohsin-raza-82583939a/",
   /** One paragraph each. Written from what he supplied; the site's own scope (salaried people) is kept accurate. */
   bio: [
-    "Mohsin Raza is a full-stack web developer and SEO specialist in Pakistan who builds high-performance web applications and data-driven search strategies. He is currently studying for a Bachelor's degree in Software Engineering at Virtual University of Pakistan, and he helps businesses and online platforms improve their Google rankings, attract organic traffic and build a strong digital presence.",
-    "His work covers backend and frontend web development, technical SEO, Core Web Vitals optimization, structured data (Schema markup) and Generative Engine Optimization (GEO). He has hands-on experience with Python, Django, Next.js, JavaScript and REST APIs, and he combines clean software engineering with practical SEO to fix technical issues, improve site speed and make sites easier to find in search.",
-    "He is the founder of FindTaxCalculator.com, built to help salaried people in Pakistan calculate their income tax and take-home pay and understand the tax slabs through fast, free and accessible online calculators.",
+    "Mohsin Raza is a full-stack web developer and SEO specialist in Pakistan who builds fast web applications and search strategies based on data. He is studying for a Bachelor's degree in Software Engineering at Virtual University of Pakistan, and he helps businesses and online platforms rank better on Google, get organic traffic and build a strong presence online.",
+    "He works on backend and frontend web development, technical SEO, Core Web Vitals, structured data (Schema markup) and Generative Engine Optimization (GEO). He has hands-on experience with Python, Django, Next.js, JavaScript and REST APIs, and he uses both coding and SEO to fix technical problems, make sites faster and help people find them in search.",
+    "He founded FindTaxCalculator.com to help salaried people in Pakistan calculate their income tax and take-home pay, and understand the tax slabs, with fast and free online calculators.",
   ],
   /** Areas of work shown as tags under the bio and listed as `knowsAbout` in the structured data. */
   focus: [

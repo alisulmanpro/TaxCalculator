@@ -5,7 +5,7 @@ export const calculationSteps = [
   {
     step: "01",
     title: "Enter Your Salary",
-    text: "Enter your monthly salary. Use the same income amount when comparing different tax years to make the comparison meaningful.",
+    text: "Enter your monthly salary. To compare tax years fairly, use the same amount for each.",
   },
   {
     step: "02",
@@ -15,12 +15,12 @@ export const calculationSteps = [
   {
     step: "03",
     title: "Apply the Relevant FBR Tax Slabs",
-    text: "The calculator uses the salary income tax rates applicable to each selected tax year rather than applying today's rates to every historical year.",
+    text: "The calculator applies each tax year&apos;s own salary income tax rates. It does not use today&apos;s rates for older years.",
   },
   {
     step: "04",
     title: "Review the Comparison",
-    text: "Compare the calculated tax amounts and other results displayed by the calculator to understand how your estimated salary tax changes between years.",
+    text: "Compare the tax and other results to see how your estimated salary tax changes between years.",
   },
 ];
 
@@ -35,9 +35,8 @@ export default function CalculationMethodSection() {
           titleId="calc-method-title"
           lead={
             <>
-              Pakistan&apos;s tax year runs from 1 July to 30 June. When your salary changes or you
-              start a new job, your income may fall across multiple fiscal years. Here&apos;s how the
-              calculator handles these periods.
+              Pakistan&apos;s tax year runs from 1 July to 30 June. If your salary changes or you start a new job, your income may fall in more than one fiscal year.
+              Here is how the calculator handles it.
             </>
           }
         />

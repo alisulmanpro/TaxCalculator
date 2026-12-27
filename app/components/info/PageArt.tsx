@@ -333,6 +333,27 @@ function News() {
   );
 }
 
+/* ── Blog: a stack of articles and a search glass ── */
+function Blog() {
+  return (
+    <>
+      <g transform="rotate(-7 110 120)">
+        <rect x="44" y="40" width="130" height="164" rx="14" fill={edge} fillOpacity="0.55" />
+      </g>
+      <rect x="62" y="30" width="146" height="176" rx="14" fill={paper} />
+      <rect x="78" y="46" width="114" height="54" rx="8" fill="#e3f1e9" />
+      <path d="M86 92l28-24l18 14l24-28l28 38" fill="none" stroke={green} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="78" y="112" width="78" height="10" rx="5" fill={green} />
+      <Lines x={78} y={134} widths={[114, 96, 110, 70]} gap={15} />
+      <g className="page-art-pop">
+        <path d="M214 172l26 28" stroke={amber} strokeWidth="14" strokeLinecap="round" />
+        <circle cx="196" cy="152" r="30" fill="#e3f1e9" fillOpacity="0.92" stroke={orange} strokeWidth="8" />
+        <Lines x={182} y={142} widths={[28, 22]} gap={13} fill={green} />
+      </g>
+    </>
+  );
+}
+
 /* ── About: looking closely at a salary slip ── */
 function About() {
   return (
@@ -477,6 +498,7 @@ const drawings = {
   guideFiling: Filing,
   faqs: Faqs,
   news: News,
+  blog: Blog,
   about: About,
   contact: Contact,
   privacy: Privacy,
