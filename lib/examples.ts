@@ -26,6 +26,23 @@ export const yearComparison = [100_000, 200_000, 300_000, 500_000, 1_000_000].ma
   return { monthly, previous, current, saving: previous - current };
 });
 
+/** Monthly salary of the step-by-step example on /income-tax-slabs (FY 2026–27, no bonus). */
+export const SLAB_EXAMPLE_MONTHLY = 200_000;
+export const SLAB_EXAMPLE_BONUS = 200_000;
+export const slabExample = (() => {
+  const result = calculateTax({ income: SLAB_EXAMPLE_MONTHLY * 12, year: "2026" });
+  const withBonus = calculateTax({ income: SLAB_EXAMPLE_MONTHLY * 12 + SLAB_EXAMPLE_BONUS, year: "2026" });
+  return {
+    annual: result.income,
+    tax: result.tax,
+    monthlyTax: result.tax / 12,
+    /** The slabs the salary reaches, in order. */
+    bands: result.bands.filter((band) => band.income > 0),
+    annualWithBonus: withBonus.income,
+    taxWithBonus: withBonus.tax,
+  };
+})();
+
 const period = (id: number, start: string, end: string, salary: number): SalaryPeriod => ({
   id,
   start,

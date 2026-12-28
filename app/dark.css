@@ -2419,6 +2419,90 @@
     color: #1c1206;
   }
 
+  /* app/income-tax-slabs/slabs.css */
+  html[data-theme="dark"] .sl-box {
+    border-color: #385241;
+    background-color: #192e22;
+  }
+  html[data-theme="dark"] .sl-box[data-tone="no"] {
+    border-color: #5a4730;
+    background-color: #322615;
+  }
+  html[data-theme="dark"] .sl-box h3 {
+    color: #eef2f0;
+  }
+  html[data-theme="dark"] .sl-box h3 svg {
+    color: #7beac9;
+  }
+  html[data-theme="dark"] .sl-box[data-tone="no"] h3 svg {
+    color: #f4bc7b;
+  }
+  html[data-theme="dark"] .sl-year {
+    color: #eef2f0;
+  }
+  html[data-theme="dark"] .sl-year svg {
+    color: #7beac9;
+  }
+  html[data-theme="dark"] .sl-year-name {
+    background-color: #1c3828;
+  }
+  html[data-theme="dark"] .sl-c0 {
+    fill: #c4dbce;
+    background-color: #273f31;
+  }
+  html[data-theme="dark"] .sl-c1 {
+    fill: #6fbf9b;
+    background-color: #6fbf9b;
+  }
+  html[data-theme="dark"] .sl-c2 {
+    fill: #77eec7;
+    background-color: #0f7a57;
+  }
+  html[data-theme="dark"] .sl-c3 {
+    fill: #f28c28;
+    background-color: #f28c28;
+  }
+  html[data-theme="dark"] .sl-result > div {
+    background-color: #0f5c45;
+    color: #fff;
+  }
+  html[data-theme="dark"] .sl-result strong {
+    color: #fff;
+  }
+  html[data-theme="dark"] .sl-card {
+    border-color: #385241;
+  }
+  html[data-theme="dark"] .sl-card h4 {
+    color: #eef2f0;
+  }
+  html[data-theme="dark"] .sl-track {
+    fill: #e8efeb;
+  }
+  html[data-theme="dark"] .sl-old {
+    fill: #9bb0a5;
+  }
+  html[data-theme="dark"] .sl-new {
+    fill: #77eec7;
+  }
+  html[data-theme="dark"] .sl-diff {
+    background-color: #1c3828;
+    color: #7beacb;
+  }
+  html[data-theme="dark"] .sl-diff[data-same] {
+    background-color: #22322c;
+    color: #cbd7d1;
+  }
+  html[data-theme="dark"] .sl-step {
+    border-color: #385241;
+    background-color: #192e22;
+  }
+  html[data-theme="dark"] .sl-step strong {
+    color: #eef2f0;
+  }
+  html[data-theme="dark"] .sl-arrow {
+    color: #7beac9;
+  }
+
   /* app/tax-guides/filing-your-tax-return/filing-guide.css */
   html[data-theme="dark"] .fr-guide code {
     background-color: #1f3629;
