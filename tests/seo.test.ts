@@ -86,7 +86,9 @@ test("indexing: every page file is listed (so it reaches sitemap.xml) and none o
   const appDir = new URL("../app/", import.meta.url);
   const files = readdirSync(appDir, { recursive: true, encoding: "utf8" })
     .map((file) => file.replaceAll("\\", "/"))
-    .filter((file) => file === "page.tsx" || file.endsWith("/page.tsx"));
+    .filter((file) => file === "page.tsx" || file.endsWith("/page.tsx"))
+    // Blog posts (app/blog/[slug]) come from lib/posts.ts and reach sitemap.xml from there: see tests/blog.test.ts.
+    .filter((file) => !file.includes("["));
   const listed = new Set(Object.values(pages).map((page) => page.path));
   for (const file of files) {
     const path = `/${file.replace(/\/?page\.tsx$/, "")}`;

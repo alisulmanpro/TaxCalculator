@@ -112,7 +112,8 @@
 .bl-grid > li:last-child {
   border-bottom: 0;
 }
-.bl-results .bl-item {
+.bl-results .bl-item,
+.bp-related .bl-item {
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -121,7 +122,8 @@
   color: #24352e;
   text-decoration: none;
 }
-.bl-results .bl-item:hover .bl-title {
+.bl-results .bl-item:hover .bl-title,
+.bp-related .bl-item:hover .bl-title {
   text-decoration: underline;
 }
 .bl-thumb {

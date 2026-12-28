@@ -2117,7 +2117,7 @@ body:has(> main.fx-theme) {
   color: #17406d;
 }
 .fx-theme .lvl-bar-low {
-  background: #2e9e5b !important;
+  background: #1f7a45 !important;
   color: #fff !important;
 }
 .fx-theme .lvl-bar-mid {

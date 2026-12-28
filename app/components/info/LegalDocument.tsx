@@ -26,6 +26,7 @@ export default function LegalDocument({
   icons = false,
   tocExtra = [],
   aside,
+  intro,
 }: {
   sections: DocSection[];
   label: string;
@@ -37,6 +38,8 @@ export default function LegalDocument({
   tocExtra?: { href: string; title: string; icon: IconName }[];
   /** A box under the contents list, shown beside the document on wide screens only. */
   aside?: ReactNode;
+  /** Shown at the top of the document, before the first section (a blog post's quick answer). Not in the contents list. */
+  intro?: ReactNode;
 }) {
   const contents = (
     <nav className="ft-toc" aria-label={`${label} contents`}>
@@ -81,6 +84,7 @@ export default function LegalDocument({
       )}
 
       <article className="ft-sheet" aria-label={label}>
+        {intro ? <div className="ft-section ft-intro" data-plain="">{intro}</div> : null}
         {sections.map((section, index) => {
           const icon = !numbered && icons ? section.icon : undefined;
           return (

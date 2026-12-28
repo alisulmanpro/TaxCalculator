@@ -354,6 +354,40 @@ function Blog() {
   );
 }
 
+/* ── A blog post: an open article with a highlighted answer, a small table and a calculator ── */
+function Article() {
+  return (
+    <>
+      <rect x="40" y="26" width="150" height="182" rx="14" fill={paper} />
+      <rect x="56" y="42" width="84" height="11" rx="5.5" fill={green} />
+      <Lines x={56} y={62} widths={[118, 96]} gap={13} />
+      <rect x="56" y="92" width="118" height="40" rx="8" fill="#e3f1e9" stroke={edge} strokeWidth="2" />
+      <rect x="64" y="101" width="5" height="22" rx="2.5" fill={orange} />
+      <Lines x={76} y={102} widths={[88, 70]} gap={12} fill={mid} />
+      <g>
+        {[0, 1, 2].map((row) => (
+          <g key={row}>
+            <rect x="56" y={144 + row * 18} width="54" height="12" rx="4" fill={row === 0 ? green : line} />
+            <rect x="116" y={144 + row * 18} width="58" height="12" rx="4" fill={row === 0 ? green : "#e3f1e9"} />
+          </g>
+        ))}
+      </g>
+      <g className="page-art-pop">
+        <rect x="170" y="108" width="68" height="88" rx="12" fill={forest} stroke={mint} strokeWidth="4" />
+        <rect x="180" y="118" width="48" height="18" rx="4" fill={mint} />
+        {[0, 1, 2].map((row) =>
+          [0, 1, 2].map((col) => (
+            <rect key={`${row}-${col}`} x={180 + col * 17} y={144 + row * 16} width="12" height="10" rx="3" fill={row === 2 && col === 2 ? orange : edge} />
+          )),
+        )}
+      </g>
+      <Badge x={196} y={48}>
+        <Tick x={196} y={49} size={1.4} width={4} />
+      </Badge>
+    </>
+  );
+}
+
 /* ── About: looking closely at a salary slip ── */
 function About() {
   return (
@@ -499,6 +533,7 @@ const drawings = {
   faqs: Faqs,
   news: News,
   blog: Blog,
+  article: Article,
   about: About,
   contact: Contact,
   privacy: Privacy,

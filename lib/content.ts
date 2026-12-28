@@ -1,8 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //  CONTENT LIST — everything that appears on the Sitemap page (/sitemap) and in sitemap.xml.
-//  Pages come from `pages` in lib/site.ts (add a page there and it shows up everywhere).
+//  Pages come from `pages` in lib/site.ts, blog posts from lib/posts.ts (add one there and it shows up everywhere).
 // ─────────────────────────────────────────────────────────────────────────────
 import { absoluteUrl, pages } from "./site.ts";
+import { postModified, postPath, posts } from "./posts.ts";
 
 export type ContentEntry = {
   title: string;
@@ -22,5 +23,16 @@ export function getPageEntries(): ContentEntry[] {
     url: absoluteUrl(p.path),
     description: p.description,
     updated: p.sitemap.lastModified,
+  }));
+}
+
+/** Blog posts, newest first (lib/posts.ts). Listed on /sitemap after the pages. */
+export function getPostEntries(): ContentEntry[] {
+  return posts.map((post) => ({
+    title: post.seoTitle ?? post.title,
+    path: postPath(post),
+    url: absoluteUrl(postPath(post)),
+    description: post.description,
+    updated: postModified(post),
   }));
 }
