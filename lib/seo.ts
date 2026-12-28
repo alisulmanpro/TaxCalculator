@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, fullTitle, pageDates, pages, site, socialLinks, type CalculatorKey, type PageKey } from "./site";
 import type { Faq } from "./faqs";
 import { author } from "./author";
+import { postModified, postPath, wordCount, type Post } from "./posts";
 
 /** Metadata for one page (title, description, canonical, social cards). */
 export function pageMetadata(key: PageKey): Metadata {
@@ -234,5 +235,118 @@ export function infoPageJsonLd(
         ],
       },
     ],
+  };
+}
+
+/* ───────────────────────────── Blog posts (data: lib/posts.ts) ───────────────────────────── */
+
+/** Title, description, canonical and an "article" social card for one post. The share image is opengraph-image.tsx. */
+export function blogPostMetadata(post: Post): Metadata {
+  const path = postPath(post);
+  const title = post.seoTitle ?? post.title;
+  return {
+    title,
+    description: post.description,
+    alternates: { canonical: path },
+    authors: [{ name: site.shortName, url: absoluteUrl("/about") }],
+    openGraph: {
+      type: "article",
+      url: absoluteUrl(path),
+      siteName: site.name,
+      locale: site.locale,
+      title: `${title} | ${site.name}`,
+      description: post.description,
+      publishedTime: post.published,
+      modifiedTime: postModified(post),
+      section: post.tag,
+      tags: [post.tag],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${site.name}`,
+      description: post.description,
+      ...(site.twitterHandle ? { site: `@${site.twitterHandle}`, creator: `@${site.twitterHandle}` } : {}),
+    },
+  };
+}
+
+/**
+ * WebPage + BlogPosting + FAQPage + BreadcrumbList for one post. The byline on the page is the site itself, so the
+ * Organization is the author. `citation` lists the sources linked at the end of the post.
+ */
+export function blogPostJsonLd(post: Post) {
+  const url = absoluteUrl(postPath(post));
+  const blogUrl = absoluteUrl(pages.blog.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: post.seoTitle ?? post.title,
+        description: post.description,
+        inLanguage: site.language,
+        isPartOf: { "@id": ids.website },
+        breadcrumb: { "@id": `${url}#breadcrumbs` },
+        datePublished: post.published,
+        dateModified: postModified(post),
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        image: `${url}/opengraph-image`,
+        inLanguage: site.language,
+        datePublished: post.published,
+        dateModified: postModified(post),
+        author: { "@id": ids.org },
+        publisher: { "@id": ids.org },
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        isPartOf: { "@id": `${blogUrl}#webpage` },
+        articleSection: post.tag,
+        about: { "@type": "Thing", name: "Pakistan salaried-person income tax" },
+        wordCount: wordCount(post),
+        citation: post.sources.map((source) => source.url),
+      },
+      ...(post.faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: post.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumbs`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl(pages.home.path) },
+          { "@type": "ListItem", position: 2, name: pages.blog.navLabel, item: blogUrl },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** The articles listed on /blog, in the order shown, for search engines and AI answers. */
+export function blogListJsonLd(cards: { href: string; title: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${absoluteUrl(pages.blog.path)}#articles`,
+    itemListElement: cards.map((card, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: absoluteUrl(card.href),
+      name: card.title,
+    })),
   };
 }

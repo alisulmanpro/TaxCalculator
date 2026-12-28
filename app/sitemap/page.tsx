@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/app/components/info/PageHero";
 import SitemapBrowser from "@/app/components/sitemap/SitemapBrowser";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { getPageEntries } from "@/lib/content";
+import { getPageEntries, getPostEntries } from "@/lib/content";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { pages, site } from "@/lib/site";
 
@@ -19,7 +19,7 @@ export default function SitemapPage() {
         description={pages.sitemap.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: pages.sitemap.navLabel }]}
       />
-      <SitemapBrowser pages={getPageEntries()} siteName={site.name} siteUrl={site.url} />
+      <SitemapBrowser pages={[...getPageEntries(), ...getPostEntries()]} siteName={site.name} siteUrl={site.url} />
     </main>
   );
 }

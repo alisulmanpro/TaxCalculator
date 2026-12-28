@@ -1,0 +1,314 @@
+/*
+ * One blog post (/blog/<slug>). The frame is the site's document layout (info.css: contents list on the left from
+ * 1000px, white sheet); these rules add the parts only a post has. Scoped to .bp- classes.
+ */
+
+/* Quick answer at the top of the sheet. */
+.bp-page .ft-intro {
+  padding-bottom: 6px;
+}
+.bp-answer {
+  padding: 16px 18px;
+  border: 1px solid #bfdacb;
+  border-left: 5px solid var(--ft-green);
+  border-radius: 12px;
+  background: var(--ft-tint);
+}
+.bp-answer p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.bp-answer .bp-answer-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: var(--ft-green);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Numbered steps: a green number beside a short title and one line. */
+.bp-steps {
+  display: grid;
+  gap: 12px;
+}
+.bp-steps > li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.bp-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--ft-green);
+  color: #fff;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+.ft-prose .bp-steps h3 {
+  margin: 4px 0 2px;
+  font-size: 16px;
+}
+.bp-steps p {
+  margin: 0;
+}
+.bp-ordered {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.bp-ordered li + li {
+  margin-top: 8px;
+}
+
+/* Tables and pictures */
+.bp-table,
+.bp-figure {
+  margin: 18px 0 0;
+}
+.bp-table caption {
+  padding: 12px 16px;
+  color: var(--ft-heading);
+  font-weight: 700;
+  text-align: left;
+}
+.bp-table th,
+.bp-table td {
+  padding: 10px 16px;
+  border-top: 1px solid var(--ft-line);
+  text-align: left;
+}
+.bp-table thead th {
+  background: var(--ft-tint);
+  color: var(--ft-heading);
+  font-size: 14px;
+}
+.bp-table tbody th {
+  color: var(--ft-heading);
+  font-weight: 650;
+}
+.bp-table figcaption,
+.bp-figure figcaption {
+  margin-top: 8px;
+  color: var(--ft-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.bp-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* Calculator card: in the text (wide) and beside the contents list (compact). */
+.bp-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0a3f30 0%, #0f5c45 100%);
+  color: #fff;
+}
+.bp-calc-icon {
+  display: none;
+}
+.bp-calc p {
+  margin: 0;
+  color: #e6f2ec;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.bp-calc .bp-calc-title {
+  margin-bottom: 4px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 750;
+}
+.ft-page .bp-calc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ft-green);
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.ft-page .bp-calc-button:hover {
+  background: var(--ft-tint);
+  color: var(--ft-forest);
+}
+.bp-calc a:focus-visible {
+  outline-color: #fff;
+}
+@media (min-width: 700px) {
+  .bp-calc:not(.bp-calc-compact) {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+  }
+  .bp-calc:not(.bp-calc-compact) .bp-calc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffc47d;
+  }
+}
+.bp-calc-compact {
+  margin: 0;
+  padding: 16px;
+}
+.bp-calc-compact .bp-calc-title {
+  font-size: 16px;
+}
+.bp-calc-compact p {
+  font-size: 14.5px;
+}
+.ft-page .bp-calc-compact .bp-calc-button {
+  justify-self: stretch;
+}
+
+/* Questions: the site's open/close list, inside the sheet. */
+.bp-faq {
+  margin-top: 4px;
+}
+.bp-faq summary h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Sources */
+.bp-sources {
+  counter-reset: source;
+}
+.bp-sources > li {
+  position: relative;
+  padding-left: 30px;
+  counter-increment: source;
+}
+.bp-sources > li + li {
+  margin-top: 8px;
+}
+.bp-sources > li::before {
+  content: counter(source) ".";
+  position: absolute;
+  left: 0;
+  color: var(--ft-green);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+.ft-prose .bp-checked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ft-forest);
+  font-size: 15px;
+  font-weight: 600;
+}
+.bp-checked svg {
+  flex: none;
+  color: var(--ft-green);
+}
+.ft-prose .bp-disclaimer {
+  color: var(--ft-muted);
+  font-size: 14.5px;
+}
+
+/* Related articles and the two buttons under them. */
+.bp-related {
+  padding-top: 8px;
+}
+.bp-related h2 {
+  margin-bottom: 4px;
+}
+@media (min-width: 1000px) {
+  .bp-related .bp-related-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bp-related .bp-related-grid > li {
+    border-bottom: 0;
+  }
+}
+.bp-next {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+.ft-page .bp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--ft-green);
+  border-radius: 12px;
+  background: var(--ft-green);
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+}
+.ft-page .bp-button:hover {
+  border-color: var(--ft-forest);
+  background: var(--ft-forest);
+  color: #fff;
+}
+.ft-page .bp-button-ghost {
+  background: #fff;
+  color: var(--ft-green);
+}
+.ft-page .bp-button-ghost:hover {
+  background: var(--ft-tint);
+  color: var(--ft-forest);
+}
+@media (min-width: 600px) {
+  .bp-next {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* A post title is long: the last breadcrumb stays on one line and is cut with "…" (the full title is the H1 below). */
+.bp-page .ph-crumbs ol {
+  flex-wrap: nowrap;
+}
+.bp-page .ph-crumbs li {
+  flex: none;
+  white-space: nowrap;
+}
+.bp-page .ph-crumbs li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.bp-page .ph-crumbs [aria-current] {
+  display: block;
+  overflow: hidden;
+  line-height: 32px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

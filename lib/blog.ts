@@ -1,8 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  BLOG — the list behind /blog and its search. No posts yet.
-//
-//  To publish one: create the article page (app/blog/<slug>/page.tsx, listed in `pages` in lib/site.ts and
-//  in public/sw.js), then add an entry to `blogPosts`. A new tag goes into `blogTags` first.
+//  BLOG — tags, the card shape and the search behind /blog. Small and safe for the browser bundle.
+//  The articles themselves are in lib/posts.ts (server side). A new tag goes into `blogTags` first.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** The tag buttons after "All". */
@@ -22,8 +20,6 @@ export type BlogPost = {
   /** Small picture in /public, e.g. "/blog/tax-on-bonus.webp". */
   image?: string;
 };
-
-export const blogPosts: BlogPost[] = [];
 
 /** The words typed in the search box, in lower case, each once. */
 export const searchWords = (query: string) => [...new Set(query.toLowerCase().split(/\s+/).filter(Boolean))];
