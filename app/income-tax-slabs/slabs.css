@@ -271,3 +271,55 @@ html[dir="rtl"] .sl-row svg {
     margin-inline-end: 5px;
   }
 }
+
+/* Under the FY 2026–27 table (a dark panel): links to the tables of the other years. */
+.sl-years {
+  margin-top: 16px;
+}
+.ft-prose .sl-years p {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.ft-prose .sl-years ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.ft-prose .sl-years li {
+  padding: 0;
+}
+.ft-prose .sl-years li + li {
+  margin-top: 0;
+}
+.ft-prose .sl-years li::before {
+  content: none;
+}
+.ft-page .ft-prose .sl-years a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.ft-page .ft-prose .sl-years a:hover {
+  background: rgb(0 0 0 / 0.18);
+  color: #ffffff;
+}
+.ft-page .ft-prose .sl-years li > a::after {
+  content: none;
+}
+.ft-page .ft-section.dk-panel .ft-prose .sl-years ul li {
+  padding: 0;
+  border: 0;
+}
+.ft-page .ft-section.dk-panel .ft-prose .sl-years a {
+  text-decoration: none;
+}

@@ -334,14 +334,43 @@ function RupeeImpact() {
 
 const taxFree = TAX_RULES["2026"].limits[0];
 
+/** One line per year, read from lib/tax.ts: the tax-free limit and where the top rate starts. */
+function yearSummary(year: FiscalYear) {
+  const { limits, rates } = TAX_RULES[year];
+  const verb = year === CURRENT ? "is" : "was";
+  return `In FY ${fy(year)}, annual taxable salary up to ${currency(limits[0])} ${verb} taxed at 0%. The highest rate, ${
+    Math.round(rates[rates.length - 1] * 1000) / 10
+  }%, ${year === CURRENT ? "applies" : "applied"} to income above ${currency(limits[limits.length - 2])}.`;
+}
+
+/** Links from the newest table to the tables of the other years (anchor words people search: "tax slabs 2025-26"). */
+function OtherYears() {
+  return (
+    <nav className="sl-years" aria-label="Tax slabs of other years">
+      <p>Tax slabs of other years:</p>
+      <ul>
+        {FISCAL_YEARS.filter((year) => year !== CURRENT).map((year) => (
+          <li key={year}>
+            <a href={`#fy-${year}`}>
+              <bdi dir="ltr">{fy(year)}</bdi>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 const yearSections = FISCAL_YEARS.map((year): DocSection => ({
   id: `fy-${year}`,
-  title: `FY ${fy(year)} salary tax slabs (Tax Year ${taxYear(year)})`,
+  title: `Income tax slabs FY ${fy(year)} for salaried persons (Tax Year ${taxYear(year)})`,
   navTitle: `FY ${fy(year)} slabs`,
   body: (
     <>
+      <p>{yearSummary(year)}</p>
       <SlabTable year={year} />
       <p>{surchargeNote(year)}</p>
+      {year === CURRENT ? <OtherYears /> : null}
     </>
   ),
 }));

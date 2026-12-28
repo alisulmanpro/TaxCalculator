@@ -2589,6 +2589,14 @@
   html[data-theme="dark"] .sl-arrow {
     color: #7beac9;
   }
+  html[data-theme="dark"] .ft-page .ft-prose .sl-years a {
+    border-color: rgb(56 81 72 / 0.5);
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .ft-page .ft-prose .sl-years a:hover {
+    background-color: rgb(0 0 0 / 0.18);
+    color: #ffffff;
+  }
 
   /* app/tax-guides/filing-your-tax-return/filing-guide.css */
   html[data-theme="dark"] .fr-guide code {
