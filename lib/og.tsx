@@ -40,7 +40,7 @@ export async function renderOgImage(headline: string, subline: string) {
           <div style={{ fontSize: 34, color: "#BBD6C8" }}>{subline}</div>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#8FDDBB" }}>
-          {site.url.replace(/^https?:\/\//, "")} · Free · Private · Runs in your browser
+          {site.url.replace(/^https?:\/\/(www\.)?/, "")} · Free · Private · Runs in your browser
         </div>
       </div>
     ),

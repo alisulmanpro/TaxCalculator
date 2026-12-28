@@ -80,7 +80,7 @@ The site is deployed to Cloudflare Workers with [OpenNext](https://opennext.js.o
 | --- | --- |
 | Build command | `pnpm run build` (runs the OpenNext build, creates `.open-next`) |
 | Deploy command | `npx wrangler deploy` or `pnpm run deploy` (both work after the build) |
-| Environment variable | `NEXT_PUBLIC_SITE_URL` = your domain, e.g. `https://findtaxcalculator.com` |
+| Environment variable | `NEXT_PUBLIC_SITE_URL`: leave it unset for the live site (the default is `https://www.findtaxcalculator.com`); set it only for a staging copy |
 | Build variable | `NEXT_PUBLIC_WEB3FORMS_KEY` = access key from [web3forms.com](https://web3forms.com) for the contact form (see `.env.example`) |
 
 Test the Worker locally with `pnpm preview`. A plain Next.js build without the OpenNext step is `pnpm build:next`.
