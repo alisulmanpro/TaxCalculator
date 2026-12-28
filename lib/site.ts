@@ -52,10 +52,12 @@ export const site = {
   /** Short name used by the web manifest / home-screen icon. */
   shortName: "FindTaxCalculator",
   /**
-   * Production domain with no trailing slash. Can be overridden with the
-   * NEXT_PUBLIC_SITE_URL environment variable (e.g. for a staging site).
+   * Production domain with no trailing slash. The live site is served on www: the hosting redirects
+   * findtaxcalculator.com (and http://) to https://www.findtaxcalculator.com, so canonicals, sitemap.xml, robots.txt,
+   * structured data and llms.txt must use the www address too (owner's decision, 29 Dec 2026).
+   * NEXT_PUBLIC_SITE_URL overrides it (only for a staging site; never set it to the bare domain).
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://findtaxcalculator.com").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.findtaxcalculator.com").replace(/\/+$/, ""),
   /** Official contact email address. */
   contactEmail: "contact@findtaxcalculator.com",
   /** Shown on the contact page and in the "Message sent" popup. It is a promise to visitors: keep it true. */

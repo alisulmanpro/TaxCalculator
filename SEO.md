@@ -18,7 +18,7 @@ Everything an SEO person normally needs is in **one file: [`lib/site.ts`](lib/si
 | Tax News items | add them at the top of `lib/news.ts` (with a source link), then update `pageDates.news` in `lib/site.ts` |
 | Which page targets which keyword | [`docs/keyword-map.md`](docs/keyword-map.md) |
 | Google Search Console / Bing verification | set the environment variables `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` |
-| Production domain (e.g. staging vs live) | set `NEXT_PUBLIC_SITE_URL` (default `https://findtaxcalculator.com`) |
+| Production domain (e.g. staging vs live) | set `NEXT_PUBLIC_SITE_URL` (default `https://www.findtaxcalculator.com`, the live address; never the bare domain, which redirects to www) |
 
 Update `lastModified` in `pages.*.sitemap` whenever you change a page's content.
 

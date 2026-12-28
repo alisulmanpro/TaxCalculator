@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { fullTitle, pages } from "../lib/site.ts";
+import { absoluteUrl, fullTitle, pages, site } from "../lib/site.ts";
 import { newsFor, newsItems } from "../lib/news.ts";
 import { salaryExamples, salaryScenarios, yearComparison } from "../lib/examples.ts";
 
@@ -96,4 +96,13 @@ test("indexing: every page file is listed (so it reaches sitemap.xml) and none o
   assert.equal(files.length, listed.size);
   // The root layout gives every page "index, follow" unless a page says otherwise.
   assert.match(readFileSync(new URL("layout.tsx", appDir), "utf8"), /robots:\s*{\s*index: true,\s*follow: true/);
+});
+
+test("one host: canonicals, sitemap and llms.txt use https://www.findtaxcalculator.com (the address that answers)", () => {
+  if (!process.env.NEXT_PUBLIC_SITE_URL) assert.equal(site.url, "https://www.findtaxcalculator.com");
+  assert.equal(absoluteUrl("/income-tax-slabs"), `${site.url}/income-tax-slabs`);
+  const llms = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
+  const links = [...llms.matchAll(/\]\((https?:\/\/[^)]*findtaxcalculator\.com[^)]*)\)/g)].map((match) => match[1]);
+  assert.ok(links.length > 10);
+  for (const link of links) assert.ok(link.startsWith("https://www.findtaxcalculator.com/"), `llms.txt: ${link}`);
 });

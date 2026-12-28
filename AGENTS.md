@@ -244,6 +244,7 @@ Hero + calculator, How to use, "On this page" links, Common salaries (with salar
 - One H1 per page (Hero), H2 for sections, H3 for cards/FAQ items.
 
 ## Indexing
+- **One host: `https://www.findtaxcalculator.com`** (owner's decision). The hosting redirects the bare domain and http:// to it; `site.url` (`lib/site.ts`) and `public/llms.txt` use it, so every canonical, sitemap URL, JSON-LD id and robots.txt line matches the address that answers. `tests/seo.test.ts` checks this. Do not set `NEXT_PUBLIC_SITE_URL` to the bare domain in the Cloudflare build variables.
 - Every page is indexable by default: `app/layout.tsx` sets `robots: index, follow`; only `not-found.tsx` opts out.
 - New page → add it to `pages` in `lib/site.ts` (that puts it in `sitemap.xml`; robots.txt points there). `tests/seo.test.ts` fails if a `page.tsx` is missing or marked noindex.
 - `lastModified` dates in the sitemap are real edit dates (see "Dates"); Google uses them only while they stay accurate.
