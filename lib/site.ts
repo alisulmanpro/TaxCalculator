@@ -22,7 +22,7 @@ export const pageDates = {
   terms: "2026-12-28",
   contact: "2026-12-09",
   faqs: "2026-12-10",
-  slabs: "2026-12-10",
+  slabs: "2026-12-28",
   guides: "2026-12-28",
   guideSystem: "2026-12-26",
   guideSlabs: "2026-12-26",

@@ -1,0 +1,273 @@
+/* Graphics of /income-tax-slabs: scope boxes, the tax-year line, the example bar, comparison cards, the salary steps. */
+.sl-scope,
+.sl-compare {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-page .ft-prose .sl-scope,
+.ft-page .ft-prose .sl-compare,
+.ft-page .ft-prose .sl-flow {
+  margin-top: 14px;
+}
+.sl-box {
+  padding: 14px 16px;
+  border: 1px solid #dce7e0;
+  border-radius: 12px;
+  background: #f4f9f6;
+}
+.sl-box[data-tone="no"] {
+  border-color: #f0d9bd;
+  background: #fff6ea;
+}
+.sl-box h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: #111111;
+  font-size: 15px;
+}
+.sl-box h3 svg {
+  flex: none;
+  color: #0f5c45;
+}
+.sl-box[data-tone="no"] h3 svg {
+  color: #7d4300;
+}
+.sl-box p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+/* One tax year as a line of twelve months. */
+.sl-year {
+  display: grid;
+  grid-template-columns: auto minmax(40px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.sl-year svg {
+  width: 100%;
+  height: 16px;
+  color: #0f5c45;
+}
+.sl-year-name {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #e3f1e9;
+}
+
+/* The example salary cut into its slabs. */
+.sl-bar {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: 14px;
+  border-radius: 8px;
+}
+.sl-c0 {
+  fill: #c4dbce;
+  background: #c4dbce;
+}
+.sl-c1 {
+  fill: #6fbf9b;
+  background: #6fbf9b;
+}
+.sl-c2 {
+  fill: #0f7a57;
+  background: #0f7a57;
+}
+.sl-c3 {
+  fill: #f28c28;
+  background: #f28c28;
+}
+.sl-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 8px;
+  border-radius: 3px;
+}
+.sl-result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.sl-result > div {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0f5c45;
+  color: #fff;
+}
+.sl-result span {
+  display: block;
+  font-size: 13px;
+}
+.sl-result strong {
+  display: block;
+  color: #fff;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Last year against this year, one card per salary. */
+.sl-card {
+  padding: 14px 16px;
+  border: 1px solid #dce7e0;
+  border-radius: 12px;
+}
+.sl-card h4 {
+  margin: 0 0 8px;
+  color: #111111;
+  font-size: 15px;
+}
+.sl-row {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 13.5px;
+}
+.sl-row > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sl-row svg {
+  display: block;
+  width: 100%;
+  height: 8px;
+}
+.sl-track {
+  fill: #e8efeb;
+}
+.sl-old {
+  fill: #9bb0a5;
+}
+.sl-new {
+  fill: #0f7a57;
+}
+.sl-diff {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e3f1e9;
+  color: #0a3f30;
+  font-size: 13.5px;
+  font-weight: 750;
+}
+.sl-diff[data-same] {
+  background: #eef1ef;
+  color: #384840;
+}
+
+/* Monthly salary → yearly income → tax, as three boxes joined by arrows. */
+.sl-flow {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-step {
+  padding: 12px 14px;
+  border: 1px solid #dce7e0;
+  border-radius: 12px;
+  background: #f4f9f6;
+  text-align: center;
+}
+.sl-step span {
+  display: block;
+  font-size: 13px;
+}
+.sl-step strong {
+  display: block;
+  color: #111111;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.sl-arrow {
+  display: flex;
+  justify-content: center;
+  color: #0f5c45;
+}
+.sl-arrow svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+html[lang="ur"] .sl-arrow svg {
+  transform: rotate(90deg);
+}
+
+/* The text-list rules of the document (bullets, spacing) do not apply to these layouts. */
+.ft-page .ft-prose :is(.sl-scope, .sl-compare, .sl-flow) li {
+  padding-left: 0;
+}
+.ft-page .ft-prose :is(.sl-scope, .sl-compare, .sl-flow) li::before {
+  content: none;
+}
+.ft-page .ft-prose :is(.sl-scope, .sl-compare, .sl-flow) li + li {
+  margin-top: 0;
+}
+.ft-page .ft-prose li.sl-box {
+  padding: 14px 16px;
+}
+.ft-page .ft-prose li.sl-card {
+  padding: 14px 16px;
+}
+.ft-page .ft-prose li.sl-step {
+  padding: 12px 14px;
+}
+
+@media (min-width: 640px) {
+  .sl-scope {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sl-compare {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sl-flow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .sl-arrow svg {
+    transform: none;
+  }
+  html[lang="ur"] .sl-arrow svg {
+    transform: rotate(180deg);
+  }
+}
+
+/* In the Urdu view the bars fill from the right, the way the page is read. */
+html[dir="rtl"] .sl-bar,
+html[dir="rtl"] .sl-row svg {
+  transform: scaleX(-1);
+}
+
+/* This page's tables have three short columns at most: they fit a phone without sideways scrolling. */
+.ft-table-wrap.sl-table table {
+  min-width: 0;
+}
+@media (max-width: 519.98px) {
+  .ft-table-wrap.sl-table table {
+    font-size: 13.5px;
+  }
+  .ft-table-wrap.sl-table th,
+  .ft-table-wrap.sl-table td {
+    padding: 8px 7px;
+  }
+  .ft-table-wrap.sl-table .sl-dot {
+    margin-inline-end: 5px;
+  }
+}

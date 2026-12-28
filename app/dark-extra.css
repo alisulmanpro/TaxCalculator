@@ -32,3 +32,18 @@ html[data-theme="dark"] {
     padding: 4px 10px;
   }
 }
+/* /income-tax-slabs: the example bar and its colour keys keep the same four colours in both themes. */
+@media screen {
+  html[data-theme="dark"] .sl-c0 {
+    fill: #c4dbce;
+    background: #c4dbce;
+  }
+  html[data-theme="dark"] .sl-c1 {
+    fill: #6fbf9b;
+    background: #6fbf9b;
+  }
+  html[data-theme="dark"] .sl-c2 {
+    fill: #0f7a57;
+    background: #0f7a57;
+  }
+}
